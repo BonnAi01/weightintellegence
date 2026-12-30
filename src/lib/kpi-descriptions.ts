@@ -7,7 +7,7 @@ const KPI_DESCRIPTIONS: Record<string, string> = {
   "Total Weighings": "Total items weighed",
   "Distinct Products": "Different products weighed",
   "Total Weight (KG)": "Combined weight of all items",
-  "Average Weight by Batch": "Average kg produced per batch",
+  "Average Weight by Batch": "Mean of per-batch average weights",
   "Within Range": "Items matching target weight",
   "Underweight Count": "Items lighter than target",
   "Overweight Count": "Items heavier than target",

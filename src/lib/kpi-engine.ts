@@ -36,8 +36,10 @@ export interface CoreKpiBlock {
   distinctProducts: number;
   totalEmployees: number;
   totalBatches: number;
+  validBatches: number;
   totalWeightKg: number;
   avgWeightKg: number | null;
+  avgWeightByBatchKg: number | null;
   avgVariationPct: number | null;
   underweightCount: number;
   overweightCount: number;
@@ -222,8 +224,13 @@ function toCoreKpi(r: Record<string, number | null | undefined>): CoreKpiBlock {
     distinctProducts: Number(r.DistinctPrds ?? 0),
     totalEmployees: Number(r.TotalEmps ?? 0),
     totalBatches: Number(r.TotalBatches ?? 0),
+    validBatches: Number(r.ValidBatches ?? 0),
     totalWeightKg: totalWeight,
     avgWeightKg: avgDiv > 0 ? totalWeight / avgDiv : null,
+    avgWeightByBatchKg:
+      r.AvgWeightByBatchKg !== null && r.AvgWeightByBatchKg !== undefined
+        ? Number(r.AvgWeightByBatchKg)
+        : null,
     avgVariationPct: r.AvgVarPct !== null && r.AvgVarPct !== undefined ? Number(r.AvgVarPct) : null,
     underweightCount: under,
     overweightCount: over,
@@ -266,6 +273,22 @@ async function queryCoreKpiBlock(f: DashboardFilters, overrideFrom?: string, ove
       FROM Base
       WHERE IsMapped = 1
         ${b.excludeOutliers ? "AND IsOutlier = 0" : ""}
+    ),
+    DedupedBatchRows AS (
+      SELECT
+        WgtAid,
+        Batch,
+        AVG(Wt) AS Wt
+      FROM ValidEval
+      WHERE Batch IS NOT NULL
+      GROUP BY WgtAid, Batch
+    ),
+    BatchAvg AS (
+      SELECT
+        Batch,
+        AVG(Wt) AS AvgBatchWt
+      FROM DedupedBatchRows
+      GROUP BY Batch
     )
     SELECT
       (SELECT COUNT(DISTINCT WgtAid) FROM Base) AS TotalWeighings,
@@ -275,6 +298,8 @@ async function queryCoreKpiBlock(f: DashboardFilters, overrideFrom?: string, ove
       (SELECT COUNT(DISTINCT PrdCode) FROM ValidEval) AS DistinctPrds,
       (SELECT COUNT(DISTINCT EmpCode) FROM Base) AS TotalEmps,
       (SELECT COUNT(DISTINCT Batch) FROM Base) AS TotalBatches,
+      (SELECT COUNT(*) FROM BatchAvg) AS ValidBatches,
+      (SELECT AVG(AvgBatchWt) FROM BatchAvg) AS AvgWeightByBatchKg,
       (SELECT ISNULL(SUM(Wt), 0) FROM ValidEval) AS TotalWtKg,
       (SELECT AVG(((Wt - TargetWt) / TargetWt) * 100.0) FROM ValidEval) AS AvgVarPct,
       (SELECT SUM(CASE WHEN Wt < TargetWt * (1.0 - @tolFrac) THEN 1 ELSE 0 END) FROM ValidEval) AS UnderCnt,

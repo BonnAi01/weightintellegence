@@ -219,8 +219,8 @@ export default function OverviewPage() {
 
   const c = data?.current;
   const p = data?.comparison;
-  const avgWeightByBatch = c && c.totalBatches > 0 ? c.totalWeightKg / c.totalBatches : null;
-  const cmpAvgWeightByBatch = p && p.totalBatches > 0 ? p.totalWeightKg / p.totalBatches : null;
+  const avgWeightByBatch = c?.avgWeightByBatchKg ?? null;
+  const cmpAvgWeightByBatch = p?.avgWeightByBatchKg ?? null;
   const netImpactKg = c ? c.overweightImpactKg - c.underweightImpactKg : null;
   const cmpNetImpactKg = p ? p.overweightImpactKg - p.underweightImpactKg : null;
   const formatSignedKg = (v: number) =>
@@ -277,7 +277,7 @@ export default function OverviewPage() {
         { id: "totalWeighings", label: "Total Weighings", value: fmtInt(c.totalWeighings), note: summary?.volDelta ? `${summary.volDelta} vs previous` : `${c.outlierWeighings} outliers` },
         { id: "distinctProducts", label: "Distinct Products", value: fmtInt(c.distinctProducts), note: p ? `previous ${p.distinctProducts}` : "active products" },
         { id: "totalWeightKg", label: "Total Weight KG", value: `${fmtInt(c.totalWeightKg)} kg`, note: `avg ${fmtKg(c.avgWeightKg)}` },
-        { id: "avgWeightByBatch", label: "Average Weight by Batch", value: fmtKg(avgWeightByBatch), note: `${c.totalBatches} active batches` },
+        { id: "avgWeightByBatch", label: "Average Weight by Batch", value: fmtKg(avgWeightByBatch), note: `${c.validBatches} active batches` },
         { id: "withinRange", label: "Within Range", value: `${fmtInt(c.withinRangeCount)} (${fmtPct(c.withinRangePct)})`, note: `±${settings.tolerancePercent}%` },
         { id: "underweightCount", label: "Underweight Count", value: `${fmtInt(c.underweightCount)} (${fmtPct(c.underweightPct)})`, note: p ? `previous ${p.underweightCount}` : undefined },
         { id: "overweightCount", label: "Overweight Count", value: `${fmtInt(c.overweightCount)} (${fmtPct(c.overweightPct)})`, note: p ? `previous ${p.overweightCount}` : undefined },
@@ -398,8 +398,8 @@ export default function OverviewPage() {
             value={fmtKg(avgWeightByBatch)}
             loading={loading && !c}
             supporting={
-              c && c.totalBatches > 0
-                ? `Across ${fmtInt(c.totalBatches)} active batch(es)`
+              c && c.validBatches > 0
+                ? `Across ${fmtInt(c.validBatches)} active batch(es)`
                 : "No active batches"
             }
             delta={
@@ -414,7 +414,7 @@ export default function OverviewPage() {
             }
             insight={ai.cards.avgWeightByBatch}
             insightLoading={ai.loading && Boolean(c)}
-            tooltip="Total Weight (KG) / Active Batches in selected scope"
+            tooltip="Average of per-batch average weights across valid non-blank batches"
           />
         </div>
       </div>
