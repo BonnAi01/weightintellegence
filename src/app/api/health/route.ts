@@ -10,9 +10,16 @@ export async function GET() {
     const data = await getHealth();
     return NextResponse.json(data, { headers: { "Cache-Control": "no-store" } });
   } catch (err) {
-    const { message, code, reason, stage } = sanitizeDbError(err);
+    const { message, code, reason, stage, detail } = sanitizeDbError(err);
     return NextResponse.json(
-      { connected: false, error: message, code, ...(reason ? { reason } : {}), ...(stage ? { stage } : {}) },
+      {
+        connected: false,
+        error: message,
+        code,
+        ...(reason ? { reason } : {}),
+        ...(stage ? { stage } : {}),
+        ...(detail ? { detail } : {}),
+      },
       { status: 503 }
     );
   }

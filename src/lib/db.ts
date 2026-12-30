@@ -342,16 +342,31 @@ function classifySocketReason(msg: string): string {
   return "CONNECT_FAILED";
 }
 
-export function sanitizeDbError(err: unknown): { message: string; code: string; reason?: string; stage?: string } {
-  const msg = err instanceof Error ? err.message : "Database query failed";
+function redactSensitive(msg: string): string {
+  return msg
+    .replace(/password\s*=\s*[^;\s]*/gi, "password=***")
+    .replace(/pwd\s*=\s*[^;\s]*/gi, "pwd=***")
+    .replace(/\b\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?\b/g, "[host]")
+    .slice(0, 220);
+}
+
+export function sanitizeDbError(err: unknown): {
+  message: string;
+  code: string;
+  reason?: string;
+  stage?: string;
+  detail?: string;
+} {
+  const rawMsg = err instanceof Error ? err.message : "Database query failed";
+  const errCode =
+    err && typeof err === "object" && "code" in err && typeof (err as { code?: unknown }).code === "string"
+      ? (err as { code: string }).code
+      : undefined;
   const stage =
     err && typeof err === "object" && "__stage" in err && typeof (err as { __stage?: unknown }).__stage === "string"
       ? (err as { __stage: string }).__stage
       : undefined;
-  // Strip any accidental credential text or connection strings
-  const cleaned = msg
-    .replace(/password\s*=\s*[^;\s]*/gi, "password=***")
-    .replace(/pwd\s*=\s*[^;\s]*/gi, "pwd=***");
+  const cleaned = redactSensitive(rawMsg);
   if (cleaned.includes("pin mismatch")) {
     return { message: cleaned, code: "TLS_PIN_MISMATCH", stage };
   }
@@ -360,11 +375,13 @@ export function sanitizeDbError(err: unknown): { message: string; code: string; 
   }
   if (cleaned.includes("ECONNREFUSED") || cleaned.includes("ESOCKET") || cleaned.includes("Failed to connect")) {
     const reason = classifySocketReason(cleaned);
+    const detail = `${errCode ? `[${errCode}] ` : ""}${cleaned}`;
     return {
       message: "Unable to reach SQL Server. Check network connectivity and TLS configuration.",
       code: "DB_UNREACHABLE",
       reason,
       stage,
+      detail,
     };
   }
   if (cleaned.includes("Login failed")) {
