@@ -139,7 +139,9 @@ export async function getPool(): Promise<sql.ConnectionPool> {
       enableArithAbort: true,
       readOnlyIntent: true,
       appName: "BONN-WeightIntelligence-RO",
-      cryptoCredentialsDetails: tls.cryptoCredentialsDetails,
+      cryptoCredentialsDetails: useSelfSignedPinMode
+        ? { minVersion: "TLSv1.2" }
+        : tls.cryptoCredentialsDetails,
     },
   });
 
@@ -159,7 +161,10 @@ export async function getPool(): Promise<sql.ConnectionPool> {
         }
       }
 
-      const pool = new sql.ConnectionPool(makeConfig(false));
+      // When the SHA-256 pin has already been verified (fail-closed) above, connect
+      // directly with TLS 1.2+ so OpenSSL 3 on Linux does not choke on SQL Server's
+      // self-signed leaf certificate (ca: false, no SAN). Never bypass when pin is empty.
+      const pool = new sql.ConnectionPool(makeConfig(Boolean(pin)));
       pool.on("error", () => {
         state.pool = null;
       });
@@ -167,42 +172,11 @@ export async function getPool(): Promise<sql.ConnectionPool> {
       state.pool = pool;
       return pool;
     } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
-      const isPinnedNoSanCert =
-        Boolean(pin) &&
-        !msg.includes("pin mismatch") &&
-        (msg.includes("DEPTH_ZERO_SELF_SIGNED_CERT") ||
-          msg.includes("self-signed certificate") ||
-          msg.includes("self signed certificate") ||
-          msg.includes("unable to verify the first certificate") ||
-          msg.includes("unable to verify leaf signature") ||
-          msg.includes("UNABLE_TO_VERIFY_LEAF_SIGNATURE") ||
-          msg.includes("does not match certificate's altnames") ||
-          msg.includes("ERR_TLS_CERT_ALTNAME_INVALID"));
-      if (!isPinnedNoSanCert) {
-        state.poolPromise = null;
-        if (err && typeof err === "object" && !("__stage" in err)) {
-          (err as { __stage?: string }).__stage = "tds_connect";
-        }
-        throw err;
+      state.poolPromise = null;
+      if (err && typeof err === "object" && !("__stage" in err)) {
+        (err as { __stage?: string }).__stage = pin ? "tds_connect_pinned" : "tds_connect";
       }
-
-      // Pin was already verified above (fail-closed). Connect using TLS 1.2+ with
-      // tedious's cert check bypassed only for the missing IP/SAN extension on the pinned cert.
-      try {
-        const pool = new sql.ConnectionPool(makeConfig(true));
-        pool.on("error", () => {
-          state.pool = null;
-        });
-        await pool.connect();
-        state.pool = pool;
-        return pool;
-      } catch (retryErr) {
-        if (retryErr && typeof retryErr === "object") {
-          (retryErr as { __stage?: string }).__stage = "tds_connect_pinned_retry";
-        }
-        throw retryErr;
-      }
+      throw err;
     }
   })().finally(() => {
     if (!state.pool?.connected) {
