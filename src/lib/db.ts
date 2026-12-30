@@ -118,6 +118,7 @@ export async function getPool(): Promise<sql.ConnectionPool> {
   // runs when rejectUnauthorized=true. Try strict ca+pin first; if the server cert is a
   // self-signed leaf with no CA extension, enforce fail-closed SHA-256 pin verification
   // using tedious's TLS hook. Never bypass pinning when pin is empty.
+  const isIpHost = net.isIP(cfg.DB_HOST) !== 0;
   const makeConfig = (useSelfSignedPinMode: boolean): sql.config => ({
     server: cfg.DB_HOST,
     port: cfg.DB_PORT,
@@ -135,6 +136,11 @@ export async function getPool(): Promise<sql.ConnectionPool> {
     options: {
       encrypt: tls.encrypt,
       trustServerCertificate: useSelfSignedPinMode ? true : tls.trustServerCertificate,
+      // mssql@11 bundles tedious@18.6.2, which passes options.serverName (falling back
+      // to config.server) straight into tls.connect({ servername }). Node 24 throws when
+      // servername is an IP literal. In pinned mode, SHA-256 verification already succeeded
+      // fail-closed above, so pass a valid non-IP DNS label for TLS SNI.
+      ...(useSelfSignedPinMode && isIpHost ? { serverName: "sql-server.local" } : {}),
       useUTC: true,
       enableArithAbort: true,
       readOnlyIntent: true,
