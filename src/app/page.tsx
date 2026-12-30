@@ -28,7 +28,6 @@ import {
   Scale,
   TrendingDown,
   TrendingUp,
-  Weight,
   Activity,
 } from "lucide-react";
 import {
@@ -276,7 +275,6 @@ export default function OverviewPage() {
       cards: [
         { id: "totalWeighings", label: "Total Weighings", value: fmtInt(c.totalWeighings), note: summary?.volDelta ? `${summary.volDelta} vs previous` : `${c.outlierWeighings} outliers` },
         { id: "distinctProducts", label: "Distinct Products", value: fmtInt(c.distinctProducts), note: p ? `previous ${p.distinctProducts}` : "active products" },
-        { id: "totalWeightKg", label: "Total Weight KG", value: `${fmtInt(c.totalWeightKg)} kg`, note: `avg ${fmtKg(c.avgWeightKg)}` },
         { id: "avgWeightByBatch", label: "Average Weight by Batch", value: fmtKg(avgWeightByBatch), note: `${c.validBatches} active batches` },
         { id: "withinRange", label: "Within Range", value: `${fmtInt(c.withinRangeCount)} (${fmtPct(c.withinRangePct)})`, note: `±${settings.tolerancePercent}%` },
         { id: "underweightCount", label: "Underweight Count", value: `${fmtInt(c.underweightCount)} (${fmtPct(c.underweightPct)})`, note: p ? `previous ${p.underweightCount}` : undefined },
@@ -345,7 +343,7 @@ export default function OverviewPage() {
             </Link>
           ) : null}
         </div>
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
           <KPIStatCard
             hero
             href="/live"
@@ -379,18 +377,6 @@ export default function OverviewPage() {
             insight={ai.cards.distinctProducts}
             insightLoading={ai.loading && Boolean(c)}
             tooltip="COUNT(DISTINCT WgtPrdCode) matched to V_PrdMstB10"
-          />
-          <KPIStatCard
-            icon={Weight}
-            label="Total Weight (KG)"
-            value={c ? `${fmtInt(c.totalWeightKg)} kg` : "—"}
-            loading={loading && !c}
-            supporting={c ? `Avg: ${fmtKg(c.avgWeightKg)}` : undefined}
-            delta={c && p ? fmtDeltaPct(c.totalWeightKg, p.totalWeightKg) : null}
-            deltaDirection={c && p ? getDeltaDirection(c.totalWeightKg, p.totalWeightKg) : undefined}
-            insight={ai.cards.totalWeightKg}
-            insightLoading={ai.loading && Boolean(c)}
-            tooltip="SUM(WgtPrdWeight) across valid mapped readings"
           />
           <KPIStatCard
             icon={Gauge}
