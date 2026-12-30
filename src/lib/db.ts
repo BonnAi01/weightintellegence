@@ -148,7 +148,15 @@ export async function getPool(): Promise<sql.ConnectionPool> {
       // When a SHA-256 certificate pin is configured, verify the server's presented
       // certificate fingerprint FIRST (fail-closed, zero credentials sent).
       if (pin) {
-        await verifyRemoteTdsCertPin(cfg.DB_HOST, cfg.DB_PORT, pin);
+        try {
+          await verifyRemoteTdsCertPin(cfg.DB_HOST, cfg.DB_PORT, pin);
+        } catch (pinErr) {
+          const m = pinErr instanceof Error ? pinErr.message : String(pinErr);
+          if (!m.includes("pin mismatch")) {
+            (pinErr as { __stage?: string }).__stage = "pin_probe";
+          }
+          throw pinErr;
+        }
       }
 
       const pool = new sql.ConnectionPool(makeConfig(false));
@@ -167,22 +175,34 @@ export async function getPool(): Promise<sql.ConnectionPool> {
           msg.includes("self-signed certificate") ||
           msg.includes("self signed certificate") ||
           msg.includes("unable to verify the first certificate") ||
+          msg.includes("unable to verify leaf signature") ||
+          msg.includes("UNABLE_TO_VERIFY_LEAF_SIGNATURE") ||
           msg.includes("does not match certificate's altnames") ||
           msg.includes("ERR_TLS_CERT_ALTNAME_INVALID"));
       if (!isPinnedNoSanCert) {
         state.poolPromise = null;
+        if (err && typeof err === "object" && !("__stage" in err)) {
+          (err as { __stage?: string }).__stage = "tds_connect";
+        }
         throw err;
       }
 
       // Pin was already verified above (fail-closed). Connect using TLS 1.2+ with
       // tedious's cert check bypassed only for the missing IP/SAN extension on the pinned cert.
-      const pool = new sql.ConnectionPool(makeConfig(true));
-      pool.on("error", () => {
-        state.pool = null;
-      });
-      await pool.connect();
-      state.pool = pool;
-      return pool;
+      try {
+        const pool = new sql.ConnectionPool(makeConfig(true));
+        pool.on("error", () => {
+          state.pool = null;
+        });
+        await pool.connect();
+        state.pool = pool;
+        return pool;
+      } catch (retryErr) {
+        if (retryErr && typeof retryErr === "object") {
+          (retryErr as { __stage?: string }).__stage = "tds_connect_pinned_retry";
+        }
+        throw retryErr;
+      }
     }
   })().finally(() => {
     if (!state.pool?.connected) {
@@ -331,25 +351,52 @@ export async function isReadOnlyVerified(): Promise<boolean> {
   return state.verifiedReadOnly;
 }
 
-export function sanitizeDbError(err: unknown): { message: string; code: string } {
+function classifySocketReason(msg: string): string {
+  const m = msg.toUpperCase();
+  if (m.includes("ECONNREFUSED")) return "ECONNREFUSED";
+  if (m.includes("ECONNRESET")) return "ECONNRESET";
+  if (m.includes("EHOSTUNREACH")) return "EHOSTUNREACH";
+  if (m.includes("ENETUNREACH")) return "ENETUNREACH";
+  if (m.includes("ENOTFOUND")) return "ENOTFOUND";
+  if (m.includes("ETIMEDOUT") || m.includes("TIMEOUT")) return "ETIMEDOUT";
+  if (m.includes("SELF_SIGNED") || m.includes("SELF-SIGNED") || m.includes("SELF SIGNED")) return "SELF_SIGNED_CERT";
+  if (m.includes("ALTNAME")) return "CERT_ALTNAME";
+  if (m.includes("LEAF_SIGNATURE") || m.includes("LEAF SIGNATURE")) return "LEAF_SIGNATURE";
+  if (m.includes("CERT_HAS_EXPIRED") || m.includes("EXPIRED")) return "CERT_EXPIRED";
+  if (m.includes("DH_KEY") || m.includes("CIPHER") || m.includes("PROTO") || m.includes("SSL") || m.includes("TLS")) return "TLS_NEGOTIATION";
+  if (m.includes("ESOCKET")) return "ESOCKET";
+  return "CONNECT_FAILED";
+}
+
+export function sanitizeDbError(err: unknown): { message: string; code: string; reason?: string; stage?: string } {
   const msg = err instanceof Error ? err.message : "Database query failed";
+  const stage =
+    err && typeof err === "object" && "__stage" in err && typeof (err as { __stage?: unknown }).__stage === "string"
+      ? (err as { __stage: string }).__stage
+      : undefined;
   // Strip any accidental credential text or connection strings
   const cleaned = msg
     .replace(/password\s*=\s*[^;\s]*/gi, "password=***")
     .replace(/pwd\s*=\s*[^;\s]*/gi, "pwd=***");
   if (cleaned.includes("pin mismatch")) {
-    return { message: cleaned, code: "TLS_PIN_MISMATCH" };
+    return { message: cleaned, code: "TLS_PIN_MISMATCH", stage };
   }
   if (cleaned.includes("timeout") || cleaned.includes("ETIMEOUT")) {
-    return { message: "SQL Server query timed out. Try narrowing the date range or filters.", code: "DB_TIMEOUT" };
+    return { message: "SQL Server query timed out. Try narrowing the date range or filters.", code: "DB_TIMEOUT", stage };
   }
   if (cleaned.includes("ECONNREFUSED") || cleaned.includes("ESOCKET") || cleaned.includes("Failed to connect")) {
-    return { message: "Unable to reach SQL Server. Check network connectivity and TLS configuration.", code: "DB_UNREACHABLE" };
+    const reason = classifySocketReason(cleaned);
+    return {
+      message: "Unable to reach SQL Server. Check network connectivity and TLS configuration.",
+      code: "DB_UNREACHABLE",
+      reason,
+      stage,
+    };
   }
   if (cleaned.includes("Login failed")) {
-    return { message: "SQL Server rejected the configured read-only account credentials.", code: "DB_AUTH_FAILED" };
+    return { message: "SQL Server rejected the configured read-only account credentials.", code: "DB_AUTH_FAILED", stage };
   }
-  return { message: cleaned, code: "DB_ERROR" };
+  return { message: cleaned, code: "DB_ERROR", stage };
 }
 
 export { sql };
