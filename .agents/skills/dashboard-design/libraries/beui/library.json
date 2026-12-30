@@ -1,0 +1,62 @@
+{
+  "slug": "beui",
+  "name": "beUI",
+  "namespace": "@beui",
+  "role": "motion-primitives",
+  "homepage": "https://beui.dev",
+  "repository": "https://github.com/starc007/ui-components",
+  "documentation": "https://beui.dev/docs/ai-agents",
+  "registry": {
+    "type": "namespaced-shadcn",
+    "item_url_template": "https://beui.dev/r/{name}.json",
+    "catalog_url": "https://beui.dev/registry.json",
+    "directory_listed": true,
+    "note": "Verified in the official shadcn registry directory. Also exposes agent endpoints: index https://beui.dev/r, detail https://beui.dev/r/{slug}, raw source https://beui.dev/r/{slug}/raw."
+  },
+  "mcp": {
+    "supported": true,
+    "endpoint": "https://mcp.beui.dev/mcp",
+    "tools": ["list_components", "search_components", "get_component", "get_install_command"],
+    "setup": "Connect the hosted MCP server; no components.json entry required for MCP use."
+  },
+  "framework": ["react", "nextjs"],
+  "styling": ["tailwind-css-v4", "motion"],
+  "peer_dependencies": ["motion", "lucide-react", "tailwindcss"],
+  "license": "MIT",
+  "component_categories": ["motion", "agents", "charts", "blocks"],
+  "visual_style": "Bespoke motion primitives for product interfaces; uses shadcn semantic color classes so components inherit the target theme",
+  "density": ["compact", "default"],
+  "motion_level": 3,
+  "accessibility": "Motion-aware (multiple components document reduced-motion behavior); themed via shadcn semantic tokens. Verify keyboard paths for composed flows.",
+  "best_for": ["motion-enhanced primitives that still behave like app controls", "AI/agent interfaces (streaming, tool calls, approvals, reasoning)", "virtualized dense tables", "command palette", "animated sidebar/rail", "finance calendar and target charts", "toast stacks, numbered metrics, badges"],
+  "avoid_for": ["marketing spectacle (use Aceternity/React Bits)", "projects without Motion + Tailwind v4", "anywhere a plain shadcn primitive already exists and suffices"],
+  "installation": {
+    "method": "cli",
+    "command": "npx shadcn@latest add @beui/<slug>",
+    "notes": "Internal helpers ship inline (e.g. @/lib/utils as type util); external deps are listed per item. Raw source at /r/{slug}/raw for agents that copy files."
+  },
+  "retrieval": {
+    "method": "mcp-or-registry",
+    "search": "npx shadcn@latest search @beui -q \"<query>\"  |  MCP search_components",
+    "view": "npx shadcn@latest view @beui/<slug>  |  MCP get_component",
+    "raw_source": "https://beui.dev/r/{slug}/raw",
+    "docs": "https://beui.dev/llms.txt"
+  },
+  "refresh": {
+    "source": "registry-index",
+    "index_url": "https://beui.dev/registry.json",
+    "items_path": "items",
+    "item_name_field": "name",
+    "item_title_field": "title",
+    "item_description_field": "description"
+  },
+  "verified": {
+    "date": "2026-09-19",
+    "sources": [
+      "https://ui.shadcn.com/r/registries.json",
+      "https://beui.dev/llms.txt",
+      "https://beui.dev/docs/ai-agents",
+      "https://github.com/starc007/ui-components"
+    ]
+  }
+}

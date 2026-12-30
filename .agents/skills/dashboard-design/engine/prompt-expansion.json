@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "description": "Tiny-prompt expansion: turns a minimal request ('build an analytics dashboard') into a full internal product spec (user, questions, goals, components, states, responsive strategy, visual character). The agent acts on the expansion - it does not interrogate the user for design decisions.",
+  "defaults": {
+    "density": "default",
+    "theme": "follow project tokens (verify both modes if the project supports both)",
+    "states": ["loading", "empty", "error"],
+    "responsive": {
+      "1280": "primary surface + context rail",
+      "1024": "rail below primary surface",
+      "768": "priority columns / collapsed context",
+      "390": "primary workflow survives; context behind tabs or drawers"
+    },
+    "budgets": {"visual": 18, "motion": 8}
+  },
+  "domain_expansions": {
+    "crm": {"product_type": "sales CRM", "primary_questions": ["Which accounts matter right now?", "Where is the pipeline?", "What needs follow-up?"], "page_goals": ["prioritize accounts", "understand pipeline value", "act on a record"], "state_requirements": ["loading", "empty", "no-results", "error", "permission"], "visual_character": "PRECISION_ENTERPRISE"},
+    "analytics": {"product_type": "analytics workspace", "primary_questions": ["What changed?", "Why did it change?", "What deserves attention?"], "page_goals": ["overview the period", "understand the trend", "find the driver"], "state_requirements": ["loading", "empty-period", "no-results", "error", "partial", "stale"], "visual_character": "FINANCIAL_ANALYTICS"},
+    "ai": {"product_type": "AI agent operations console", "primary_questions": ["Are agents healthy?", "What is running or failing?", "What is it costing and why?"], "page_goals": ["monitor runs", "inspect a trace", "approve or correct an action"], "state_requirements": ["loading", "empty", "running", "streaming", "waiting-approval", "error", "rate-limited"], "visual_character": "MODERN_AI"},
+    "crypto": {"product_type": "crypto/web3 application", "primary_questions": ["What is my portfolio worth?", "What changed?", "What needs action?"], "page_goals": ["check balances and value", "review positions and activity", "swap, send or stake"], "state_requirements": ["loading", "empty", "wallet-disconnected", "confirming", "error", "stale"], "visual_character": "CRYPTO_TERMINAL"},
+    "financial": {"product_type": "financial reporting tool", "primary_questions": ["What is the position?", "What moved and why?", "What is at risk?"], "page_goals": ["review period results", "compare to plan", "drill into transactions"], "state_requirements": ["loading", "empty", "error", "partial", "stale", "past-due"], "visual_character": "FINANCIAL_ANALYTICS"},
+    "operations": {"product_type": "operations/monitoring tool", "primary_questions": ["Is the system healthy?", "What is broken?", "How severe and since when?"], "page_goals": ["assess health", "triage incidents", "resolve and confirm"], "state_requirements": ["loading", "empty", "degraded", "error", "refreshing"], "visual_character": "DEVELOPER_INFRA"},
+    "developer": {"product_type": "developer platform", "primary_questions": ["What shipped?", "What is broken?", "What needs review?"], "page_goals": ["read delivery health", "find failures", "review changes"], "state_requirements": ["loading", "empty", "error", "partial", "stale"], "visual_character": "DEVELOPER_INFRA"},
+    "admin": {"product_type": "admin workspace", "primary_questions": ["Who has access?", "What changed?", "What needs approval?"], "page_goals": ["manage members and roles", "audit changes", "configure the workspace"], "state_requirements": ["loading", "empty", "no-results", "error", "permission", "read-only"], "visual_character": "PRECISION_ENTERPRISE"},
+    "project": {"product_type": "project management tool", "primary_questions": ["What is the state of work?", "What is blocked?", "What is due?"], "page_goals": ["scan the board", "update a task", "review progress"], "state_requirements": ["loading", "empty", "error", "optimistic", "read-only"], "visual_character": "PRECISION_ENTERPRISE"},
+    "support": {"product_type": "support desk", "primary_questions": ["What needs a reply?", "Which tickets are breaching SLA?", "Who owns it?"], "page_goals": ["triage the queue", "resolve tickets", "keep SLA promises"], "state_requirements": ["loading", "empty", "no-results", "error", "past-due"], "visual_character": "PRECISION_ENTERPRISE"},
+    "ecommerce": {"product_type": "commerce operations tool", "primary_questions": ["What needs fulfillment?", "What is failing?", "How is revenue tracking?"], "page_goals": ["process orders", "handle exceptions", "watch revenue"], "state_requirements": ["loading", "empty", "no-results", "error", "partial"], "visual_character": "FINANCIAL_ANALYTICS"},
+    "files": {"product_type": "file workspace", "primary_questions": ["Where is the file?", "What changed recently?", "Who can see it?"], "page_goals": ["find files", "organize and share", "manage storage"], "state_requirements": ["loading", "empty", "no-results", "error", "uploading", "permission"], "visual_character": "PRECISION_ENTERPRISE"},
+    "notifications": {"product_type": "notification center", "primary_questions": ["What needs me?", "What happened?", "What can be muted?"], "page_goals": ["triage notifications", "open source context", "tune preferences"], "state_requirements": ["loading", "empty", "all-read", "error"], "visual_character": "PRECISION_ENTERPRISE"},
+    "billing": {"product_type": "billing portal", "primary_questions": ["What plan and usage?", "What do I owe?", "When does it renew?"], "page_goals": ["review plan and usage", "manage payment and invoices", "upgrade or cancel"], "state_requirements": ["loading", "empty", "error", "past-due", "trialing"], "visual_character": "FINANCIAL_ANALYTICS"},
+    "logs": {"product_type": "log explorer", "primary_questions": ["Is there an error?", "When did it start?", "What changed?"], "page_goals": ["query and scan", "open context", "tail live"], "state_requirements": ["loading", "empty", "no-results", "error", "streaming"], "visual_character": "DEVELOPER_INFRA"},
+    "audit": {"product_type": "audit and compliance log", "primary_questions": ["Who did what?", "When?", "On which target?"], "page_goals": ["filter events", "inspect metadata", "export evidence"], "state_requirements": ["loading", "empty", "no-results", "error", "permission"], "visual_character": "PRECISION_ENTERPRISE"},
+    "generic": {"product_type": "application", "primary_questions": ["What is the state?", "What changed?", "What can I do?"], "page_goals": ["scan", "act", "confirm"], "state_requirements": ["loading", "empty", "error"], "visual_character": "PRECISION_ENTERPRISE"}
+  },
+  "pattern_components": {
+    "entity-list": ["primary action", "search + filters", "table with status and owner", "row selection detail", "bulk actions", "pagination"],
+    "analytics-overview": ["period control", "1-2 headline metrics", "trend chart", "breakdown", "detail table"],
+    "kpi-grid": ["primary metric (dominant)", "supporting metrics", "comparison context", "drill-in links"],
+    "monitoring": ["overall status", "severity counts", "service/txn table", "active incidents", "event history"],
+    "agent-console": ["agent header + status", "usage metrics", "run list", "execution trace", "approvals", "logs"],
+    "portfolio-overview": ["total value + change", "performance chart", "allocation", "positions table", "activity"],
+    "wallet-dashboard": ["wallet identity + network", "balance band", "token list", "receive/actions", "transaction history"],
+    "token-overview": ["token header + price", "price chart", "market stats", "holders", "transactions"],
+    "swap-interface": ["swap panel", "route summary", "slippage/priority fee", "market context", "transaction history"],
+    "trading-terminal": ["market header", "chart", "order book", "order ticket", "positions"],
+    "transaction-monitor": ["network/pending summary", "filters", "transaction table", "receipt inspector", "timeline"],
+    "blockchain-explorer": ["omnibox", "result summary", "tabbed results", "related entities"],
+    "activity-feed": ["filtered stream", "grouped events", "detail on selection"],
+    "timeline": ["ordered history", "state at each step", "current state", "next action"],
+    "logs": ["query bar", "stream/table", "detail panel", "live tail"],
+    "billing": ["plan card", "usage", "invoices", "payment method", "cancel flow"],
+    "settings": ["section nav", "forms with one save pattern", "permissions", "danger zone"],
+    "project-board": ["view switcher", "board columns", "list view", "task detail drawer"],
+    "notification-center": ["unread grouping", "source context", "actions", "preferences"],
+    "audit-log": ["filters", "virtualized event table", "metadata inspector", "export"],
+    "user-management": ["members table", "role editing", "permission matrix", "audit trail"]
+  },
+  "confidence_rules": {
+    "domain": {"high": "two or more domain terms or an explicit --domain hint", "medium": "one domain term", "low": "no signal (default to generic): state the assumption"},
+    "entity": {"high": "an entity noun matched", "medium": "domain default entity", "low": "unknown"},
+    "pattern": {"high": "explicit pattern signal or a distinctive domain default", "medium": "domain default", "low": "generic fallback (entity-list)"},
+    "visual_character": {"high": "taste archetype selected by domain", "medium": "default archetype", "low": "unknown"},
+    "density": {"high": "domain density is defined", "medium": "default density"},
+    "states": {"high": "pattern state list resolved from patterns.json", "medium": "default baseline states"}
+  },
+  "autonomy_policy": {
+    "high": "proceed automatically; no questions",
+    "medium": "choose the safe professional default and note it in the decision record",
+    "low_noncritical": "make a reversible assumption and state it",
+    "low_critical": "ask the user - only for choices that fundamentally change the product (payments/compliance provider, chain/network, multi-tenant model, destructive data policy)"
+  },
+  "never_ask_about": ["spacing", "colors", "sidebar width", "card count", "chart type", "density tier", "icon set", "border radius", "animation timing"],
+  "ask_only_when": ["security or compliance decisions", "payment/chain/provider selection", "data retention or deletion policy", "brand-critical visual identity with an explicit reference"],
+  "structure_guard": "After expansion, choose a structure from engine/blueprint.json. If the chosen structure resolves to a KPI row + chart + table, justify it against anti-generic.json's KPI_ROW_DEFAULT rule or pick a different structure."
+}

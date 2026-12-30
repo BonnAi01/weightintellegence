@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "dashboard-design/intent.schema.json",
+  "title": "UI Intent + Design Decision Record",
+  "description": "Output of scripts/intent_extractor.py. Converts a natural-language request into structured UI requirements and a machine-readable design decision record that feeds the pattern/composition pipeline.",
+  "type": "object",
+  "required": ["request", "domain", "primary_entity", "primary_actions", "primary_pattern", "density", "decision_record"],
+  "additionalProperties": false,
+  "properties": {
+    "request": {"type": "string"},
+    "domain": {"type": "string"},
+    "secondary_domains": {"type": "array", "items": {"type": "string"}},
+    "primary_entity": {"type": "string"},
+    "secondary_entities": {"type": "array", "items": {"type": "string"}},
+    "primary_actions": {"type": "array", "items": {"type": "string"}},
+    "important_information": {"type": "array", "items": {"type": "string"}},
+    "primary_pattern": {"type": "string"},
+    "secondary_patterns": {"type": "array", "items": {"type": "string"}},
+    "density": {"type": "string", "enum": ["compact", "default", "comfortable"]},
+    "visual_style": {"type": "string"},
+    "confidence": {"type": "object", "additionalProperties": {"type": "string", "enum": ["high", "medium", "low"]}},
+    "assumptions": {"type": "array", "items": {"type": "string"}},
+    "decision_record": {
+      "type": "object",
+      "required": ["product", "user", "workflow", "page_type", "density", "theme", "visual_language", "primary_action", "primary_information", "component_strategy", "motion_budget", "visual_intensity_budget", "responsive_strategy"],
+      "additionalProperties": false,
+      "properties": {
+        "product": {"type": "string"},
+        "user": {"type": "string"},
+        "workflow": {"type": "array", "items": {"type": "string"}},
+        "page_type": {"type": "string"},
+        "density": {"type": "string"},
+        "theme": {"type": "string"},
+        "visual_language": {"type": "string"},
+        "primary_action": {"type": "string"},
+        "primary_information": {"type": "array", "items": {"type": "string"}},
+        "secondary_information": {"type": "array", "items": {"type": "string"}},
+        "component_strategy": {"type": "string"},
+        "motion_budget": {"type": "integer"},
+        "visual_intensity_budget": {"type": "integer"},
+        "responsive_strategy": {"type": "object", "additionalProperties": {"type": "string"}}
+      }
+    }
+  }
+}

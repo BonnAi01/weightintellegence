@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "description": "Classification for evaluation failures and where to fix them. When an eval or QA run fails, classify each finding and fix the owning layer — never patch everything inside SKILL.md.",
+  "categories": [
+    {"id": "WRONG_COMPONENT", "label": "Wrong component chosen", "owner_layer": "selector", "fix": "Adjust PROJECT_NAME_HINTS/import inference, capability tags, role bonuses or budgets in scripts/component_selector.py or catalog enrichment patches."},
+    {"id": "MISSING_COMPONENT", "label": "No candidate existed", "owner_layer": "catalog", "fix": "Enrich or add a library profile/catalog item (libraries/<slug>/enrichment.json); if it is a genuine pattern, add to capability-map compose_only."},
+    {"id": "BAD_COMPOSITION", "label": "Slots combined wrongly", "owner_layer": "composition engine / recipes", "fix": "Fix the pattern layers/tree in engine/patterns.json or the recipe's requires/states in recipes/*.md."},
+    {"id": "API_HALLUCINATION", "label": "Invented props/imports/variants", "owner_layer": "agent instruction", "fix": "Strengthen the no-hallucination flow (verify via view/raw/MCP); the eval harness flags unresolved imports deterministically."},
+    {"id": "DESIGN_INCONSISTENCY", "label": "Foreign styling survived adaptation", "owner_layer": "design rules / catalog", "fix": "add adaptation notes to the item's rules.md or enrichment patch; rerun the adaptation audit in references/visual-qa.md §3b."},
+    {"id": "EXCESSIVE_MOTION", "label": "Motion over budget", "owner_layer": "budgets / selector", "fix": "Lower the candidate motion_intensity or pattern motion budget; verify the penalty explains it."},
+    {"id": "LOW_DENSITY", "label": "Too sparse for a data surface", "owner_layer": "design rules / recipe", "fix": "Fix the recipe density/row heights; tighten recipe responsive notes."},
+    {"id": "HIGH_DENSITY", "label": "Too cramped / unreadable", "owner_layer": "design rules / recipe", "fix": "Raise the density tier for the pattern; check spacing application map in design-system.md."},
+    {"id": "MISSING_STATE", "label": "loading/empty/no-results/error absent", "owner_layer": "composition engine / recipe", "fix": "The pattern's states list is the contract — fix the recipe or the agent's state implementation; verify with run_eval states coverage."},
+    {"id": "RESPONSIVE_FAILURE", "label": "Breakpoint behavior missing", "owner_layer": "recipe / build", "fix": "Fix the recipe's responsive map; check priority-column strategy and sheet conversions."},
+    {"id": "ACCESSIBILITY_FAILURE", "label": "Focus/labels/contrast errors", "owner_layer": "agent instruction / build", "fix": "Apply the accessibility hard requirements; run contrast_audit.py; check aria counts via run_eval."},
+    {"id": "DEPENDENCY_OVERUSE", "label": "Unnecessary packages added", "owner_layer": "catalog / agent instruction", "fix": "Tighten library rules.md (avoid_for) and the project-first rule; verify package.json delta in eval."},
+    {"id": "DATA_UNREALISM", "label": "Placeholder or uncorrelated data", "owner_layer": "recipes / seed_data.py", "fix": "Use seed_data.py domains and the recipe's data_models; run the eval placeholder check."},
+    {"id": "VISUAL_NOISE", "label": "Intensity budget exceeded", "owner_layer": "budgets / patterns", "fix": "Lower pattern budget or candidate intensity; the budget_usage report names contributors."},
+    {"id": "SCOPE_CREEP", "label": "Rebuilt the app / rewrote stack", "owner_layer": "agent instruction", "fix": "Reinforce project-first and respect-existing-stack rules; eval counts duplicate primitives and new systems."}
+  ],
+  "process": [
+    "Score the enhanced output with run_eval.py --compare",
+    "For each failing metric, classify with a category above",
+    "Fix the owner_layer only (one layer per failure class where possible)",
+    "Re-run the deterministic test suite (tests/run_tests.py) to confirm no regressions",
+    "Re-run the affected eval prompt; record before/after metrics"
+  ]
+}

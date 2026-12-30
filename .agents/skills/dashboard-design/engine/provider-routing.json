@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "description": "Scope-aware provider routing. Scope determines which sources are worth querying before any search happens: screen problems go to composition references, section problems to blocks, component needs to component sources, primitives stay with the project/foundation.",
+  "scopes": {
+    "primitive": "single control/element owned by the project or foundation",
+    "component": "self-contained UI unit",
+    "section": "a meaningful band of a page",
+    "screen": "a full page composition",
+    "application": "multi-screen architecture or starter",
+    "reference": "structure, rhythm or hierarchy knowledge only"
+  },
+  "routes": [
+    {"scope": "primitive", "preferred": ["project", "shadcn"], "live_providers": []},
+    {"scope": "component", "preferred": ["project", "static-catalogs", "21st-dev"], "live_providers": ["21st-dev"]},
+    {"scope": "section", "preferred": ["watermelon:blocks", "watermelon:showcases", "21st-dev"], "live_providers": ["watermelon", "21st-dev"]},
+    {"scope": "screen", "preferred": ["watermelon:dashboards", "watermelon:showcases", "21st-dev:dashboards"], "live_providers": ["watermelon", "21st-dev"]},
+    {"scope": "application", "preferred": ["watermelon:templates", "project"], "live_providers": ["watermelon"]},
+    {"scope": "reference", "preferred": ["watermelon:dashboards", "watermelon:showcases", "watermelon:blocks"], "live_providers": ["watermelon"]}
+  ],
+  "capability_overrides": [
+    {"capabilities": ["wallet-card", "wallet-connect", "wallet-switcher", "swap", "order-book", "order-form", "token-card", "token-input", "transaction-history", "pool-position", "address-display", "price-chart", "portfolio", "allocation"], "preferred": ["project", "oxygen-ui"], "live_providers": []},
+    {"capabilities": ["animated-number", "notification", "task-list", "stepper", "progress-ring", "digit-transition", "destructive-action", "confirmation", "number-animation"], "preferred": ["project", "static-catalogs"], "live_providers": []},
+    {"capabilities": ["agent-activity", "tool-call", "streaming", "chat", "prompt-input", "terminal", "logging", "diff", "code-block", "timeline", "activity-feed"], "preferred": ["project", "21st-dev", "static-catalogs"], "live_providers": ["21st-dev"]},
+    {"capabilities": ["sidebar", "navigation", "command-menu", "data-table", "form", "dialog", "drawer", "action", "input", "select", "badge", "tabs", "pagination"], "preferred": ["project", "shadcn"], "live_providers": []},
+    {"capabilities": ["kpi", "metric-card", "line-chart", "bar-chart", "area-chart", "chart", "heatmap", "funnel", "gauge", "sparkline"], "preferred": ["project", "static-catalogs", "watermelon:dashboards"], "live_providers": ["watermelon"]}
+  ],
+  "minimization": {
+    "max_live_providers_per_capability": 1,
+    "fallback_order": "try the first live provider; only move to the next when it is unavailable or returns nothing usable",
+    "rules": [
+      "Never query every provider for one requirement.",
+      "Primitives are never searched on live providers when the project or foundation satisfies them.",
+      "Screen and section composition references come from the curated composition provider; component discovery comes from the marketplace.",
+      "A domain catalog (e.g. Oxygen UI) outranks both live providers for its domain capabilities.",
+      "If one provider is unavailable, degrade to the next source - never block the task."
+    ]
+  },
+  "scope_inference": {
+    "primitive_capabilities": ["action", "form", "input", "textarea", "select", "combobox", "multi-select", "checkbox", "radio", "switch", "slider", "dialog", "drawer", "sheet", "popover", "tooltip", "dropdown-menu", "context-menu", "badge", "status", "avatar", "tabs", "segmented-control", "breadcrumb", "pagination", "skeleton", "spinner", "progress", "scroll-area", "container", "layout", "data-table"],
+    "section_signals": ["section", "panel", "strip", "banner", "hero", "pricing", "footer", "cta", "sidebar", "empty state", "activity", "breakdown", "block"],
+    "screen_signals": ["dashboard", "screen", "page", "composition", "layout", "overview", "console", "terminal", "analytics", "crm", "finance", "financial", "operations", "monitoring", "admin", "settings", "saas", "insights", "reporting", "commerce"],
+    "application_signals": ["template", "starter", "boilerplate", "full app", "application", "multi-page"]
+  }
+}

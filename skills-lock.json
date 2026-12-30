@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "21st": {
+      "commit": "df405a0a46c08e0eb8bd90d51b44db2eeea6c67e",
+      "computedHash": "d2e8c4ee13774d2a3289ddd6aac2f2dc4e1f1875465c0d0d5577a7ab76c49bcf",
+      "skillPath": "skills/21st/SKILL.md",
+      "source": "21st-dev/skill",
+      "sourceType": "github"
+    },
+    "dashboard-design": {
+      "commit": "c62647321c96f52c683a094ced281b89b0bde96d",
+      "computedHash": "c80c2d185488bd0f954866eb325c02c0bb466cf313cd9a9ed36efae60890d82b",
+      "skillPath": "skills/dashboard-design/SKILL.md",
+      "source": "mridulthareja/dashboard-skill",
+      "sourceType": "github"
+    },
+    "ui-ux-pro-max": {
+      "commit": "c5bf3c9af7498dd38ffc0cf74b3c244208d42ea6",
+      "computedHash": "c0ef2d65d90faebbd6e7a6b2a3a0345f88c514d0e457f055dcafe3b90755c89c",
+      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

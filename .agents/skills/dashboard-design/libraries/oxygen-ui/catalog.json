@@ -1,0 +1,3796 @@
+{
+  "library": "oxygen-ui",
+  "updated": "2026-09-19",
+  "generator": "manual-curation@1",
+  "items": [
+    {
+      "id": "oxygen-ui/progress-ring",
+      "name": "progress-ring",
+      "title": "Progress Ring",
+      "library": "oxygen-ui",
+      "category": "status-feedback-network",
+      "purpose": "Circular SVG progress ring widget.",
+      "capabilities": [
+        "progress-ring",
+        "progress"
+      ],
+      "tags": [
+        "tier:generic"
+      ],
+      "best_for": [
+        "portfolio goal completion",
+        "staking or confirmation progress"
+      ],
+      "avoid_for": [
+        "dense tables",
+        "replacing an existing progress primitive"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): reduced-motion handling. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/progress-ring.json",
+      "source": "https://www.oxygenui.xyz/r/progress-ring.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "status-feedback-network surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/solana-wallet-card",
+      "name": "solana-wallet-card",
+      "title": "Solana Wallet Card",
+      "library": "oxygen-ui",
+      "category": "account-identity",
+      "purpose": "A light glassmorphic wallet card featuring overlapping token avatars, PnL percentage badge, and Swap/Send action buttons.",
+      "capabilities": [
+        "wallet-card",
+        "balance-display",
+        "blockchain-identity"
+      ],
+      "tags": [
+        "tier:web3",
+        "domain:solana",
+        "domain:web3"
+      ],
+      "best_for": [
+        "wallet dashboard header",
+        "account identity surface",
+        "portfolio hero card"
+      ],
+      "avoid_for": [
+        "non-web3 products",
+        "dense data tables",
+        "replacing a project wallet card"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): reduced-motion handling, focus styles. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [
+        "motion",
+        "lucide-react",
+        "thesvg"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "oxygen-ui/solana-token-card",
+        "oxygen-ui/address-display",
+        "shadcn/card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/solana-wallet-card.json",
+      "source": "https://www.oxygenui.xyz/r/solana-wallet-card.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "account-identity surface"
+      ],
+      "data_shape": "{ address, displayName, balanceSol, balanceUsd, changePct, tokens[] }",
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/family-drawer",
+      "name": "family-drawer",
+      "title": "Family Drawer",
+      "library": "oxygen-ui",
+      "category": "overlays",
+      "purpose": "A bottom drawer with smooth, morphing transitions between stacked views, inspired by the Family app. Built on Vaul.",
+      "capabilities": [
+        "drawer",
+        "sheet",
+        "navigation"
+      ],
+      "tags": [
+        "tier:generic"
+      ],
+      "best_for": [
+        "mobile stacked detail flows",
+        "multi-view sheets"
+      ],
+      "avoid_for": [
+        "desktop-first products",
+        "replacing the project drawer system"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): focus styles. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [
+        "motion",
+        "vaul"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/drawer"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/family-drawer.json",
+      "source": "https://www.oxygenui.xyz/r/family-drawer.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "overlays surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/input-morph-message",
+      "name": "input-morph-message",
+      "title": "Morph Input",
+      "library": "oxygen-ui",
+      "category": "core-primitives",
+      "purpose": "An input bar that morphs its text content into a message bubble when submitted.",
+      "capabilities": [
+        "input",
+        "form",
+        "animation"
+      ],
+      "tags": [
+        "tier:generic"
+      ],
+      "best_for": [
+        "prompt/feedback input with morphing affordance",
+        "lightweight composer"
+      ],
+      "avoid_for": [
+        "dense forms",
+        "replacing project input primitives"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): focus styles. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [
+        "motion",
+        "@radix-ui/react-icons"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/field"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/input-morph-message.json",
+      "source": "https://www.oxygenui.xyz/r/input-morph-message.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "core-primitives surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/gooey-menu",
+      "name": "gooey-menu",
+      "title": "Gooey Menu",
+      "library": "oxygen-ui",
+      "category": "overlays",
+      "purpose": "A floating action menu with a fluid gooey SVG filter expansion.",
+      "capabilities": [
+        "dropdown-menu",
+        "animation"
+      ],
+      "tags": [
+        "tier:generic"
+      ],
+      "best_for": [
+        "expressive single-trigger menus",
+        "marketing nav moments"
+      ],
+      "avoid_for": [
+        "dense enterprise toolbars",
+        "repeated toolbar use"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): reduced-motion handling. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [
+        "@radix-ui/react-icons"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/button"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/gooey-menu.json",
+      "source": "https://www.oxygenui.xyz/r/gooey-menu.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "overlays surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/family-popover-menu",
+      "name": "family-popover-menu",
+      "title": "Family Popover",
+      "library": "oxygen-ui",
+      "category": "overlays",
+      "purpose": "A circular trigger button that expands into a smooth menu card.",
+      "capabilities": [
+        "popover",
+        "dropdown-menu"
+      ],
+      "tags": [
+        "tier:generic"
+      ],
+      "best_for": [
+        "context menus and compact popovers",
+        "mobile sheet fallback"
+      ],
+      "avoid_for": [
+        "primary navigation",
+        "dense tables"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping.",
+      "dependencies": [
+        "motion",
+        "@radix-ui/react-icons"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/popover"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/family-popover-menu.json",
+      "source": "https://www.oxygenui.xyz/r/family-popover-menu.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "overlays surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/underlay-action-sheet",
+      "name": "underlay-action-sheet",
+      "title": "Action Sheet",
+      "library": "oxygen-ui",
+      "category": "overlays",
+      "purpose": "An iOS-inspired underlay action sheet with drag-to-resize gesture physics.",
+      "capabilities": [
+        "sheet",
+        "action",
+        "drawer"
+      ],
+      "tags": [
+        "tier:generic"
+      ],
+      "best_for": [
+        "mobile action sheets",
+        "contextual confirmations"
+      ],
+      "avoid_for": [
+        "desktop-only apps",
+        "replacing the project modal system"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping.",
+      "dependencies": [
+        "motion",
+        "@radix-ui/react-icons"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/sheet"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/underlay-action-sheet.json",
+      "source": "https://www.oxygenui.xyz/r/underlay-action-sheet.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "overlays surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/error-state-shake",
+      "name": "error-state-shake",
+      "title": "Error Shake",
+      "library": "oxygen-ui",
+      "category": "status-feedback-network",
+      "purpose": "An input validation error animation with multi-segment keyframe shake.",
+      "capabilities": [
+        "error-state",
+        "status",
+        "animation"
+      ],
+      "tags": [
+        "tier:generic"
+      ],
+      "best_for": [
+        "failed transaction feedback",
+        "auth or form error moments"
+      ],
+      "avoid_for": [
+        "routine validation noise",
+        "dense tables"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): reduced-motion handling. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/alert"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/error-state-shake.json",
+      "source": "https://www.oxygenui.xyz/r/error-state-shake.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "status-feedback-network surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/spinning-counter",
+      "name": "spinning-counter",
+      "title": "Spin Counter",
+      "library": "oxygen-ui",
+      "category": "core-primitives",
+      "purpose": "A mechanical reel counter with vertical digit column rolling.",
+      "capabilities": [
+        "animated-number",
+        "digit-transition",
+        "number-animation"
+      ],
+      "tags": [
+        "tier:generic"
+      ],
+      "best_for": [
+        "live numeric readouts",
+        "balance and price counters"
+      ],
+      "avoid_for": [
+        "animating every metric",
+        "table cells"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 2,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping.",
+      "dependencies": [],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/spinning-counter.json",
+      "source": "https://www.oxygenui.xyz/r/spinning-counter.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "core-primitives surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/success-check",
+      "name": "success-check",
+      "title": "Success Check",
+      "library": "oxygen-ui",
+      "category": "status-feedback-network",
+      "purpose": "A success checkmark icon with rotation, scale, blur, and stroke drawing animation.",
+      "capabilities": [
+        "status",
+        "animation"
+      ],
+      "tags": [
+        "tier:generic"
+      ],
+      "best_for": [
+        "transaction success confirmation",
+        "completed checkout moment"
+      ],
+      "avoid_for": [
+        "surfaces without async completions"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 2,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): reduced-motion handling. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/success-check.json",
+      "source": "https://www.oxygenui.xyz/r/success-check.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "status-feedback-network surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/solana-identity-card",
+      "name": "solana-identity-card",
+      "title": "Identity Card",
+      "library": "oxygen-ui",
+      "category": "account-identity",
+      "purpose": "A Solana wallet identity card displaying domain name, cluster, balance, and one-click copy.",
+      "capabilities": [
+        "blockchain-identity",
+        "wallet-card"
+      ],
+      "tags": [
+        "tier:web3",
+        "domain:solana",
+        "domain:web3"
+      ],
+      "best_for": [
+        "web3 profile and identity surfaces",
+        "account switcher header"
+      ],
+      "avoid_for": [
+        "non-web3 products",
+        "profiles without chain identity"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): reduced-motion handling, focus styles. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "oxygen-ui/solana-wallet-card",
+        "shadcn/avatar"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/solana-identity-card.json",
+      "source": "https://www.oxygenui.xyz/r/solana-identity-card.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "account-identity surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/solana-token-card",
+      "name": "solana-token-card",
+      "title": "Token Card",
+      "library": "oxygen-ui",
+      "category": "tokens-assets",
+      "purpose": "A token balance and portfolio card with hide/reveal toggle and SPL token metrics.",
+      "capabilities": [
+        "token-card",
+        "balance-display",
+        "crypto-price"
+      ],
+      "tags": [
+        "tier:web3",
+        "domain:solana",
+        "domain:web3"
+      ],
+      "best_for": [
+        "token holdings lists",
+        "asset detail panels",
+        "token pickers"
+      ],
+      "avoid_for": [
+        "non-token products",
+        "dense financial tables without token semantics"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): reduced-motion handling, focus styles. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "oxygen-ui/solana-wallet-card",
+        "shadcn/card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/solana-token-card.json",
+      "source": "https://www.oxygenui.xyz/r/solana-token-card.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "tokens-assets surface"
+      ],
+      "data_shape": "{ symbol, name, balance, price, changePct, mint }",
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/solana-transaction-status",
+      "name": "solana-transaction-status",
+      "title": "Transaction Status",
+      "library": "oxygen-ui",
+      "category": "transactions-activity",
+      "purpose": "A transaction activity status banner displaying signature, slot number, and state.",
+      "capabilities": [
+        "transaction-status",
+        "signature-status",
+        "progress"
+      ],
+      "tags": [
+        "tier:web3",
+        "domain:solana",
+        "domain:web3"
+      ],
+      "best_for": [
+        "transaction detail status panel",
+        "confirmation tracking",
+        "receipt-like confirmation"
+      ],
+      "avoid_for": [
+        "products without transactions",
+        "tables of many statuses (use txn-table)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): reduced-motion handling. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "oxygen-ui/txn-table",
+        "shadcn/card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/solana-transaction-status.json",
+      "source": "https://www.oxygenui.xyz/r/solana-transaction-status.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "transactions-activity surface"
+      ],
+      "data_shape": "{ signature, status, confirmationState, slot, fee }",
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/solana-nft-card",
+      "name": "solana-nft-card",
+      "title": "NFT Card",
+      "library": "oxygen-ui",
+      "category": "tokens-assets",
+      "purpose": "A Solana NFT asset showcase card featuring floor price, rarity rank, and trait attributes.",
+      "capabilities": [
+        "nft-card",
+        "token-card"
+      ],
+      "tags": [
+        "tier:web3",
+        "domain:solana",
+        "domain:web3"
+      ],
+      "best_for": [
+        "NFT galleries and collections",
+        "asset detail views"
+      ],
+      "avoid_for": [
+        "fungible-only products",
+        "dense tables"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): reduced-motion handling. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/solana-nft-card.json",
+      "source": "https://www.oxygenui.xyz/r/solana-nft-card.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "tokens-assets surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/crypto-wallet-dashboard",
+      "name": "crypto-wallet-dashboard",
+      "title": "Wallet Dashboard",
+      "library": "oxygen-ui",
+      "category": "compositions",
+      "purpose": "A mobile crypto wallet dashboard with account navigation, balance breakdown, drawer navigation, and settings sheet.",
+      "capabilities": [
+        "wallet-card",
+        "portfolio",
+        "balance-display",
+        "blockchain-activity"
+      ],
+      "tags": [
+        "tier:web3",
+        "domain:solana",
+        "domain:web3"
+      ],
+      "best_for": [
+        "complete wallet dashboard surface",
+        "starting composition for wallet apps"
+      ],
+      "avoid_for": [
+        "non-web3 products",
+        "shipping unadapted"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): aria labels. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "oxygen-ui/crypto-wallet-main",
+        "oxygen-ui/activity-feed"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/crypto-wallet-dashboard.json",
+      "source": "https://www.oxygenui.xyz/r/crypto-wallet-dashboard.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "compositions surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/crypto-user-profile",
+      "name": "crypto-user-profile",
+      "title": "User Profile",
+      "library": "oxygen-ui",
+      "category": "account-identity",
+      "purpose": "A crypto user profile card displaying handle, trade volume metrics, follower statistics, and profile management actions.",
+      "capabilities": [
+        "blockchain-identity",
+        "avatar",
+        "activity-feed"
+      ],
+      "tags": [
+        "tier:web3",
+        "domain:solana",
+        "domain:web3"
+      ],
+      "best_for": [
+        "web3 profile pages",
+        "account detail header"
+      ],
+      "avoid_for": [
+        "non-web3 products"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "oxygen-ui/solana-identity-card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/crypto-user-profile.json",
+      "source": "https://www.oxygenui.xyz/r/crypto-user-profile.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "account-identity surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/crypto-trading-terminal",
+      "name": "crypto-trading-terminal",
+      "title": "Trading Terminal",
+      "library": "oxygen-ui",
+      "category": "compositions",
+      "purpose": "A dark crypto trading workspace with inline token swap, interactive balance chart, and multi-wallet asset cards.",
+      "capabilities": [
+        "order-book",
+        "order-form",
+        "price-chart",
+        "trade-action",
+        "swap"
+      ],
+      "tags": [
+        "tier:trading",
+        "domain:web3",
+        "domain:trading"
+      ],
+      "best_for": [
+        "trading terminal composition",
+        "advanced trading surface"
+      ],
+      "avoid_for": [
+        "portfolio-only apps",
+        "non-trading products",
+        "shipping unadapted"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 4,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): aria labels, focus styles. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "oxygen-ui/order-book",
+        "oxygen-ui/price-chart"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/crypto-trading-terminal.json",
+      "source": "https://www.oxygenui.xyz/r/crypto-trading-terminal.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "compositions surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/crypto-wallet-main",
+      "name": "crypto-wallet-main",
+      "title": "Main Wallet",
+      "library": "oxygen-ui",
+      "category": "compositions",
+      "purpose": "A mobile crypto wallet main balance screen with account switcher and SPL token balances.",
+      "capabilities": [
+        "wallet-card",
+        "portfolio",
+        "balance-display"
+      ],
+      "tags": [
+        "tier:web3",
+        "domain:solana",
+        "domain:web3"
+      ],
+      "best_for": [
+        "wallet main surface",
+        "balance + token overview"
+      ],
+      "avoid_for": [
+        "non-web3 products"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "oxygen-ui/crypto-wallet-dashboard"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/crypto-wallet-main.json",
+      "source": "https://www.oxygenui.xyz/r/crypto-wallet-main.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "compositions surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/crypto-wallet-drawer",
+      "name": "crypto-wallet-drawer",
+      "title": "Wallet Drawer",
+      "library": "oxygen-ui",
+      "category": "overlays",
+      "purpose": "A dark slide-out wallet menu drawer displaying verified domain identity and network options.",
+      "capabilities": [
+        "wallet-switcher",
+        "drawer"
+      ],
+      "tags": [
+        "tier:web3",
+        "domain:solana",
+        "domain:web3"
+      ],
+      "best_for": [
+        "wallet switching drawer",
+        "account management on desktop"
+      ],
+      "avoid_for": [
+        "non-wallet products"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): focus styles. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "oxygen-ui/wallet-sheet"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/crypto-wallet-drawer.json",
+      "source": "https://www.oxygenui.xyz/r/crypto-wallet-drawer.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "overlays surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/crypto-wallet-menu-sheet",
+      "name": "crypto-wallet-menu-sheet",
+      "title": "Menu Sheet",
+      "library": "oxygen-ui",
+      "category": "overlays",
+      "purpose": "A light navigation menu sheet featuring search bar and Web3 ecosystem links.",
+      "capabilities": [
+        "wallet-switcher",
+        "sheet"
+      ],
+      "tags": [
+        "tier:web3",
+        "domain:solana",
+        "domain:web3"
+      ],
+      "best_for": [
+        "mobile wallet menu",
+        "account actions sheet"
+      ],
+      "avoid_for": [
+        "non-wallet products"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "oxygen-ui/wallet-sheet"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/crypto-wallet-menu-sheet.json",
+      "source": "https://www.oxygenui.xyz/r/crypto-wallet-menu-sheet.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "overlays surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/crypto-wallet-settings",
+      "name": "crypto-wallet-settings",
+      "title": "Wallet Settings",
+      "library": "oxygen-ui",
+      "category": "account-identity",
+      "purpose": "A dark wallet settings overlay with account management, RPC options, and developer settings.",
+      "capabilities": [
+        "form",
+        "switch",
+        "input"
+      ],
+      "tags": [
+        "tier:web3",
+        "domain:solana",
+        "domain:web3"
+      ],
+      "best_for": [
+        "wallet settings sections",
+        "network and security preferences"
+      ],
+      "avoid_for": [
+        "non-wallet products"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/field"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/crypto-wallet-settings.json",
+      "source": "https://www.oxygenui.xyz/r/crypto-wallet-settings.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "account-identity surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/crypto-explore-categories",
+      "name": "crypto-explore-categories",
+      "title": "Explore Categories",
+      "library": "oxygen-ui",
+      "category": "tokens-assets",
+      "purpose": "An explore categories hub with category pills, trending SPL tokens list, and oracle footnotes.",
+      "capabilities": [
+        "token-card",
+        "navigation",
+        "container"
+      ],
+      "tags": [
+        "tier:web3",
+        "domain:solana",
+        "domain:web3"
+      ],
+      "best_for": [
+        "discovery/category browsing in web3 apps"
+      ],
+      "avoid_for": [
+        "non-web3 catalogs"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/crypto-explore-categories.json",
+      "source": "https://www.oxygenui.xyz/r/crypto-explore-categories.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "tokens-assets surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/crypto-swap-box",
+      "name": "crypto-swap-box",
+      "title": "Swap Box",
+      "library": "oxygen-ui",
+      "category": "swap-trading",
+      "purpose": "A token swap card with pay and receive input fields and instant token swap flip.",
+      "capabilities": [
+        "swap",
+        "token-input",
+        "token-pair",
+        "slippage",
+        "priority-fee"
+      ],
+      "tags": [
+        "tier:trading",
+        "domain:web3",
+        "domain:trading"
+      ],
+      "best_for": [
+        "swap interface core",
+        "DEX execution panel"
+      ],
+      "avoid_for": [
+        "non-trading products",
+        "shipping unadapted"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 4,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): reduced-motion handling, focus styles. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "oxygen-ui/token-input",
+        "oxygen-ui/trade-buttons"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/crypto-swap-box.json",
+      "source": "https://www.oxygenui.xyz/r/crypto-swap-box.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "swap-trading surface"
+      ],
+      "data_shape": "{ inputToken, outputToken, inputAmount, outputAmount, priceImpact, slippage, route, priorityFee }",
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/crypto-prediction-candidate-card",
+      "name": "crypto-prediction-candidate-card",
+      "title": "Candidate Card",
+      "library": "oxygen-ui",
+      "category": "tokens-assets",
+      "purpose": "A prediction market event card with YES and NO pool odds breakdown and total volume.",
+      "capabilities": [
+        "prediction",
+        "token-card",
+        "trend"
+      ],
+      "tags": [
+        "tier:web3",
+        "domain:solana",
+        "domain:web3"
+      ],
+      "best_for": [
+        "prediction/outcome market surfaces",
+        "event candidate cards"
+      ],
+      "avoid_for": [
+        "non-crypto products"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/crypto-prediction-candidate-card.json",
+      "source": "https://www.oxygenui.xyz/r/crypto-prediction-candidate-card.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "tokens-assets surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/crypto-sales-candlestick-chart",
+      "name": "crypto-sales-candlestick-chart",
+      "title": "Candlestick Chart",
+      "library": "oxygen-ui",
+      "category": "charts-metrics-portfolio",
+      "purpose": "A sales analytics card featuring candlestick sparkline bars with green glow.",
+      "capabilities": [
+        "price-chart",
+        "chart"
+      ],
+      "tags": [
+        "tier:trading",
+        "domain:financial",
+        "domain:trading"
+      ],
+      "best_for": [
+        "candlestick market data",
+        "price action analysis"
+      ],
+      "avoid_for": [
+        "non-market products",
+        "decorative charts"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 2,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "oxygen-ui/price-chart"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/crypto-sales-candlestick-chart.json",
+      "source": "https://www.oxygenui.xyz/r/crypto-sales-candlestick-chart.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "charts-metrics-portfolio surface"
+      ],
+      "data_shape": "{ candles[], interval, asset }",
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/crypto-sales-segmented-bars",
+      "name": "crypto-sales-segmented-bars",
+      "title": "Segmented Bars",
+      "library": "oxygen-ui",
+      "category": "charts-metrics-portfolio",
+      "purpose": "A sales analytics card featuring segmented horizontal status level bars.",
+      "capabilities": [
+        "bar-chart",
+        "chart"
+      ],
+      "tags": [
+        "tier:financial",
+        "domain:financial"
+      ],
+      "best_for": [
+        "segment comparison in crypto analytics",
+        "sales/volume breakdown"
+      ],
+      "avoid_for": [
+        "generic analytics without market semantics (use project chart)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/chart"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/crypto-sales-segmented-bars.json",
+      "source": "https://www.oxygenui.xyz/r/crypto-sales-segmented-bars.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "charts-metrics-portfolio surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/crypto-sales-vertical-graph",
+      "name": "crypto-sales-vertical-graph",
+      "title": "Vertical Graph",
+      "library": "oxygen-ui",
+      "category": "charts-metrics-portfolio",
+      "purpose": "A sales analytics card featuring vertical bar graph with top glow tips.",
+      "capabilities": [
+        "bar-chart",
+        "chart"
+      ],
+      "tags": [
+        "tier:financial",
+        "domain:financial"
+      ],
+      "best_for": [
+        "vertical market/volume graphs"
+      ],
+      "avoid_for": [
+        "generic analytics without market semantics"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/chart"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/crypto-sales-vertical-graph.json",
+      "source": "https://www.oxygenui.xyz/r/crypto-sales-vertical-graph.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "charts-metrics-portfolio surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/crypto-tvl-analytics-chart",
+      "name": "crypto-tvl-analytics-chart",
+      "title": "TVL Chart",
+      "library": "oxygen-ui",
+      "category": "charts-metrics-portfolio",
+      "purpose": "A tactical TVL analytics card featuring crosshair line chart tooltip and timeframe tabs.",
+      "capabilities": [
+        "line-chart",
+        "chart",
+        "portfolio"
+      ],
+      "tags": [
+        "tier:web3",
+        "domain:web3",
+        "domain:defi"
+      ],
+      "best_for": [
+        "TVL and protocol analytics",
+        "portfolio value over time"
+      ],
+      "avoid_for": [
+        "non-DeFi analytics"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/chart"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/crypto-tvl-analytics-chart.json",
+      "source": "https://www.oxygenui.xyz/r/crypto-tvl-analytics-chart.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "charts-metrics-portfolio surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/crypto-tvl-sparkbar-widget",
+      "name": "crypto-tvl-sparkbar-widget",
+      "title": "Sparkbar Widget",
+      "library": "oxygen-ui",
+      "category": "charts-metrics-portfolio",
+      "purpose": "A mini transactions sparkbar widget with soundwave bar graph.",
+      "capabilities": [
+        "sparkline",
+        "price-ticker",
+        "crypto-price"
+      ],
+      "tags": [
+        "tier:web3",
+        "domain:web3",
+        "domain:defi"
+      ],
+      "best_for": [
+        "compact TVL/price ticker",
+        "header or card accent"
+      ],
+      "avoid_for": [
+        "primary analytics surface"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping.",
+      "dependencies": [
+        "utils"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/crypto-tvl-sparkbar-widget.json",
+      "source": "https://www.oxygenui.xyz/r/crypto-tvl-sparkbar-widget.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "charts-metrics-portfolio surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/toggle-pill",
+      "name": "toggle-pill",
+      "title": "Toggle Pill",
+      "library": "oxygen-ui",
+      "category": "core-primitives",
+      "purpose": "A 74x28px toggle track with 44x22px sliding capsule thumb supporting spring physics, CSS transitions, and styling presets.",
+      "capabilities": [
+        "switch",
+        "action"
+      ],
+      "tags": [
+        "tier:generic"
+      ],
+      "best_for": [
+        "compact on/off or filter toggles"
+      ],
+      "avoid_for": [
+        "primary form controls with labels"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 2,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): reduced-motion handling, explicit roles, keyboard handlers, focus styles. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/switch"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/toggle-pill.json",
+      "source": "https://www.oxygenui.xyz/r/toggle-pill.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "core-primitives surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/animated-switch",
+      "name": "animated-switch",
+      "title": "Animated Switch",
+      "library": "oxygen-ui",
+      "category": "core-primitives",
+      "purpose": "Animated Switch component for Oxygen UI.",
+      "capabilities": [
+        "switch",
+        "animation"
+      ],
+      "tags": [
+        "tier:generic"
+      ],
+      "best_for": [
+        "settings toggles where motion fits brand"
+      ],
+      "avoid_for": [
+        "dense enterprise settings without motion budget"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 2,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): explicit roles, focus styles. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/switch"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/animated-switch.json",
+      "source": "https://www.oxygenui.xyz/r/animated-switch.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "core-primitives surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/animated-tabs",
+      "name": "animated-tabs",
+      "title": "Animated Tabs",
+      "library": "oxygen-ui",
+      "category": "navigation",
+      "purpose": "Animated Tabs component for Oxygen UI.",
+      "capabilities": [
+        "tabs",
+        "animation"
+      ],
+      "tags": [
+        "tier:generic"
+      ],
+      "best_for": [
+        "view switching with motion",
+        "crypto product sections"
+      ],
+      "avoid_for": [
+        "dense enterprise detail pages (prefer quiet tabs)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): reduced-motion handling, explicit roles, focus styles. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/tabs"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/animated-tabs.json",
+      "source": "https://www.oxygenui.xyz/r/animated-tabs.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "navigation surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/card-stack",
+      "name": "card-stack",
+      "title": "Card Stack",
+      "library": "oxygen-ui",
+      "category": "core-primitives",
+      "purpose": "Card Stack component for Oxygen UI.",
+      "capabilities": [
+        "carousel",
+        "container",
+        "animation"
+      ],
+      "tags": [
+        "tier:generic"
+      ],
+      "best_for": [
+        "featured card carousels",
+        "card stack interactions"
+      ],
+      "avoid_for": [
+        "dense data surfaces",
+        "replacing list views"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping.",
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/card-stack.json",
+      "source": "https://www.oxygenui.xyz/r/card-stack.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "core-primitives surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/crypto-checkout-card",
+      "name": "crypto-checkout-card",
+      "title": "Checkout Card",
+      "library": "oxygen-ui",
+      "category": "compositions",
+      "purpose": "Crypto Checkout Card component for Oxygen UI.",
+      "capabilities": [
+        "checkout",
+        "token-input",
+        "form"
+      ],
+      "tags": [
+        "tier:web3",
+        "domain:solana",
+        "domain:web3"
+      ],
+      "best_for": [
+        "crypto checkout flow",
+        "payment confirmation"
+      ],
+      "avoid_for": [
+        "fiat-only checkout without token semantics"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): reduced-motion handling. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "oxygen-ui/crypto-subscription-card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/crypto-checkout-card.json",
+      "source": "https://www.oxygenui.xyz/r/crypto-checkout-card.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "compositions surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/crypto-subscription-card",
+      "name": "crypto-subscription-card",
+      "title": "Subscription Card",
+      "library": "oxygen-ui",
+      "category": "compositions",
+      "purpose": "Crypto Subscription Card component for Oxygen UI.",
+      "capabilities": [
+        "subscription",
+        "form",
+        "action"
+      ],
+      "tags": [
+        "tier:web3",
+        "domain:solana",
+        "domain:web3"
+      ],
+      "best_for": [
+        "crypto subscription/recurring plans"
+      ],
+      "avoid_for": [
+        "non-crypto billing"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): reduced-motion handling. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "oxygen-ui/crypto-checkout-card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/crypto-subscription-card.json",
+      "source": "https://www.oxygenui.xyz/r/crypto-subscription-card.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "compositions surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/family-dialog",
+      "name": "family-dialog",
+      "title": "Family Dialog",
+      "library": "oxygen-ui",
+      "category": "overlays",
+      "purpose": "Family Dialog component for Oxygen UI.",
+      "capabilities": [
+        "dialog"
+      ],
+      "tags": [
+        "tier:generic"
+      ],
+      "best_for": [
+        "focused single-action dialogs"
+      ],
+      "avoid_for": [
+        "replacing project dialog system"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping.",
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/dialog"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/family-dialog.json",
+      "source": "https://www.oxygenui.xyz/r/family-dialog.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "overlays surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/financial-metrics-grid",
+      "name": "financial-metrics-grid",
+      "title": "Metrics Grid",
+      "library": "oxygen-ui",
+      "category": "charts-metrics-portfolio",
+      "purpose": "Financial Metrics Grid component for Oxygen UI.",
+      "capabilities": [
+        "kpi",
+        "metric-card",
+        "layout"
+      ],
+      "tags": [
+        "tier:financial",
+        "domain:financial"
+      ],
+      "best_for": [
+        "financial KPI grid",
+        "portfolio metrics band"
+      ],
+      "avoid_for": [
+        "generic dashboard KPI row without financial semantics"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): reduced-motion handling. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/financial-metrics-grid.json",
+      "source": "https://www.oxygenui.xyz/r/financial-metrics-grid.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "charts-metrics-portfolio surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/gauge",
+      "name": "gauge",
+      "title": "Gauge",
+      "library": "oxygen-ui",
+      "category": "charts-metrics-portfolio",
+      "purpose": "Gauge component for Oxygen UI.",
+      "capabilities": [
+        "gauge",
+        "progress",
+        "chart"
+      ],
+      "tags": [
+        "tier:financial",
+        "domain:financial"
+      ],
+      "best_for": [
+        "risk, health or completion gauges",
+        "staking/LTV meters"
+      ],
+      "avoid_for": [
+        "precise values (use numbers)",
+        "several gauges competing"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 2,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping.",
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/gauge.json",
+      "source": "https://www.oxygenui.xyz/r/gauge.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "charts-metrics-portfolio surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/liquid-radio",
+      "name": "liquid-radio",
+      "title": "Liquid Radio",
+      "library": "oxygen-ui",
+      "category": "core-primitives",
+      "purpose": "Liquid Radio component for Oxygen UI.",
+      "capabilities": [
+        "radio",
+        "animation"
+      ],
+      "tags": [
+        "tier:generic"
+      ],
+      "best_for": [
+        "expressive radio selection"
+      ],
+      "avoid_for": [
+        "dense settings forms"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 2,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): focus styles. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/radio-group"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/liquid-radio.json",
+      "source": "https://www.oxygenui.xyz/r/liquid-radio.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "core-primitives surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/marquee",
+      "name": "marquee",
+      "title": "Marquee",
+      "library": "oxygen-ui",
+      "category": "core-primitives",
+      "purpose": "Marquee component for Oxygen UI.",
+      "capabilities": [
+        "marquee",
+        "animation"
+      ],
+      "tags": [
+        "tier:generic"
+      ],
+      "best_for": [
+        "ticker strips",
+        "asset or logo scroll"
+      ],
+      "avoid_for": [
+        "content users must read",
+        "data surfaces"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping.",
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/marquee.json",
+      "source": "https://www.oxygenui.xyz/r/marquee.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "core-primitives surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/multi-state-badge",
+      "name": "multi-state-badge",
+      "title": "Status Badge",
+      "library": "oxygen-ui",
+      "category": "status-feedback-network",
+      "purpose": "Multi State Badge component for Oxygen UI.",
+      "capabilities": [
+        "status",
+        "badge"
+      ],
+      "tags": [
+        "tier:generic"
+      ],
+      "best_for": [
+        "multi-state statuses in crypto flows"
+      ],
+      "avoid_for": [
+        "replacing semantic status badges without mapping states"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 2,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping.",
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/badge"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/multi-state-badge.json",
+      "source": "https://www.oxygenui.xyz/r/multi-state-badge.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "status-feedback-network surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/notifications-stack",
+      "name": "notifications-stack",
+      "title": "Notifications",
+      "library": "oxygen-ui",
+      "category": "transactions-activity",
+      "purpose": "Notifications Stack component for Oxygen UI.",
+      "capabilities": [
+        "notification",
+        "toast",
+        "activity-feed"
+      ],
+      "tags": [
+        "tier:generic"
+      ],
+      "best_for": [
+        "notification center stack",
+        "activity notifications"
+      ],
+      "avoid_for": [
+        "replacing the project's global toast system"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping.",
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/sonner"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/notifications-stack.json",
+      "source": "https://www.oxygenui.xyz/r/notifications-stack.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "transactions-activity surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/qr-code",
+      "name": "qr-code",
+      "title": "QR Code",
+      "library": "oxygen-ui",
+      "category": "account-identity",
+      "purpose": "Qr Code component for Oxygen UI.",
+      "capabilities": [
+        "qr-code",
+        "address-display"
+      ],
+      "tags": [
+        "tier:financial",
+        "domain:financial"
+      ],
+      "best_for": [
+        "receive/address sharing",
+        "wallet connect QR"
+      ],
+      "avoid_for": [
+        "non-address contexts"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): reduced-motion handling, aria labels. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/qr-code.json",
+      "source": "https://www.oxygenui.xyz/r/qr-code.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "account-identity surface"
+      ],
+      "data_shape": "{ value, size, label }",
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/segmented-progress-card",
+      "name": "segmented-progress-card",
+      "title": "Progress Card",
+      "library": "oxygen-ui",
+      "category": "charts-metrics-portfolio",
+      "purpose": "Segmented Progress Card component for Oxygen UI.",
+      "capabilities": [
+        "progress",
+        "allocation"
+      ],
+      "tags": [
+        "tier:financial",
+        "domain:financial"
+      ],
+      "best_for": [
+        "allocation/composition progress",
+        "multi-segment completion"
+      ],
+      "avoid_for": [
+        "single-value progress (use progress-ring)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): reduced-motion handling. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/segmented-progress-card.json",
+      "source": "https://www.oxygenui.xyz/r/segmented-progress-card.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "charts-metrics-portfolio surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/smooth-tabs",
+      "name": "smooth-tabs",
+      "title": "Smooth Tabs",
+      "library": "oxygen-ui",
+      "category": "navigation",
+      "purpose": "Smooth Tabs component for Oxygen UI.",
+      "capabilities": [
+        "tabs",
+        "animation"
+      ],
+      "tags": [
+        "tier:generic"
+      ],
+      "best_for": [
+        "polished tab switching",
+        "content sections"
+      ],
+      "avoid_for": [
+        "dense enterprise detail pages"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): aria labels, explicit roles, focus styles. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/tabs"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/smooth-tabs.json",
+      "source": "https://www.oxygenui.xyz/r/smooth-tabs.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "navigation surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/step-tracker-widget",
+      "name": "step-tracker-widget",
+      "title": "Step Tracker",
+      "library": "oxygen-ui",
+      "category": "transactions-activity",
+      "purpose": "Step Tracker Widget component for Oxygen UI.",
+      "capabilities": [
+        "stepper",
+        "progress",
+        "transaction-pipeline"
+      ],
+      "tags": [
+        "tier:financial",
+        "domain:financial"
+      ],
+      "best_for": [
+        "transaction pipeline stages",
+        "multi-step flows"
+      ],
+      "avoid_for": [
+        "decorative step indicators without state"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): reduced-motion handling. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "rare-ui/step-player"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/step-tracker-widget.json",
+      "source": "https://www.oxygenui.xyz/r/step-tracker-widget.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "transactions-activity surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/run-stats-stacks",
+      "name": "run-stats-stacks",
+      "title": "Stats Stack",
+      "library": "oxygen-ui",
+      "category": "charts-metrics-portfolio",
+      "purpose": "Run Stats Stacks component for Oxygen UI.",
+      "capabilities": [
+        "kpi",
+        "bar-chart",
+        "chart"
+      ],
+      "tags": [
+        "tier:financial",
+        "domain:financial"
+      ],
+      "best_for": [
+        "compact stat stacks",
+        "run/volume mini analytics"
+      ],
+      "avoid_for": [
+        "primary analytics surface"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping.",
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/run-stats-stacks.json",
+      "source": "https://www.oxygenui.xyz/r/run-stats-stacks.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "charts-metrics-portfolio surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/timeline",
+      "name": "timeline",
+      "title": "Timeline",
+      "library": "oxygen-ui",
+      "category": "transactions-activity",
+      "purpose": "Timeline component for Oxygen UI.",
+      "capabilities": [
+        "timeline",
+        "activity-feed"
+      ],
+      "tags": [
+        "tier:generic"
+      ],
+      "best_for": [
+        "activity timelines",
+        "historical event sequences"
+      ],
+      "avoid_for": [
+        "audit logs needing virtualization (use table)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping.",
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/timeline.json",
+      "source": "https://www.oxygenui.xyz/r/timeline.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "transactions-activity surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/action-box",
+      "name": "action-box",
+      "title": "Action Box",
+      "library": "oxygen-ui",
+      "category": "core-primitives",
+      "purpose": "A Solana token action card supporting deposits, withdrawals, and customizable metadata rows.",
+      "capabilities": [
+        "action",
+        "container"
+      ],
+      "tags": [
+        "tier:generic"
+      ],
+      "best_for": [
+        "compact action prompts and callouts"
+      ],
+      "avoid_for": [
+        "primary CTAs"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): focus styles. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/alert"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/action-box.json",
+      "source": "https://www.oxygenui.xyz/r/action-box.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "core-primitives surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/activity-feed",
+      "name": "activity-feed",
+      "title": "Activity Feed",
+      "library": "oxygen-ui",
+      "category": "transactions-activity",
+      "purpose": "A live transaction activity feed showing swaps, transfers, and wallet history.",
+      "capabilities": [
+        "blockchain-activity",
+        "activity-feed",
+        "timeline"
+      ],
+      "tags": [
+        "tier:financial",
+        "domain:financial"
+      ],
+      "best_for": [
+        "wallet/account activity feeds",
+        "transaction history sidebars"
+      ],
+      "avoid_for": [
+        "generic product activity where the project feed exists"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): reduced-motion handling. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "oxygen-ui/txn-table"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/activity-feed.json",
+      "source": "https://www.oxygenui.xyz/r/activity-feed.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "transactions-activity surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/leverage-slider",
+      "name": "leverage-slider",
+      "title": "Leverage Slider",
+      "library": "oxygen-ui",
+      "category": "swap-trading",
+      "purpose": "A margin trading leverage selection slider with quick preset buttons.",
+      "capabilities": [
+        "leverage",
+        "slider",
+        "input"
+      ],
+      "tags": [
+        "tier:trading",
+        "domain:web3",
+        "domain:trading"
+      ],
+      "best_for": [
+        "leverage selection in trading UIs"
+      ],
+      "avoid_for": [
+        "non-trading products"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): focus styles. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "oxygen-ui/order-form"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/leverage-slider.json",
+      "source": "https://www.oxygenui.xyz/r/leverage-slider.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "swap-trading surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/order-book",
+      "name": "order-book",
+      "title": "Order Book",
+      "library": "oxygen-ui",
+      "category": "swap-trading",
+      "purpose": "A real-time perpetual DEX order book displaying bids, asks, and spread.",
+      "capabilities": [
+        "order-book",
+        "crypto-price"
+      ],
+      "tags": [
+        "tier:trading",
+        "domain:web3",
+        "domain:trading"
+      ],
+      "best_for": [
+        "trading terminal order depth",
+        "market microstructure"
+      ],
+      "avoid_for": [
+        "non-trading products",
+        "mobile-first without a condensed design"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "oxygen-ui/price-chart",
+        "oxygen-ui/order-form"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/order-book.json",
+      "source": "https://www.oxygenui.xyz/r/order-book.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "swap-trading surface"
+      ],
+      "data_shape": "{ bids[], asks[], spread, midPrice }",
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/pool-card",
+      "name": "pool-card",
+      "title": "Pool Card",
+      "library": "oxygen-ui",
+      "category": "charts-metrics-portfolio",
+      "purpose": "A liquidity pool metrics card showing TVL, APR, 24h volume, and deposit button.",
+      "capabilities": [
+        "pool-position",
+        "portfolio"
+      ],
+      "tags": [
+        "tier:web3",
+        "domain:web3",
+        "domain:defi"
+      ],
+      "best_for": [
+        "liquidity pool cards",
+        "DeFi position summaries"
+      ],
+      "avoid_for": [
+        "non-DeFi products"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "oxygen-ui/pool-table"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/pool-card.json",
+      "source": "https://www.oxygenui.xyz/r/pool-card.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "charts-metrics-portfolio surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/pool-table",
+      "name": "pool-table",
+      "title": "Pool Table",
+      "library": "oxygen-ui",
+      "category": "charts-metrics-portfolio",
+      "purpose": "A sortable liquidity pools table with APY, TVL, and fee metrics.",
+      "capabilities": [
+        "pool-position",
+        "data-table",
+        "sortable"
+      ],
+      "tags": [
+        "tier:web3",
+        "domain:web3",
+        "domain:defi"
+      ],
+      "best_for": [
+        "liquidity pool tables with sorting"
+      ],
+      "avoid_for": [
+        "generic tables without pool semantics"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): explicit roles. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/table"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/pool-table.json",
+      "source": "https://www.oxygenui.xyz/r/pool-table.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "charts-metrics-portfolio surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/position-table",
+      "name": "position-table",
+      "title": "Position Table",
+      "library": "oxygen-ui",
+      "category": "charts-metrics-portfolio",
+      "purpose": "A full position management table with liquidation price, margin, and close actions.",
+      "capabilities": [
+        "portfolio",
+        "data-table",
+        "sortable"
+      ],
+      "tags": [
+        "tier:financial",
+        "domain:financial"
+      ],
+      "best_for": [
+        "open positions tables",
+        "portfolio holdings"
+      ],
+      "avoid_for": [
+        "generic record tables (project table wins)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): explicit roles, focus styles. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/table"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/position-table.json",
+      "source": "https://www.oxygenui.xyz/r/position-table.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "charts-metrics-portfolio surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/stat-card",
+      "name": "stat-card",
+      "title": "Stat Card",
+      "library": "oxygen-ui",
+      "category": "charts-metrics-portfolio",
+      "purpose": "A metric stat card with label, value, and trend percentage badge.",
+      "capabilities": [
+        "kpi",
+        "metric-card",
+        "trend"
+      ],
+      "tags": [
+        "tier:generic",
+        "domain:financial"
+      ],
+      "best_for": [
+        "metric cards with deltas in fintech/crypto",
+        "portfolio stats"
+      ],
+      "avoid_for": [
+        "four identical cards without hierarchy",
+        "animating every metric"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 2,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/card",
+        "rare-ui/animated-counter"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/stat-card.json",
+      "source": "https://www.oxygenui.xyz/r/stat-card.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "charts-metrics-portfolio surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/token-command",
+      "name": "token-command",
+      "title": "Token Command",
+      "library": "oxygen-ui",
+      "category": "tokens-assets",
+      "purpose": "A modal token search command palette for rapid asset selection.",
+      "capabilities": [
+        "token-command",
+        "command-menu",
+        "global-search"
+      ],
+      "tags": [
+        "tier:web3",
+        "domain:solana",
+        "domain:web3"
+      ],
+      "best_for": [
+        "token search and selection palette",
+        "quick token switching"
+      ],
+      "avoid_for": [
+        "non-token products"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): explicit roles, focus styles. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/command"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/token-command.json",
+      "source": "https://www.oxygenui.xyz/r/token-command.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "tokens-assets surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/token-icon-group",
+      "name": "token-icon-group",
+      "title": "Token Icon Group",
+      "library": "oxygen-ui",
+      "category": "tokens-assets",
+      "purpose": "Overlapping stacked token icons for liquidity pool pair displays.",
+      "capabilities": [
+        "token-card",
+        "avatar"
+      ],
+      "tags": [
+        "tier:web3",
+        "domain:solana",
+        "domain:web3"
+      ],
+      "best_for": [
+        "overlapping token avatars",
+        "asset clusters"
+      ],
+      "avoid_for": [
+        "non-token products"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 2,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/avatar"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/token-icon-group.json",
+      "source": "https://www.oxygenui.xyz/r/token-icon-group.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "tokens-assets surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/token-input",
+      "name": "token-input",
+      "title": "Token Input",
+      "library": "oxygen-ui",
+      "category": "tokens-assets",
+      "purpose": "A numeric token amount input field combined with token selector button.",
+      "capabilities": [
+        "token-input",
+        "input",
+        "form"
+      ],
+      "tags": [
+        "tier:web3",
+        "domain:solana",
+        "domain:web3"
+      ],
+      "best_for": [
+        "token amount entry in swap/send forms"
+      ],
+      "avoid_for": [
+        "non-token forms"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): explicit roles, focus styles. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [
+        "lucide-react",
+        "react-number-format"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/field"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/token-input.json",
+      "source": "https://www.oxygenui.xyz/r/token-input.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "tokens-assets surface"
+      ],
+      "data_shape": "{ token, amount, balance, usdValue }",
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/trade-buttons",
+      "name": "trade-buttons",
+      "title": "Trade Buttons",
+      "library": "oxygen-ui",
+      "category": "swap-trading",
+      "purpose": "Segmented Buy/Long and Sell/Short trade direction buttons.",
+      "capabilities": [
+        "trade-action",
+        "action"
+      ],
+      "tags": [
+        "tier:trading",
+        "domain:web3",
+        "domain:trading"
+      ],
+      "best_for": [
+        "buy/sell execution actions",
+        "trade CTA cluster"
+      ],
+      "avoid_for": [
+        "primary CTA duplication",
+        "non-trading products"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): reduced-motion handling, aria labels, explicit roles, focus styles. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/button"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/trade-buttons.json",
+      "source": "https://www.oxygenui.xyz/r/trade-buttons.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "swap-trading surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/trend-badge",
+      "name": "trend-badge",
+      "title": "Trend Badge",
+      "library": "oxygen-ui",
+      "category": "status-feedback-network",
+      "purpose": "A price movement trend percentage badge with up/down arrow icons.",
+      "capabilities": [
+        "trend",
+        "badge"
+      ],
+      "tags": [
+        "tier:generic",
+        "domain:financial"
+      ],
+      "best_for": [
+        "price/PnL deltas",
+        "metric changes in cards and tables"
+      ],
+      "avoid_for": [
+        "color-only semantics",
+        "rainbow badges"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 2,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/badge"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/trend-badge.json",
+      "source": "https://www.oxygenui.xyz/r/trend-badge.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "status-feedback-network surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/txn-toast",
+      "name": "txn-toast",
+      "title": "Transaction Toast",
+      "library": "oxygen-ui",
+      "category": "transactions-activity",
+      "purpose": "A transaction notification toast popup with status icon and explorer link.",
+      "capabilities": [
+        "transaction-toast",
+        "toast",
+        "notification"
+      ],
+      "tags": [
+        "tier:web3",
+        "domain:solana",
+        "domain:web3"
+      ],
+      "best_for": [
+        "transaction submission/confirmation toasts"
+      ],
+      "avoid_for": [
+        "generic messages (keep the project toast system)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping.",
+      "dependencies": [
+        "sonner"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/sonner"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/txn-toast.json",
+      "source": "https://www.oxygenui.xyz/r/txn-toast.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "transactions-activity surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/address-display",
+      "name": "address-display",
+      "title": "Address Display",
+      "library": "oxygen-ui",
+      "category": "account-identity",
+      "purpose": "A truncated address display with copy-to-clipboard and optional explorer link",
+      "capabilities": [
+        "address-display",
+        "blockchain-identity"
+      ],
+      "tags": [
+        "tier:web3",
+        "domain:solana",
+        "domain:web3"
+      ],
+      "best_for": [
+        "truncated addresses with copy",
+        "transaction counterparties"
+      ],
+      "avoid_for": [
+        "non-web3 identifiers",
+        "repeating full addresses in dense tables"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 2,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): reduced-motion handling, aria labels, focus styles. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/button"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/address-display.json",
+      "source": "https://www.oxygenui.xyz/r/address-display.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "account-identity surface"
+      ],
+      "data_shape": "{ address, startChars, endChars }",
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/auth-card",
+      "name": "auth-card",
+      "title": "Auth Card",
+      "library": "oxygen-ui",
+      "category": "account-identity",
+      "purpose": "A card for wallet connection and wallet option selection",
+      "capabilities": [
+        "wallet-connect",
+        "blockchain-identity",
+        "form"
+      ],
+      "tags": [
+        "tier:web3",
+        "domain:solana",
+        "domain:web3"
+      ],
+      "best_for": [
+        "wallet connection/auth entry card",
+        "dApp sign-in surface"
+      ],
+      "avoid_for": [
+        "email/password-only auth (project form wins)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): reduced-motion handling, aria labels, explicit roles, focus styles. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/auth-card.json",
+      "source": "https://www.oxygenui.xyz/r/auth-card.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "account-identity surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/order-form",
+      "name": "order-form",
+      "title": "Order Form",
+      "library": "oxygen-ui",
+      "category": "swap-trading",
+      "purpose": "A trading order form component with TP/SL parameters",
+      "capabilities": [
+        "order-form",
+        "trade-action",
+        "form"
+      ],
+      "tags": [
+        "tier:trading",
+        "domain:web3",
+        "domain:trading"
+      ],
+      "best_for": [
+        "limit/market order entry",
+        "trading form panel"
+      ],
+      "avoid_for": [
+        "non-trading products"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): focus styles. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "oxygen-ui/order-book"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/order-form.json",
+      "source": "https://www.oxygenui.xyz/r/order-form.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "swap-trading surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/position-card",
+      "name": "position-card",
+      "title": "Position Card",
+      "library": "oxygen-ui",
+      "category": "charts-metrics-portfolio",
+      "purpose": "An open perpetual position summary card showing PnL, leverage, and margin details",
+      "capabilities": [
+        "portfolio",
+        "pool-position"
+      ],
+      "tags": [
+        "tier:financial",
+        "domain:financial"
+      ],
+      "best_for": [
+        "position summaries",
+        "PnL cards"
+      ],
+      "avoid_for": [
+        "generic metrics"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/position-card.json",
+      "source": "https://www.oxygenui.xyz/r/position-card.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "charts-metrics-portfolio surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/price-chart",
+      "name": "price-chart",
+      "title": "Price Chart",
+      "library": "oxygen-ui",
+      "category": "charts-metrics-portfolio",
+      "purpose": "An interactive financial price chart component",
+      "capabilities": [
+        "price-chart",
+        "crypto-price",
+        "chart"
+      ],
+      "tags": [
+        "tier:financial",
+        "domain:financial"
+      ],
+      "best_for": [
+        "primary market price chart",
+        "asset detail price action"
+      ],
+      "avoid_for": [
+        "non-market analytics (use line-chart)"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 2,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "oxygen-ui/crypto-sales-candlestick-chart"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/price-chart.json",
+      "source": "https://www.oxygenui.xyz/r/price-chart.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "charts-metrics-portfolio surface"
+      ],
+      "data_shape": "{ prices[], interval, asset, changePct }",
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/trade-box",
+      "name": "trade-box",
+      "title": "Trade Box",
+      "library": "oxygen-ui",
+      "category": "swap-trading",
+      "purpose": "A perpetual trading box integrating token input, leverage slider, and side buttons",
+      "capabilities": [
+        "swap",
+        "trade-action",
+        "route-summary"
+      ],
+      "tags": [
+        "tier:trading",
+        "domain:web3",
+        "domain:trading"
+      ],
+      "best_for": [
+        "compact trade/swap box",
+        "quote plus route summary"
+      ],
+      "avoid_for": [
+        "non-trading products"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 4,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): aria labels, explicit roles, focus styles. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "oxygen-ui/crypto-swap-box"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/trade-box.json",
+      "source": "https://www.oxygenui.xyz/r/trade-box.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "swap-trading surface"
+      ],
+      "data_shape": "{ inputToken, outputToken, route, priceImpact }",
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/txn-table",
+      "name": "txn-table",
+      "title": "Transaction Table",
+      "library": "oxygen-ui",
+      "category": "transactions-activity",
+      "purpose": "A Solana transaction table displaying status, age, and signature links",
+      "capabilities": [
+        "transaction-history",
+        "transaction-status",
+        "data-table"
+      ],
+      "tags": [
+        "tier:web3",
+        "domain:solana",
+        "domain:web3"
+      ],
+      "best_for": [
+        "transaction history tables",
+        "wallet activity tables"
+      ],
+      "avoid_for": [
+        "generic record tables (project table wins)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): explicit roles. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/table"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/txn-table.json",
+      "source": "https://www.oxygenui.xyz/r/txn-table.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "transactions-activity surface"
+      ],
+      "data_shape": "{ signature, type, amount, status, timestamp, fee }",
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/wallet-sheet",
+      "name": "wallet-sheet",
+      "title": "Wallet Sheet",
+      "library": "oxygen-ui",
+      "category": "account-identity",
+      "purpose": "A slide-over drawer sheet for wallet connection and token list",
+      "capabilities": [
+        "wallet-switcher",
+        "sheet",
+        "wallet-connect"
+      ],
+      "tags": [
+        "tier:web3",
+        "domain:solana",
+        "domain:web3"
+      ],
+      "best_for": [
+        "wallet selection sheet",
+        "switching accounts on mobile"
+      ],
+      "avoid_for": [
+        "non-wallet products"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): aria labels. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/sheet"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/wallet-sheet.json",
+      "source": "https://www.oxygenui.xyz/r/wallet-sheet.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "account-identity surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/digit-swap",
+      "name": "digit-swap",
+      "title": "Digit Swap",
+      "library": "oxygen-ui",
+      "category": "core-primitives",
+      "purpose": "Fixed-slot digits and mask glyphs that roll on change with controllable direction, stagger, and suffix emphasis.",
+      "capabilities": [
+        "digit-transition",
+        "animated-number"
+      ],
+      "tags": [
+        "tier:generic"
+      ],
+      "best_for": [
+        "digit-level transitions in counters",
+        "odometer-style numeric choreography"
+      ],
+      "avoid_for": [
+        "animating every number on a page"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 2,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping.",
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "rare-ui/animated-counter"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/digit-swap.json",
+      "source": "https://www.oxygenui.xyz/r/digit-swap.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "core-primitives surface"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "oxygen-ui/solana-event-card",
+      "name": "solana-event-card",
+      "title": "Solana Event Card",
+      "library": "oxygen-ui",
+      "category": "tokens-assets",
+      "purpose": "An atmospheric Solana event card featuring a date badge, frosted glass share trigger, attendee avatars, and join action.",
+      "capabilities": [
+        "event-card",
+        "token-card",
+        "container"
+      ],
+      "tags": [
+        "tier:web3",
+        "domain:solana",
+        "domain:web3"
+      ],
+      "best_for": [
+        "Solana event/announcement cards",
+        "community surfaces"
+      ],
+      "avoid_for": [
+        "non-web3 products"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Source-verified (2026-09-19): reduced-motion handling, aria labels. Confirm focus order and contrast after token adaptation.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.oxygenui.xyz/r/solana-event-card.json",
+      "source": "https://www.oxygenui.xyz/r/solana-event-card.json",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.oxygenui.xyz/components",
+      "composition_patterns": [
+        "tokens-assets surface"
+      ],
+      "enriched": true
+    }
+  ],
+  "last_refresh": {
+    "date": "2026-09-19",
+    "source": "https://www.oxygenui.xyz/r/registry.json",
+    "added": 72,
+    "refreshed": 0,
+    "deprecated": 0,
+    "manual_untouched": 0
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "description": "Reference image intelligence 2.0: the structured extraction contract for screenshots/references. Structural features come first; color is one field among many, never the analysis. Used by the agent when a reference is provided and checked by tests.",
+  "extraction_order": ["silhouette", "regions", "grid_ratios", "visual_hierarchy", "surface_hierarchy", "spacing_rhythm", "typography_behavior", "density", "focal_point", "chart_architecture", "table_density", "contextual_panels", "interaction_affordances", "restraint", "accent_usage", "premium_signals", "do_not_copy"],
+  "fields": {
+    "silhouette": "Overall shape: shell + content zones, header/sidebar presence, where the page is widest.",
+    "regions": "Named regions in reading order with approximate proportions.",
+    "grid_ratios": "Column structure and spans (e.g. 8/4, 12-col, full-bleed table).",
+    "visual_hierarchy": "What dominates first/second/third; how dominance is achieved (area, contrast, weight).",
+    "surface_hierarchy": "How background/surface/elevated layers are separated (borders vs shadows vs lightness).",
+    "spacing_rhythm": "The spacing intervals used between grouping levels; whether they are on-scale and consistent.",
+    "typography_behavior": "Size/weight/color roles; how hierarchy is encoded; tabular numerals; mono usage.",
+    "density": "Per-region density (nav/toolbar/table/metrics), row heights, control heights.",
+    "focal_point": "The single element the eye lands on, and whether that matches the product's primary question.",
+    "chart_architecture": "Chart types, series count, axes/gridlines, annotation usage, chart-to-metric relationships.",
+    "table_density": "Columns, alignment, status treatment, hover/selection affordances, pagination.",
+    "contextual_panels": "Rails, inspectors, drawers, persistent context patterns.",
+    "interaction_affordances": "Visible cues for interaction: buttons, hover hints, disclosure, keyboard hints.",
+    "restraint": "What was deliberately left out: decoration, color count, borders, effects.",
+    "accent_usage": "Where the single accent appears and how sparingly.",
+    "premium_signals": "Why it feels premium (hierarchy, precision, density control, copy, state quality) - structural, not stylistic.",
+    "do_not_copy": "Branding, content, exact colors/typefaces, proprietary illustrations - recreate principles, not pixels."
+  },
+  "rules": [
+    "Analyze structure before styling: silhouette -> regions -> grid -> hierarchy -> density -> typography -> color.",
+    "State what makes it feel premium in structural terms; never reduce the analysis to a palette.",
+    "List explicitly what must not be copied literally (branding, content, exact styling).",
+    "Map the analysis onto our structures (engine/blueprint.json) and taste archetypes (engine/taste.json) - the reference informs the plan, it does not replace it.",
+    "If the reference conflicts with the product's information needs, the product wins."
+  ]
+}

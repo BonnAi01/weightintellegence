@@ -1,0 +1,75 @@
+{
+  "slug": "rare-ui",
+  "name": "Rare UI",
+  "namespace": "swamimalode07/rare-ui",
+  "role": "specialized-interaction-and-motion",
+  "homepage": "https://www.rareui.com",
+  "repository": "https://github.com/swamimalode07/rare-ui",
+  "documentation": "https://www.rareui.com/components",
+  "registry": {
+    "type": "namespaced-shadcn",
+    "item_url_template": "https://www.rareui.com/r/{name}.json",
+    "catalog_url": "https://www.rareui.com/r/registry.json",
+    "directory_listed": false,
+    "note": "GitHub-hosted shadcn registry installed via the owner/repo prefix: npx shadcn@latest add swamimalode07/rare-ui/<name>. Not present in ui.shadcn.com/r/registries.json at verification time. Official index verified at https://www.rareui.com/r/registry.json (21 registry:ui items + a utils registry:lib item); every component page documents props, dependencies and install."
+  },
+  "mcp": {
+    "supported": false,
+    "endpoint": null,
+    "tools": [],
+    "setup": null
+  },
+  "framework": ["react", "nextjs"],
+  "styling": ["tailwind-css", "motion", "shadcn-compatible"],
+  "peer_dependencies": ["motion", "tailwindcss", "clsx", "tailwind-merge", "@radix-ui/react-slot"],
+  "license": "MIT (repository LICENSE, Copyright (c) 2026 Swami Malode). The MIT license covers the component source; the Rare UI brand, logo and site design are not part of the component license. Attribution is appreciated and components must not be resold as a kit.",
+  "component_categories": ["display", "ai-kit", "navigation", "inputs", "feedback", "overlays"],
+  "enrichment_policy": "selective",
+  "visual_style": "Frosted-glass, springy, Apple-flavored motion components built on Motion + Tailwind; follow shadcn/ui conventions (cn + className merging, prop spreading, data-slot attributes) and inherit theme colors where possible.",
+  "density": ["default", "comfortable"],
+  "motion_level": 3,
+  "accessibility": "Mixed and per-item: Grid Reveal and Fluid Orb document prefers-reduced-motion (still frame), Delete Button supports Escape, Step Player keeps finger-sized seek targets. Most components are pointer/hover-driven — verify keyboard paths and add reduced-motion fallbacks during adaptation. Never let an animated component be the only carrier of a critical state.",
+  "best_for": ["dashboard KPI counters and metric accents", "app-header notification state", "onboarding/setup checklists and workflow playback", "developer contribution activity", "AI generation loading and assistant state visuals", "selective animated accents in polished SaaS products"],
+  "avoid_for": ["replacing the application foundation", "dense enterprise data tables", "monitoring/analytics core surfaces (decorative items)", "duplicating an equivalent project component", "replacing a project's existing sidebar or navigation for animation"],
+  "installation": {
+    "method": "cli",
+    "command": "npx shadcn@latest add swamimalode07/rare-ui/<item>",
+    "notes": "Every component is a single source file you own, installed with the shadcn CLI. Inspect the item JSON (https://www.rareui.com/r/<name>.json) or component page before writing code; dependencies are per item (motion is near-universal; some pull flubber, figma-squircle, prism-react-renderer, react-apple-emojis, vaul)."
+  },
+  "retrieval": {
+    "method": "registry-index + official-component-pages",
+    "search": "fetch https://www.rareui.com/r/registry.json (index) and browse https://www.rareui.com/components (25+ entries incl. category pages)",
+    "view": "npx shadcn@latest view swamimalode07/rare-ui/<name>  |  fetch https://www.rareui.com/r/<name>.json",
+    "raw_source": "https://github.com/swamimalode07/rare-ui/blob/main/components/ui/<name>.tsx",
+    "docs": "https://www.rareui.com/llms.txt"
+  },
+  "refresh": {
+    "source": "registry-index",
+    "index_url": "https://www.rareui.com/r/registry.json",
+    "items_path": "items",
+    "item_name_field": "name",
+    "item_title_field": "title",
+    "item_description_field": "description",
+    "item_type_field": "type",
+    "item_type_filter": "^registry:ui$",
+    "notes": "The registry ships the `cn` helper as a `utils` registry:lib item; the type filter keeps it out of the component catalog. Index names match install slugs (e.g. animated-counter, folder-component)."
+  },
+  "verified": {
+    "date": "2026-09-19",
+    "sources": [
+      "https://www.rareui.com/r/registry.json",
+      "https://www.rareui.com/llms.txt",
+      "https://www.rareui.com/components",
+      "https://www.rareui.com/components/animatedcounter",
+      "https://www.rareui.com/components/notificationbell",
+      "https://www.rareui.com/components/tasklist",
+      "https://www.rareui.com/components/stepplayer",
+      "https://www.rareui.com/components/githubactivity",
+      "https://www.rareui.com/components/gridreveal",
+      "https://www.rareui.com/components/fluidorb",
+      "https://www.rareui.com/components/matrixorb",
+      "https://www.rareui.com/components/deletebutton",
+      "https://github.com/swamimalode07/rare-ui/blob/main/LICENSE"
+    ]
+  }
+}

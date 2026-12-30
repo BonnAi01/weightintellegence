@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "description": "Standard visual QA issue taxonomy. Every QA finding is classified into one of these types so fixes land in the right layer (see also eval/failure-taxonomy.json for build-level failures).",
+  "issue_types": [
+    {"id": "ALIGNMENT", "label": "Alignment", "detection": "Left edges of title/toolbar/table/card titles diverge; numeric columns do not share a right edge; icons not optically centered.", "severity": "high", "fix_layer": "agent instruction / build", "fix": "Define alignment anchors and snap affected elements to them."},
+    {"id": "SPACING", "label": "Spacing", "detection": "Off-scale gaps (5/7/13/15/18px), inconsistent card padding, uneven section rhythm within one column.", "severity": "high", "fix_layer": "design rules", "fix": "Snap to the spacing scale; enforce one padding per element class."},
+    {"id": "TYPOGRAPHY", "label": "Typography", "detection": "More than ~6 size/weight combos on screen; numbers not tabular; body below 12px; wrapped titles.", "severity": "high", "fix_layer": "design rules", "fix": "Reduce to role-based type scale; apply tabular numerals."},
+    {"id": "CONTRAST", "label": "Contrast", "detection": "Token audit failures, muted text on colored backgrounds, white text on light accents, status colors below 4.5:1.", "severity": "critical", "fix_layer": "design tokens", "fix": "Fix token values (contrast_audit.py); never lighten text to 'look calmer'."},
+    {"id": "DENSITY", "label": "Density", "detection": "Row heights over ~52px in data surfaces, oversized headers, excessive whitespace, or cramped rows under 36px.", "severity": "medium", "fix_layer": "design rules / recipe", "fix": "Apply the product's density tier consistently."},
+    {"id": "HIERARCHY", "label": "Hierarchy", "detection": "Cannot answer 'where am I / what matters / primary action' within 2 seconds; multiple competing focal points.", "severity": "high", "fix_layer": "recipe / composition", "fix": "Re-apply the hierarchy algorithm; quiet secondary elements."},
+    {"id": "OVERFLOW", "label": "Overflow / clipping", "detection": "Text clipped without ellipsis/tooltip, horizontal page scroll, tooltips cut by container, sticky elements overlapping content.", "severity": "high", "fix_layer": "build", "fix": "Fix container constraints; scroll internally; add truncation with tooltip."},
+    {"id": "RESPONSIVE", "label": "Responsive behavior", "detection": "Layout merely shrinks; table strategy missing at 768/390; toolbar does not wrap; touch targets under 40px.", "severity": "high", "fix_layer": "recipe / build", "fix": "Implement breakpoint behaviors from the recipe; priority columns; sheets."},
+    {"id": "COMPONENT_MISMATCH", "label": "Component consistency", "detection": "Two button/dialog/toast implementations; retrieved component still in demo styling; radii/borders inconsistent across similar components.", "severity": "high", "fix_layer": "selector / catalog", "fix": "Consolidate to one implementation; run the adaptation checklist."},
+    {"id": "VISUAL_NOISE", "label": "Visual noise", "detection": "More than one intensity >=3 element per viewport; decorative gradients/shadows/particles in data surfaces; rainbow badges.", "severity": "medium", "fix_layer": "selector / budgets", "fix": "Apply intensity budget; remove or demote offenders."},
+    {"id": "MOTION", "label": "Motion", "detection": "Animations over 300ms, ambient/infinite animation, motion that does not communicate state, missing reduced-motion handling.", "severity": "medium", "fix_layer": "design rules / build", "fix": "Apply the motion catalog; add prefers-reduced-motion fallbacks."},
+    {"id": "ACCESSIBILITY", "label": "Accessibility", "detection": "Missing focus ring, unlabeled inputs, non-semantic controls, no Esc/focus-trap on overlays, color-only status, contrast failures.", "severity": "critical", "fix_layer": "build / components", "fix": "Fix per accessibility hard requirements in SKILL.md."},
+    {"id": "STATE_COVERAGE", "label": "State coverage", "detection": "Missing loading/empty/no-results/error/permission on any data surface; blank region on refresh; spinner where a skeleton belongs.", "severity": "high", "fix_layer": "composition engine / recipe", "fix": "Implement the pattern's full state list."},
+    {"id": "DATA_REALISM", "label": "Data realism", "detection": "Lorem ipsum, User 1 / Acme / Test, uncorrelated values (stage vs probability), all-green statuses, impossible numbers.", "severity": "medium", "fix_layer": "recipe data models / seed_data.py", "fix": "Regenerate with seed_data.py and domain invariants."}
+  ],
+  "rare_ui_anti_patterns": [
+    {"id": "RARE_UI_DECORATION_SPAM", "label": "Rare UI decoration spam", "detection": "More than one decorative Rare UI component (orbs, gravity letters, gooey nav, high-motion sidebars) on one dashboard.", "severity": "high", "fix_layer": "selector / mixing audit", "fix": "Keep at most one decorative accent per surface; demote the rest to static UI. Enforced as rare-ui-decoration-spam."},
+    {"id": "RARE_UI_SIDEBAR_REPLACEMENT", "label": "Rare UI sidebar replacement", "detection": "A Rare UI navigation component replaces the project's existing sidebar/navigation merely to add animation.", "severity": "high", "fix_layer": "selector / composition", "fix": "Keep the existing navigation architecture; determine whether nav motion is an actual requirement before touching it."},
+    {"id": "RARE_UI_MOTION_OVERLOAD", "label": "Rare UI motion overload", "detection": "Several high-motion (motion intensity >= 4) Rare UI components animating the same surface at once.", "severity": "medium", "fix_layer": "motion budget", "fix": "Stagger or cut; count motion against the pattern budget. Enforced as rare-ui-motion-overload."},
+    {"id": "RARE_UI_ANALYTICS_NOISE", "label": "Rare UI analytics noise", "detection": "Decorative animation inside dense analytics/monitoring/financial surfaces.", "severity": "medium", "fix_layer": "selector / budgets", "fix": "Utility items only (counter, bell) within the intensity budget; no orbs, no gravity letters."},
+    {"id": "RARE_UI_LIBRARY_MIXING", "label": "Rare UI library mixing", "detection": "Rare UI decorative components combined with another effect library (beUI/Aceternity/React Bits) on the same surface without a visual hierarchy.", "severity": "medium", "fix_layer": "mixing audit", "fix": "One effect layer; keep Rare UI to utility accents. Enforced as rare-ui-library-mixing."},
+    {"id": "RARE_UI_COMPONENT_DUPLICATION", "label": "Rare UI component duplication", "detection": "Adding a Rare UI component when the project already has an equivalent (counter, bell, stepper, delete confirm).", "severity": "high", "fix_layer": "selector / project-first", "fix": "Reuse the project component and extend its variants."}
+  ],
+  "severity_order": ["critical", "high", "medium", "low"],
+  "qa_loop": [
+    "Run the app and open the target route (or render the component in isolation)",
+    "Capture screenshots at 390 / 768 / 1280 / 1600",
+    "Inspect each against the checklist; classify findings with issue_types",
+    "Fix the top findings, re-capture, repeat until no critical/high findings remain",
+    "If no browser tooling exists: perform the same checklist statically on markup/CSS and say so in the report"
+  ]
+}

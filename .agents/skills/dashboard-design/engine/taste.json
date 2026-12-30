@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "description": "Design-character archetypes. These are taste targets, not product clones: recreate the principles (density, hierarchy, typographic behavior, restraint), never the branding, content or exact styling of the reference products.",
+  "default": "PRECISION_ENTERPRISE",
+  "archetypes": {
+    "PRECISION_ENTERPRISE": {
+      "character": "Dense, restrained, precise; quiet surfaces and confident typography do the work",
+      "reference_class": "dense work tools (Linear/Attio-class character, not copies)",
+      "surface_strategy": "Flat surfaces separated by subtle borders; one elevated surface only for overlays; no shadows on static cards",
+      "typography": {"base": "13/20", "metric": "20-24px semibold", "hierarchy": "weight + color + spacing, size rarely above 24px"},
+      "density": "compact",
+      "accent_usage": "Sparse: active nav, primary action, selection, focus. Status colors stay semantic.",
+      "motion": "State transitions only (hover/focus/open/loading) at 100-180ms; no ambient motion",
+      "charts": "Few series, thin lines, muted axes, contextual annotations",
+      "tables": "Row heights 40-44, horizontal dividers only, tabular numerals, inline status",
+      "good_for": ["CRM", "admin", "project tools", "support desks", "billing", "settings", "generic SaaS"],
+      "avoid_when": ["the product's identity is consumer/playful", "the surface is a marketing/onboarding moment"]
+    },
+    "FINANCIAL_ANALYTICS": {
+      "character": "Numeric hierarchy first: one number owns the page, context and breakdowns explain it",
+      "reference_class": "finance/reporting tools (Stripe/Ramp-class character, not copies)",
+      "surface_strategy": "Surface + divider composition; metric bands without card borders where possible",
+      "typography": {"base": "13/20", "metric": "26-32px semibold tabular", "hierarchy": "hero metric > comparison > trend > breakdown"},
+      "density": "compact",
+      "accent_usage": "One accent for the primary series/action; status colors for deltas and risk",
+      "motion": "Minimal; number transitions only where the value meaningfully changed",
+      "charts": "One primary chart answering the page question; max 4-5 series; goal lines only when real",
+      "tables": "Money right-aligned with consistent precision; totals row when the table sums",
+      "good_for": ["analytics", "financial", "portfolio", "billing", "reporting"],
+      "avoid_when": ["lists and workflows where tables dominate", "playful consumer surfaces"]
+    },
+    "DEVELOPER_INFRA": {
+      "character": "Technical, status-oriented, log-aware; monospace accents for identifiers and code",
+      "reference_class": "observability/deploy tools (Vercel-class character, not copies)",
+      "surface_strategy": "Dense panels, console-style surfaces for logs/code, borders over shadows",
+      "typography": {"base": "13/20", "metric": "20-26px semibold", "mono": "identifiers, hashes, code, timestamps"},
+      "density": "compact",
+      "accent_usage": "Accent for active state; semantic severity colors carry most of the signal",
+      "motion": "Almost none: live data must not move under the cursor",
+      "charts": "Sparklines and status histograms; latency percentiles; no decoration",
+      "tables": "Timestamp, status, duration, identity; copy affordances on hashes/ids",
+      "good_for": ["developer dashboards", "monitoring", "logs", "CI/CD", "API dashboards"],
+      "avoid_when": ["business analytics", "consumer products"]
+    },
+    "MODERN_AI": {
+      "character": "Calm dark surfaces; execution states, streaming and tool traces presented as first-class data",
+      "reference_class": "AI assistant/agent products (restrained, state-driven motion)",
+      "surface_strategy": "Layered dark surfaces; streaming/working regions subtly elevated while active",
+      "typography": {"base": "13/20", "metric": "26/32", "mono": "tool names, model ids, token counts"},
+      "density": "default",
+      "accent_usage": "One accent for the agent/active state; motion communicates thinking/streaming/tool progress",
+      "motion": "State-driven only: streaming, thinking, tool progress, approvals; never ambient",
+      "charts": "Token/cost/latency trends; usage breakdowns; honest partial-data states",
+      "tables": "Runs/evals tables with status, model, cost, latency; expandable traces",
+      "good_for": ["AI agent consoles", "assistant products", "LLM ops", "eval workbenches"],
+      "avoid_when": ["classic finance/CRM surfaces without agent semantics"]
+    },
+    "CRYPTO_TERMINAL": {
+      "character": "Market information density with transaction-state honesty; every pixel carries data",
+      "reference_class": "trading/portfolio products (terminal character, not copies)",
+      "surface_strategy": "Dark, dense panels; numeric columns aligned; glass only if contrast-safe",
+      "typography": {"base": "12.5-13/18-20", "metric": "18-28px semibold tabular", "mono": "addresses, signatures"},
+      "density": "compact",
+      "accent_usage": "Accent for primary action/active pair; semantic green/red only for market direction with text/icon",
+      "motion": "Transaction and quote state only; no decorative animation near execution controls",
+      "charts": "Price/candlestick/TVL with interval control; volume context; no chartjunk",
+      "tables": "Amounts/values right-aligned with asset precision; pool/position/transaction tables",
+      "good_for": ["crypto dashboards", "wallets", "swap/trading", "portfolio trackers", "explorers"],
+      "avoid_when": ["non-web3 products (domain gate)", "narrative marketing surfaces"]
+    }
+  },
+  "selection": [
+    {"domains": ["crm", "admin", "project", "support", "billing", "settings"], "archetype": "PRECISION_ENTERPRISE"},
+    {"domains": ["financial", "analytics", "marketing", "ecommerce"], "archetype": "FINANCIAL_ANALYTICS"},
+    {"domains": ["developer", "operations", "logs", "audit"], "archetype": "DEVELOPER_INFRA"},
+    {"domains": ["ai"], "archetype": "MODERN_AI"},
+    {"domains": ["crypto"], "archetype": "CRYPTO_TERMINAL"},
+    {"patterns": ["trading-terminal", "swap-interface", "transaction-monitor", "blockchain-explorer", "wallet-dashboard", "token-overview", "portfolio-overview"], "archetype": "CRYPTO_TERMINAL"},
+    {"patterns": ["monitoring", "logs"], "archetype": "DEVELOPER_INFRA"},
+    {"patterns": ["agent-console"], "archetype": "MODERN_AI"},
+    {"patterns": ["analytics-overview", "billing", "kpi-grid"], "archetype": "FINANCIAL_ANALYTICS"}
+  ],
+  "novelty_budget": {
+    "enterprise": {"familiar_pct": [85, 95], "distinctive_pct": [5, 15]},
+    "creative": {"familiar_pct": [70, 90], "distinctive_pct": [10, 30]},
+    "note": "Guidance, not a formula. Distinctive treatments are typographic hierarchy, composition or one signature interaction - never decoration layered on a generic layout."
+  }
+}

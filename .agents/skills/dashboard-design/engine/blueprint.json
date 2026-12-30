@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "description": "Screen blueprint: how a page is structured before components are selected. Structures and region rules are chosen by pattern/domain; the blueprint engine materializes regions with purpose, visual weight, span, density, priority and responsive behavior.",
+  "hard_rules": [
+    "Never default to '4 KPI cards + large chart + table'. Choose the structure from the product's primary question.",
+    "A KPI band is justified when 3-5 comparable metrics drive the same decision and share a unit or comparison period.",
+    "The primary work surface (table, chart, board, timeline, terminal) owns the largest area and the highest contrast.",
+    "At most one dominant element per screen region; metadata is always the quietest layer.",
+    "Prefer asymmetric spans (8/4, 7/5, 9/3) when they improve hierarchy; do not force asymmetry.",
+    "If two regions could be merged without losing a question, merge them."
+  ],
+  "structures": {
+    "table-dominant": {
+      "when": "records are the product: searching, comparing and acting on rows",
+      "regions": [
+        {"region": "identity", "purpose": "page framing + primary action", "visual_weight": "low", "grid_span": "full", "density": "high", "priority": "high"},
+        {"region": "toolbar", "purpose": "search, filters, saved views, bulk entry", "visual_weight": "low", "grid_span": "full", "density": "high", "priority": "high"},
+        {"region": "primary-surface", "purpose": "the table itself", "visual_weight": "high", "grid_span": "2/3", "density": "high", "priority": "high"},
+        {"region": "context-rail", "purpose": "selected-row detail / inspector", "visual_weight": "medium", "grid_span": "1/3", "density": "medium", "priority": "high"},
+        {"region": "feedback", "purpose": "loading/empty/no-results/error states", "visual_weight": "low", "grid_span": "full", "density": "low", "priority": "high"}
+      ]
+    },
+    "metric-supporting-rail": {
+      "when": "one or two numbers define the day; everything else is context",
+      "regions": [
+        {"region": "identity", "purpose": "page framing + actions", "visual_weight": "low", "grid_span": "full", "density": "high", "priority": "high"},
+        {"region": "insight-band", "purpose": "primary metric + supporting metrics (not an equal 4-up)", "visual_weight": "high", "grid_span": "full", "density": "medium", "priority": "high"},
+        {"region": "primary-surface", "purpose": "the working surface (list, chart, wallet)", "visual_weight": "high", "grid_span": "2/3", "density": "medium", "priority": "high"},
+        {"region": "context-rail", "purpose": "context: activity, approvals, identity, actions", "visual_weight": "medium", "grid_span": "1/3", "density": "medium", "priority": "medium"},
+        {"region": "detail-surface", "purpose": "secondary breakdown", "visual_weight": "medium", "grid_span": "full", "density": "high", "priority": "low"}
+      ]
+    },
+    "chart-context-breakdown": {
+      "when": "a trend must be understood and explained (analytics, financial, marketing)",
+      "regions": [
+        {"region": "identity", "purpose": "title + period control + scope", "visual_weight": "low", "grid_span": "full", "density": "high", "priority": "high"},
+        {"region": "insight-band", "purpose": "headline metric(s) with comparison", "visual_weight": "high", "grid_span": "full", "density": "medium", "priority": "high"},
+        {"region": "primary-surface", "purpose": "the trend chart answering the page question", "visual_weight": "high", "grid_span": "2/3", "density": "medium", "priority": "high"},
+        {"region": "context-rail", "purpose": "breakdown / segments / composition", "visual_weight": "medium", "grid_span": "1/3", "density": "medium", "priority": "medium"},
+        {"region": "detail-surface", "purpose": "row-level detail table", "visual_weight": "medium", "grid_span": "full", "density": "high", "priority": "low"}
+      ]
+    },
+    "split-pane": {
+      "when": "a focused workflow is executed in place (swap, trading, reply, configure)",
+      "regions": [
+        {"region": "identity", "purpose": "context header (pair, target, step)", "visual_weight": "medium", "grid_span": "full", "density": "high", "priority": "high"},
+        {"region": "primary-surface", "purpose": "the operation panel (swap box, ticket, editor)", "visual_weight": "high", "grid_span": "2/3", "density": "medium", "priority": "high"},
+        {"region": "context-rail", "purpose": "settings, route, options, preview", "visual_weight": "medium", "grid_span": "1/3", "density": "high", "priority": "high"},
+        {"region": "secondary-surface", "purpose": "market/data context or history", "visual_weight": "low", "grid_span": "full", "density": "medium", "priority": "medium"},
+        {"region": "feedback", "purpose": "signature/confirming/error states", "visual_weight": "medium", "grid_span": "inline", "density": "medium", "priority": "high"}
+      ]
+    },
+    "monitoring-grid": {
+      "when": "system health and incidents are the product",
+      "regions": [
+        {"region": "identity", "purpose": "overall status + refresh state", "visual_weight": "high", "grid_span": "full", "density": "high", "priority": "high"},
+        {"region": "insight-band", "purpose": "health summary counts by severity", "visual_weight": "high", "grid_span": "full", "density": "medium", "priority": "high"},
+        {"region": "primary-surface", "purpose": "service/transaction health grid or table", "visual_weight": "high", "grid_span": "2/3", "density": "high", "priority": "high"},
+        {"region": "context-rail", "purpose": "active incidents / alerts", "visual_weight": "medium", "grid_span": "1/3", "density": "medium", "priority": "high"},
+        {"region": "detail-surface", "purpose": "recent events / history", "visual_weight": "low", "grid_span": "full", "density": "high", "priority": "medium"}
+      ]
+    },
+    "portfolio-allocation": {
+      "when": "value, composition and positions define the page (crypto/finance portfolio)",
+      "regions": [
+        {"region": "identity", "purpose": "portfolio/wallet identity + period", "visual_weight": "low", "grid_span": "full", "density": "high", "priority": "high"},
+        {"region": "insight-band", "purpose": "total value + change + actions (dominant number)", "visual_weight": "high", "grid_span": "full", "density": "medium", "priority": "high"},
+        {"region": "primary-surface", "purpose": "value/performance chart", "visual_weight": "high", "grid_span": "2/3", "density": "medium", "priority": "high"},
+        {"region": "context-rail", "purpose": "allocation composition", "visual_weight": "medium", "grid_span": "1/3", "density": "medium", "priority": "high"},
+        {"region": "detail-surface", "purpose": "positions table", "visual_weight": "medium", "grid_span": "full", "density": "high", "priority": "medium"}
+      ]
+    },
+    "command-center": {
+      "when": "search/lookup is the entry point (explorer, command palette-first tools)",
+      "regions": [
+        {"region": "identity", "purpose": "network/scope + recent lookups", "visual_weight": "low", "grid_span": "full", "density": "high", "priority": "high"},
+        {"region": "search", "purpose": "omnibox / command input", "visual_weight": "high", "grid_span": "full", "density": "high", "priority": "high"},
+        {"region": "insight-band", "purpose": "result summary (what was found)", "visual_weight": "high", "grid_span": "full", "density": "medium", "priority": "high"},
+        {"region": "primary-surface", "purpose": "tabbed result tables", "visual_weight": "medium", "grid_span": "2/3", "density": "high", "priority": "high"},
+        {"region": "context-rail", "purpose": "related entities", "visual_weight": "low", "grid_span": "1/3", "density": "medium", "priority": "low"}
+      ]
+    },
+    "pipeline": {
+      "when": "work flows through stages (kanban, deals, review queues)",
+      "regions": [
+        {"region": "identity", "purpose": "board context + view switcher + new item", "visual_weight": "low", "grid_span": "full", "density": "high", "priority": "high"},
+        {"region": "toolbar", "purpose": "filters, assignee, saved views", "visual_weight": "low", "grid_span": "full", "density": "high", "priority": "medium"},
+        {"region": "primary-surface", "purpose": "the board/columns", "visual_weight": "high", "grid_span": "full", "density": "medium", "priority": "high"},
+        {"region": "context-rail", "purpose": "detail drawer on selection", "visual_weight": "medium", "grid_span": "overlay", "density": "medium", "priority": "medium"}
+      ]
+    },
+    "activity-centric": {
+      "when": "what changed is the product (feeds, timelines, audit)",
+      "regions": [
+        {"region": "identity", "purpose": "scope + period + filters", "visual_weight": "low", "grid_span": "full", "density": "high", "priority": "high"},
+        {"region": "primary-surface", "purpose": "grouped activity stream / timeline", "visual_weight": "high", "grid_span": "2/3", "density": "medium", "priority": "high"},
+        {"region": "context-rail", "purpose": "selected event detail", "visual_weight": "medium", "grid_span": "1/3", "density": "medium", "priority": "medium"}
+      ]
+    },
+    "detail-work-surface": {
+      "when": "an entity and its execution context must be inspected together (agent runs, jobs)",
+      "regions": [
+        {"region": "identity", "purpose": "entity header + status + actions", "visual_weight": "medium", "grid_span": "full", "density": "high", "priority": "high"},
+        {"region": "insight-band", "purpose": "run/entity metrics strip", "visual_weight": "medium", "grid_span": "full", "density": "medium", "priority": "high"},
+        {"region": "primary-surface", "purpose": "list/trace work surface", "visual_weight": "high", "grid_span": "2/3", "density": "high", "priority": "high"},
+        {"region": "context-rail", "purpose": "selected-item detail / inspector", "visual_weight": "medium", "grid_span": "1/3", "density": "medium", "priority": "high"},
+        {"region": "detail-surface", "purpose": "logs/usage history", "visual_weight": "low", "grid_span": "full", "density": "high", "priority": "medium"}
+      ]
+    }
+  },
+  "selection": [
+    {"patterns": ["entity-list", "filterable-table", "user-management", "audit-log", "transaction-monitor"], "structure": "table-dominant"},
+    {"patterns": ["analytics-overview", "kpi-grid", "subscription-analytics", "marketing-analytics"], "structure": "chart-context-breakdown"},
+    {"patterns": ["monitoring"], "structure": "monitoring-grid"},
+    {"patterns": ["portfolio-overview", "token-overview"], "structure": "portfolio-allocation"},
+    {"patterns": ["wallet-dashboard", "billing", "settings", "notification-center"], "structure": "metric-supporting-rail"},
+    {"patterns": ["swap-interface", "trading-terminal"], "structure": "split-pane"},
+    {"patterns": ["blockchain-explorer", "search", "command-interface"], "structure": "command-center"},
+    {"patterns": ["kanban", "pipeline", "project-board"], "structure": "pipeline"},
+    {"patterns": ["activity-feed", "timeline", "logs"], "structure": "activity-centric"},
+    {"patterns": ["agent-console", "entity-detail", "file-manager"], "structure": "detail-work-surface"}
+  ],
+  "card_necessity": {
+    "questions": [
+      "Does this information need its own boundary (scroll, selection, action or state)?",
+      "Would a section title + divider work instead?",
+      "Do neighboring cards share the same anatomy? If yes, one grouped surface with a shared header is usually better.",
+      "Is this card carrying one number? Inline metrics or a metric strip usually beat a card."
+    ],
+    "allowed_instead": ["inline metrics", "divided regions", "section groups", "tables on the page surface", "border-separated panels", "stat strips", "context rails"],
+    "rules": [
+      "Cards are for independent, movable units - not for every block of content.",
+      "No card inside a card; use dividers and section titles.",
+      "A dashboard built entirely from cards fails the card necessity test.",
+      "Two adjacent cards with identical anatomy must merge or become one system."
+    ]
+  },
+  "asymmetry": {
+    "preferred_spans": ["8/4", "7/5", "9/3"],
+    "when": ["one surface is the work surface", "a rail provides context", "a chart explains a table or vice versa"],
+    "note": "Asymmetry communicates hierarchy. Do not force it when content is truly peer."
+  },
+  "responsive_priority": {
+    "rules": [
+      "Assign every region a mobile priority; high-priority regions must survive at 390.",
+      "Never simply stack everything: collapse context, hide metadata columns, move rails into drawers.",
+      "Primary workflow (the task the user came to do) must be completable on mobile.",
+      "Tables keep identity + status + the primary metric; everything else moves to the row detail."
+    ]
+  }
+}

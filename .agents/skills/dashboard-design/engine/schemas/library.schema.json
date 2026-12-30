@@ -1,0 +1,95 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "dashboard-design/library.schema.json",
+  "title": "Library Profile",
+  "description": "One library.json per library under libraries/. Profiles are written by hand, verified against official sources, and only ever merged (never overwritten) by catalog_refresh.py.",
+  "type": "object",
+  "required": ["slug", "name", "role", "homepage", "framework", "styling", "license", "density", "motion_level", "best_for", "avoid_for", "installation", "retrieval", "verified"],
+  "additionalProperties": false,
+  "properties": {
+    "slug": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "name": {"type": "string"},
+    "namespace": {"type": ["string", "null"], "description": "shadcn registry namespace, e.g. @beui"},
+    "role": {"type": "string", "enum": ["application-foundation", "visual-enhancement", "motion-expression", "motion-primitives", "design-taste-guidance", "specialized-interaction-and-motion", "web3-solana-product-layer"]},
+    "domain": {"type": ["string", "null"], "description": "Product domain this library serves, dash-separated (e.g. 'solana-web3-crypto-trading-fintech'). null/absent = general-purpose. Used by the selector's domain gate."},
+    "homepage": {"type": "string"},
+    "repository": {"type": ["string", "null"]},
+    "documentation": {"type": ["string", "null"]},
+    "registry": {
+      "type": ["object", "null"],
+      "properties": {
+        "type": {"type": "string", "enum": ["built-in-shadcn", "namespaced-shadcn", "url-registry", "none"]},
+        "item_url_template": {"type": ["string", "null"]},
+        "catalog_url": {"type": ["string", "null"]},
+        "directory_listed": {"type": "boolean"},
+        "note": {"type": ["string", "null"]}
+      }
+    },
+    "mcp": {
+      "type": ["object", "null"],
+      "properties": {
+        "supported": {"type": "boolean"},
+        "endpoint": {"type": ["string", "null"]},
+        "tools": {"type": "array", "items": {"type": "string"}},
+        "setup": {"type": ["string", "null"]}
+      }
+    },
+    "framework": {"type": "array", "items": {"type": "string"}},
+    "styling": {"type": "array", "items": {"type": "string"}},
+    "peer_dependencies": {"type": "array", "items": {"type": "string"}},
+    "license": {"type": "string"},
+    "component_categories": {"type": "array", "items": {"type": "string"}},
+    "enrichment_policy": {"type": "string", "enum": ["curated", "selective", "selective-decorative"], "description": "selective-decorative = most catalog items are effects that should stay auto-indexed; low enrichment%% is intentional"},
+    "visual_style": {"type": "string"},
+    "density": {"type": "array", "items": {"type": "string", "enum": ["compact", "default", "comfortable"]}},
+    "motion_level": {"type": "integer", "minimum": 0, "maximum": 5},
+    "accessibility": {"type": "string"},
+    "best_for": {"type": "array", "items": {"type": "string"}},
+    "avoid_for": {"type": "array", "items": {"type": "string"}},
+    "installation": {
+      "type": "object",
+      "required": ["method"],
+      "properties": {
+        "method": {"type": "string", "enum": ["cli", "mcp", "manual-copy", "package-manager", "url-registry", "none"]},
+        "command": {"type": ["string", "null"]},
+        "notes": {"type": ["string", "null"]}
+      }
+    },
+    "retrieval": {
+      "type": "object",
+      "required": ["method"],
+      "properties": {
+        "method": {"type": "string"},
+        "search": {"type": ["string", "null"]},
+        "view": {"type": ["string", "null"]},
+        "raw_source": {"type": ["string", "null"]},
+        "docs": {"type": ["string", "null"]}
+      }
+    },
+    "refresh": {
+      "type": ["object", "null"],
+      "description": "How catalog_refresh.py keeps catalog.json current",
+      "properties": {
+        "source": {"type": "string", "enum": ["registry-index", "none"]},
+        "index_url": {"type": ["string", "null"]},
+        "items_path": {"type": ["string", "null"]},
+        "item_name_field": {"type": ["string", "null"]},
+        "item_title_field": {"type": ["string", "null"]},
+        "item_description_field": {"type": ["string", "null"]},
+        "item_filter": {"type": ["string", "null"], "description": "Optional regex; only matching registry item names are imported"},
+        "item_type_field": {"type": ["string", "null"], "description": "Optional registry field holding the item type, e.g. 'type'"},
+        "item_type_filter": {"type": ["string", "null"], "description": "Optional regex applied to item_type_field (e.g. '^registry:ui$') so lib/utils items are not indexed as components"},
+        "name_strip": {"type": ["string", "null"], "description": "Optional suffix stripped from registry item names for the catalog (install commands keep the full name)"},
+        "notes": {"type": ["string", "null"]}
+      }
+    },
+    "verified": {
+      "type": "object",
+      "required": ["date", "sources"],
+      "properties": {
+        "date": {"type": "string"},
+        "sources": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

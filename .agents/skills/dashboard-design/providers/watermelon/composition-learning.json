@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "description": "Composition grammar extraction contract for Watermelon dashboards, showcases and blocks. The goal is abstract structure knowledge (regions, hierarchy, ratios, rhythm, responsive behavior) - never copied markup, brand styling or content.",
+  "grammar_fields": [
+    "screen_type",
+    "major_regions",
+    "region_order",
+    "column_structure",
+    "grid_ratio",
+    "focal_point",
+    "primary_surface",
+    "secondary_surfaces",
+    "context_rail",
+    "metric_treatment",
+    "table_treatment",
+    "chart_treatment",
+    "section_spacing",
+    "visual_weight_distribution",
+    "density_distribution",
+    "responsive_transformation"
+  ],
+  "region_vocabulary": {
+    "page-context": ["header", "title", "breadcrumb", "toolbar", "filters", "date range"],
+    "primary-analytic-story": ["chart", "trend", "revenue", "performance", "analytics", "graph", "visualization"],
+    "supporting-breakdown": ["breakdown", "composition", "allocation", "donut", "segments", "categories"],
+    "metric-strip": ["metrics", "metric", "kpis", "kpi", "stats", "stat", "statistics", "counters", "tiles"],
+    "detail-work-surface": ["table", "records", "rows", "list", "transactions", "orders", "invoices"],
+    "context-rail": ["sidebar", "panel", "inspector", "rail", "activity", "recent", "feed"],
+    "navigation": ["nav", "menu", "sidebar navigation", "tabs"],
+    "modal-layer": ["modal", "dialog", "drawer", "sheet"],
+    "settings": ["settings", "preferences", "configuration", "credentials", "billing", "projects"],
+    "pipeline": ["pipeline", "queue", "stream", "workflow", "stages", "kanban"]
+  },
+  "treatment_detection": {
+    "metric_treatment": {"compact-strip": ["compact", "strip", "tiles"], "hero-metric": ["hero", "headline", "primary metric"], "card-grid": ["cards", "grid"]},
+    "table_treatment": {"dense-table": ["dense", "data table", "records", "rows"], "row-cards": ["cards", "list", "feed"], "inspector-table": ["inspector", "detail panel", "side panel"]},
+    "chart_treatment": {"primary-chart": ["chart", "trend", "graph"], "multi-chart": ["charts", "graphs", "visualizations"], "sparklines": ["sparkline", "mini chart"]}
+  },
+  "weight_inference": {
+    "high": ["primary", "chart", "main", "focus", "hero", "headline", "live"],
+    "medium": ["breakdown", "table", "list", "activity", "panel"],
+    "low": ["metadata", "label", "footer", "tag"]
+  },
+  "density_inference": {
+    "compact": ["dense", "compact", "data", "table", "pipeline", "terminal", "trade"],
+    "comfortable": ["spacious", "landing", "marketing", "editorial", "hero"],
+    "default": []
+  },
+  "responsive_inference": {
+    "explicit": ["responsive", "mobile", "tablet", "breakpoint"],
+    "implied": ["sidebar", "grid", "columns", "table"],
+    "rule": "Without explicit evidence, responsive_transformation is reported as 'unknown' - never invented."
+  },
+  "extraction_method": {
+    "primary_source": "entry title + description + category from the v1 catalog API (or MCP tool text)",
+    "upgrade_source": "get_component text or a shortlisted implementation payload when available",
+    "honesty_rules": [
+      "Every grammar carries derived_from and confidence (low|medium) so consumers know it is inferred, not measured.",
+      "Never claim measured pixel values, exact ratios or typography from a catalog description.",
+      "grid_ratio is only reported when the description implies columns or a rail; otherwise null.",
+      "focal_point is inferred from the strongest region vocabulary hit; ties resolve to null."
+    ]
+  },
+  "confidence": {
+    "high": "explicit detail payload (implementation source inspected) AND >=3 region hits",
+    "medium": "catalog description with >=2 region hits",
+    "low": "title/category only, or fewer than 2 region hits",
+    "note": "Low-confidence grammars are still useful for ordering hypotheses but must not drive final layout decisions alone."
+  },
+  "benchmark_domains": ["analytics", "finance", "saas", "developer", "ai", "admin", "commerce"],
+  "composition_critique_checks": [
+    "PRIMARY_SURFACE_EXISTS",
+    "FOCAL_POINT_CLEAR",
+    "SUPPORTING_REGION_PRESENT",
+    "VISUAL_WEIGHTS_DIFFER",
+    "METRICS_SEMANTICALLY_CONNECTED",
+    "CARD_RATIO_VARIETY_JUSTIFIED",
+    "SECTION_ORDER_LOGICAL",
+    "DETAILS_RECEDING",
+    "RESPONSIVE_TRANSFORMATION_DEFINED"
+  ],
+  "forbidden": [
+    "storing markup, class names or styling values",
+    "encoding brand-specific identity",
+    "copying showcase content or imagery",
+    "claiming measured spacing/typography from descriptions"
+  ]
+}

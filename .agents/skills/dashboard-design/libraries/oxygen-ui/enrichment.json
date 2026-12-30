@@ -1,0 +1,2837 @@
+{
+  "description": "Curated enrichment for the live Oxygen UI registry (72 registry:ui items, verified 2026-09-19). Every item gets a category, tier tag (tier:generic|tier:financial|tier:web3|tier:trading), domain tags, capabilities, intensity and adaptation-verified accessibility notes. Tiers drive the domain gate in component_selector.py.",
+  "patches": [
+    {
+      "id": "oxygen-ui/progress-ring",
+      "set": {
+        "category": "status-feedback-network",
+        "capabilities": [
+          "progress-ring",
+          "progress"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 2,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/progress-ring.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:generic"
+        ],
+        "accessibility": "Source-verified (2026-09-19): reduced-motion handling. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "portfolio goal completion",
+          "staking or confirmation progress"
+        ],
+        "avoid_for": [
+          "dense tables",
+          "replacing an existing progress primitive"
+        ],
+        "compatible_with": [
+          "shadcn/card"
+        ],
+        "composition_patterns": [
+          "status-feedback-network surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/solana-wallet-card",
+      "set": {
+        "category": "account-identity",
+        "capabilities": [
+          "wallet-card",
+          "balance-display",
+          "blockchain-identity"
+        ],
+        "visual_intensity": 3,
+        "motion_intensity": 3,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/solana-wallet-card.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:web3",
+          "domain:solana",
+          "domain:web3"
+        ],
+        "accessibility": "Source-verified (2026-09-19): reduced-motion handling, focus styles. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "wallet dashboard header",
+          "account identity surface",
+          "portfolio hero card"
+        ],
+        "avoid_for": [
+          "non-web3 products",
+          "dense data tables",
+          "replacing a project wallet card"
+        ],
+        "compatible_with": [
+          "oxygen-ui/solana-token-card",
+          "oxygen-ui/address-display",
+          "shadcn/card"
+        ],
+        "composition_patterns": [
+          "account-identity surface"
+        ],
+        "data_shape": "{ address, displayName, balanceSol, balanceUsd, changePct, tokens[] }"
+      }
+    },
+    {
+      "id": "oxygen-ui/family-drawer",
+      "set": {
+        "category": "overlays",
+        "capabilities": [
+          "drawer",
+          "sheet",
+          "navigation"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 3,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/family-drawer.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:generic"
+        ],
+        "accessibility": "Source-verified (2026-09-19): focus styles. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "mobile stacked detail flows",
+          "multi-view sheets"
+        ],
+        "avoid_for": [
+          "desktop-first products",
+          "replacing the project drawer system"
+        ],
+        "compatible_with": [
+          "shadcn/drawer"
+        ],
+        "composition_patterns": [
+          "overlays surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/input-morph-message",
+      "set": {
+        "category": "core-primitives",
+        "capabilities": [
+          "input",
+          "form",
+          "animation"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 3,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/input-morph-message.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:generic"
+        ],
+        "accessibility": "Source-verified (2026-09-19): focus styles. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "prompt/feedback input with morphing affordance",
+          "lightweight composer"
+        ],
+        "avoid_for": [
+          "dense forms",
+          "replacing project input primitives"
+        ],
+        "compatible_with": [
+          "shadcn/field"
+        ],
+        "composition_patterns": [
+          "core-primitives surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/gooey-menu",
+      "set": {
+        "category": "overlays",
+        "capabilities": [
+          "dropdown-menu",
+          "animation"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 3,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/gooey-menu.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:generic"
+        ],
+        "accessibility": "Source-verified (2026-09-19): reduced-motion handling. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "expressive single-trigger menus",
+          "marketing nav moments"
+        ],
+        "avoid_for": [
+          "dense enterprise toolbars",
+          "repeated toolbar use"
+        ],
+        "compatible_with": [
+          "shadcn/button"
+        ],
+        "composition_patterns": [
+          "overlays surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/family-popover-menu",
+      "set": {
+        "category": "overlays",
+        "capabilities": [
+          "popover",
+          "dropdown-menu"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 2,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/family-popover-menu.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:generic"
+        ],
+        "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping."
+      },
+      "merge": {
+        "best_for": [
+          "context menus and compact popovers",
+          "mobile sheet fallback"
+        ],
+        "avoid_for": [
+          "primary navigation",
+          "dense tables"
+        ],
+        "compatible_with": [
+          "shadcn/popover"
+        ],
+        "composition_patterns": [
+          "overlays surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/underlay-action-sheet",
+      "set": {
+        "category": "overlays",
+        "capabilities": [
+          "sheet",
+          "action",
+          "drawer"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 2,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/underlay-action-sheet.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:generic"
+        ],
+        "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping."
+      },
+      "merge": {
+        "best_for": [
+          "mobile action sheets",
+          "contextual confirmations"
+        ],
+        "avoid_for": [
+          "desktop-only apps",
+          "replacing the project modal system"
+        ],
+        "compatible_with": [
+          "shadcn/sheet"
+        ],
+        "composition_patterns": [
+          "overlays surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/error-state-shake",
+      "set": {
+        "category": "status-feedback-network",
+        "capabilities": [
+          "error-state",
+          "status",
+          "animation"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 3,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/error-state-shake.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:generic"
+        ],
+        "accessibility": "Source-verified (2026-09-19): reduced-motion handling. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "failed transaction feedback",
+          "auth or form error moments"
+        ],
+        "avoid_for": [
+          "routine validation noise",
+          "dense tables"
+        ],
+        "compatible_with": [
+          "shadcn/alert"
+        ],
+        "composition_patterns": [
+          "status-feedback-network surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/spinning-counter",
+      "set": {
+        "category": "core-primitives",
+        "capabilities": [
+          "animated-number",
+          "digit-transition",
+          "number-animation"
+        ],
+        "visual_intensity": 1,
+        "motion_intensity": 2,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/spinning-counter.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:generic"
+        ],
+        "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping."
+      },
+      "merge": {
+        "best_for": [
+          "live numeric readouts",
+          "balance and price counters"
+        ],
+        "avoid_for": [
+          "animating every metric",
+          "table cells"
+        ],
+        "compatible_with": [
+          "shadcn/card"
+        ],
+        "composition_patterns": [
+          "core-primitives surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/success-check",
+      "set": {
+        "category": "status-feedback-network",
+        "capabilities": [
+          "status",
+          "animation"
+        ],
+        "visual_intensity": 1,
+        "motion_intensity": 2,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/success-check.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:generic"
+        ],
+        "accessibility": "Source-verified (2026-09-19): reduced-motion handling. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "transaction success confirmation",
+          "completed checkout moment"
+        ],
+        "avoid_for": [
+          "surfaces without async completions"
+        ],
+        "compatible_with": [],
+        "composition_patterns": [
+          "status-feedback-network surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/solana-identity-card",
+      "set": {
+        "category": "account-identity",
+        "capabilities": [
+          "blockchain-identity",
+          "wallet-card"
+        ],
+        "visual_intensity": 3,
+        "motion_intensity": 3,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/solana-identity-card.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:web3",
+          "domain:solana",
+          "domain:web3"
+        ],
+        "accessibility": "Source-verified (2026-09-19): reduced-motion handling, focus styles. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "web3 profile and identity surfaces",
+          "account switcher header"
+        ],
+        "avoid_for": [
+          "non-web3 products",
+          "profiles without chain identity"
+        ],
+        "compatible_with": [
+          "oxygen-ui/solana-wallet-card",
+          "shadcn/avatar"
+        ],
+        "composition_patterns": [
+          "account-identity surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/solana-token-card",
+      "set": {
+        "category": "tokens-assets",
+        "capabilities": [
+          "token-card",
+          "balance-display",
+          "crypto-price"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 2,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/solana-token-card.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:web3",
+          "domain:solana",
+          "domain:web3"
+        ],
+        "accessibility": "Source-verified (2026-09-19): reduced-motion handling, focus styles. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "token holdings lists",
+          "asset detail panels",
+          "token pickers"
+        ],
+        "avoid_for": [
+          "non-token products",
+          "dense financial tables without token semantics"
+        ],
+        "compatible_with": [
+          "oxygen-ui/solana-wallet-card",
+          "shadcn/card"
+        ],
+        "composition_patterns": [
+          "tokens-assets surface"
+        ],
+        "data_shape": "{ symbol, name, balance, price, changePct, mint }"
+      }
+    },
+    {
+      "id": "oxygen-ui/solana-transaction-status",
+      "set": {
+        "category": "transactions-activity",
+        "capabilities": [
+          "transaction-status",
+          "signature-status",
+          "progress"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 2,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/solana-transaction-status.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:web3",
+          "domain:solana",
+          "domain:web3"
+        ],
+        "accessibility": "Source-verified (2026-09-19): reduced-motion handling. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "transaction detail status panel",
+          "confirmation tracking",
+          "receipt-like confirmation"
+        ],
+        "avoid_for": [
+          "products without transactions",
+          "tables of many statuses (use txn-table)"
+        ],
+        "compatible_with": [
+          "oxygen-ui/txn-table",
+          "shadcn/card"
+        ],
+        "composition_patterns": [
+          "transactions-activity surface"
+        ],
+        "data_shape": "{ signature, status, confirmationState, slot, fee }"
+      }
+    },
+    {
+      "id": "oxygen-ui/solana-nft-card",
+      "set": {
+        "category": "tokens-assets",
+        "capabilities": [
+          "nft-card",
+          "token-card"
+        ],
+        "visual_intensity": 3,
+        "motion_intensity": 3,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/solana-nft-card.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:web3",
+          "domain:solana",
+          "domain:web3"
+        ],
+        "accessibility": "Source-verified (2026-09-19): reduced-motion handling. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "NFT galleries and collections",
+          "asset detail views"
+        ],
+        "avoid_for": [
+          "fungible-only products",
+          "dense tables"
+        ],
+        "compatible_with": [
+          "shadcn/card"
+        ],
+        "composition_patterns": [
+          "tokens-assets surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/crypto-wallet-dashboard",
+      "set": {
+        "category": "compositions",
+        "capabilities": [
+          "wallet-card",
+          "portfolio",
+          "balance-display",
+          "blockchain-activity"
+        ],
+        "visual_intensity": 3,
+        "motion_intensity": 3,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/crypto-wallet-dashboard.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:web3",
+          "domain:solana",
+          "domain:web3"
+        ],
+        "accessibility": "Source-verified (2026-09-19): aria labels. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "complete wallet dashboard surface",
+          "starting composition for wallet apps"
+        ],
+        "avoid_for": [
+          "non-web3 products",
+          "shipping unadapted"
+        ],
+        "compatible_with": [
+          "oxygen-ui/crypto-wallet-main",
+          "oxygen-ui/activity-feed"
+        ],
+        "composition_patterns": [
+          "compositions surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/crypto-user-profile",
+      "set": {
+        "category": "account-identity",
+        "capabilities": [
+          "blockchain-identity",
+          "avatar",
+          "activity-feed"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 2,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/crypto-user-profile.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:web3",
+          "domain:solana",
+          "domain:web3"
+        ],
+        "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping."
+      },
+      "merge": {
+        "best_for": [
+          "web3 profile pages",
+          "account detail header"
+        ],
+        "avoid_for": [
+          "non-web3 products"
+        ],
+        "compatible_with": [
+          "oxygen-ui/solana-identity-card"
+        ],
+        "composition_patterns": [
+          "account-identity surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/crypto-trading-terminal",
+      "set": {
+        "category": "compositions",
+        "capabilities": [
+          "order-book",
+          "order-form",
+          "price-chart",
+          "trade-action",
+          "swap"
+        ],
+        "visual_intensity": 3,
+        "motion_intensity": 4,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/crypto-trading-terminal.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:trading",
+          "domain:web3",
+          "domain:trading"
+        ],
+        "accessibility": "Source-verified (2026-09-19): aria labels, focus styles. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "trading terminal composition",
+          "advanced trading surface"
+        ],
+        "avoid_for": [
+          "portfolio-only apps",
+          "non-trading products",
+          "shipping unadapted"
+        ],
+        "compatible_with": [
+          "oxygen-ui/order-book",
+          "oxygen-ui/price-chart"
+        ],
+        "composition_patterns": [
+          "compositions surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/crypto-wallet-main",
+      "set": {
+        "category": "compositions",
+        "capabilities": [
+          "wallet-card",
+          "portfolio",
+          "balance-display"
+        ],
+        "visual_intensity": 3,
+        "motion_intensity": 3,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/crypto-wallet-main.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:web3",
+          "domain:solana",
+          "domain:web3"
+        ],
+        "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping."
+      },
+      "merge": {
+        "best_for": [
+          "wallet main surface",
+          "balance + token overview"
+        ],
+        "avoid_for": [
+          "non-web3 products"
+        ],
+        "compatible_with": [
+          "oxygen-ui/crypto-wallet-dashboard"
+        ],
+        "composition_patterns": [
+          "compositions surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/crypto-wallet-drawer",
+      "set": {
+        "category": "overlays",
+        "capabilities": [
+          "wallet-switcher",
+          "drawer"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 3,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/crypto-wallet-drawer.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:web3",
+          "domain:solana",
+          "domain:web3"
+        ],
+        "accessibility": "Source-verified (2026-09-19): focus styles. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "wallet switching drawer",
+          "account management on desktop"
+        ],
+        "avoid_for": [
+          "non-wallet products"
+        ],
+        "compatible_with": [
+          "oxygen-ui/wallet-sheet"
+        ],
+        "composition_patterns": [
+          "overlays surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/crypto-wallet-menu-sheet",
+      "set": {
+        "category": "overlays",
+        "capabilities": [
+          "wallet-switcher",
+          "sheet"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 3,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/crypto-wallet-menu-sheet.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:web3",
+          "domain:solana",
+          "domain:web3"
+        ],
+        "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping."
+      },
+      "merge": {
+        "best_for": [
+          "mobile wallet menu",
+          "account actions sheet"
+        ],
+        "avoid_for": [
+          "non-wallet products"
+        ],
+        "compatible_with": [
+          "oxygen-ui/wallet-sheet"
+        ],
+        "composition_patterns": [
+          "overlays surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/crypto-wallet-settings",
+      "set": {
+        "category": "account-identity",
+        "capabilities": [
+          "form",
+          "switch",
+          "input"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 2,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/crypto-wallet-settings.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:web3",
+          "domain:solana",
+          "domain:web3"
+        ],
+        "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping."
+      },
+      "merge": {
+        "best_for": [
+          "wallet settings sections",
+          "network and security preferences"
+        ],
+        "avoid_for": [
+          "non-wallet products"
+        ],
+        "compatible_with": [
+          "shadcn/field"
+        ],
+        "composition_patterns": [
+          "account-identity surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/crypto-explore-categories",
+      "set": {
+        "category": "tokens-assets",
+        "capabilities": [
+          "token-card",
+          "navigation",
+          "container"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 2,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/crypto-explore-categories.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:web3",
+          "domain:solana",
+          "domain:web3"
+        ],
+        "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping."
+      },
+      "merge": {
+        "best_for": [
+          "discovery/category browsing in web3 apps"
+        ],
+        "avoid_for": [
+          "non-web3 catalogs"
+        ],
+        "compatible_with": [
+          "shadcn/card"
+        ],
+        "composition_patterns": [
+          "tokens-assets surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/crypto-swap-box",
+      "set": {
+        "category": "swap-trading",
+        "capabilities": [
+          "swap",
+          "token-input",
+          "token-pair",
+          "slippage",
+          "priority-fee"
+        ],
+        "visual_intensity": 3,
+        "motion_intensity": 4,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/crypto-swap-box.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:trading",
+          "domain:web3",
+          "domain:trading"
+        ],
+        "accessibility": "Source-verified (2026-09-19): reduced-motion handling, focus styles. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "swap interface core",
+          "DEX execution panel"
+        ],
+        "avoid_for": [
+          "non-trading products",
+          "shipping unadapted"
+        ],
+        "compatible_with": [
+          "oxygen-ui/token-input",
+          "oxygen-ui/trade-buttons"
+        ],
+        "composition_patterns": [
+          "swap-trading surface"
+        ],
+        "data_shape": "{ inputToken, outputToken, inputAmount, outputAmount, priceImpact, slippage, route, priorityFee }"
+      }
+    },
+    {
+      "id": "oxygen-ui/crypto-prediction-candidate-card",
+      "set": {
+        "category": "tokens-assets",
+        "capabilities": [
+          "prediction",
+          "token-card",
+          "trend"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 3,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/crypto-prediction-candidate-card.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:web3",
+          "domain:solana",
+          "domain:web3"
+        ],
+        "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping."
+      },
+      "merge": {
+        "best_for": [
+          "prediction/outcome market surfaces",
+          "event candidate cards"
+        ],
+        "avoid_for": [
+          "non-crypto products"
+        ],
+        "compatible_with": [
+          "shadcn/card"
+        ],
+        "composition_patterns": [
+          "tokens-assets surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/crypto-sales-candlestick-chart",
+      "set": {
+        "category": "charts-metrics-portfolio",
+        "capabilities": [
+          "price-chart",
+          "chart"
+        ],
+        "visual_intensity": 3,
+        "motion_intensity": 2,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/crypto-sales-candlestick-chart.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:trading",
+          "domain:financial",
+          "domain:trading"
+        ],
+        "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping."
+      },
+      "merge": {
+        "best_for": [
+          "candlestick market data",
+          "price action analysis"
+        ],
+        "avoid_for": [
+          "non-market products",
+          "decorative charts"
+        ],
+        "compatible_with": [
+          "oxygen-ui/price-chart"
+        ],
+        "composition_patterns": [
+          "charts-metrics-portfolio surface"
+        ],
+        "data_shape": "{ candles[], interval, asset }"
+      }
+    },
+    {
+      "id": "oxygen-ui/crypto-sales-segmented-bars",
+      "set": {
+        "category": "charts-metrics-portfolio",
+        "capabilities": [
+          "bar-chart",
+          "chart"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 2,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/crypto-sales-segmented-bars.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:financial",
+          "domain:financial"
+        ],
+        "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping."
+      },
+      "merge": {
+        "best_for": [
+          "segment comparison in crypto analytics",
+          "sales/volume breakdown"
+        ],
+        "avoid_for": [
+          "generic analytics without market semantics (use project chart)"
+        ],
+        "compatible_with": [
+          "shadcn/chart"
+        ],
+        "composition_patterns": [
+          "charts-metrics-portfolio surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/crypto-sales-vertical-graph",
+      "set": {
+        "category": "charts-metrics-portfolio",
+        "capabilities": [
+          "bar-chart",
+          "chart"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 2,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/crypto-sales-vertical-graph.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:financial",
+          "domain:financial"
+        ],
+        "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping."
+      },
+      "merge": {
+        "best_for": [
+          "vertical market/volume graphs"
+        ],
+        "avoid_for": [
+          "generic analytics without market semantics"
+        ],
+        "compatible_with": [
+          "shadcn/chart"
+        ],
+        "composition_patterns": [
+          "charts-metrics-portfolio surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/crypto-tvl-analytics-chart",
+      "set": {
+        "category": "charts-metrics-portfolio",
+        "capabilities": [
+          "line-chart",
+          "chart",
+          "portfolio"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 2,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/crypto-tvl-analytics-chart.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:web3",
+          "domain:web3",
+          "domain:defi"
+        ],
+        "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping."
+      },
+      "merge": {
+        "best_for": [
+          "TVL and protocol analytics",
+          "portfolio value over time"
+        ],
+        "avoid_for": [
+          "non-DeFi analytics"
+        ],
+        "compatible_with": [
+          "shadcn/chart"
+        ],
+        "composition_patterns": [
+          "charts-metrics-portfolio surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/crypto-tvl-sparkbar-widget",
+      "set": {
+        "category": "charts-metrics-portfolio",
+        "capabilities": [
+          "sparkline",
+          "price-ticker",
+          "crypto-price"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 2,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/crypto-tvl-sparkbar-widget.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:web3",
+          "domain:web3",
+          "domain:defi"
+        ],
+        "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping."
+      },
+      "merge": {
+        "best_for": [
+          "compact TVL/price ticker",
+          "header or card accent"
+        ],
+        "avoid_for": [
+          "primary analytics surface"
+        ],
+        "compatible_with": [
+          "shadcn/card"
+        ],
+        "composition_patterns": [
+          "charts-metrics-portfolio surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/toggle-pill",
+      "set": {
+        "category": "core-primitives",
+        "capabilities": [
+          "switch",
+          "action"
+        ],
+        "visual_intensity": 1,
+        "motion_intensity": 2,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/toggle-pill.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:generic"
+        ],
+        "accessibility": "Source-verified (2026-09-19): reduced-motion handling, explicit roles, keyboard handlers, focus styles. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "compact on/off or filter toggles"
+        ],
+        "avoid_for": [
+          "primary form controls with labels"
+        ],
+        "compatible_with": [
+          "shadcn/switch"
+        ],
+        "composition_patterns": [
+          "core-primitives surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/animated-switch",
+      "set": {
+        "category": "core-primitives",
+        "capabilities": [
+          "switch",
+          "animation"
+        ],
+        "visual_intensity": 1,
+        "motion_intensity": 2,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/animated-switch.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:generic"
+        ],
+        "accessibility": "Source-verified (2026-09-19): explicit roles, focus styles. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "settings toggles where motion fits brand"
+        ],
+        "avoid_for": [
+          "dense enterprise settings without motion budget"
+        ],
+        "compatible_with": [
+          "shadcn/switch"
+        ],
+        "composition_patterns": [
+          "core-primitives surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/animated-tabs",
+      "set": {
+        "category": "navigation",
+        "capabilities": [
+          "tabs",
+          "animation"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 2,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/animated-tabs.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:generic"
+        ],
+        "accessibility": "Source-verified (2026-09-19): reduced-motion handling, explicit roles, focus styles. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "view switching with motion",
+          "crypto product sections"
+        ],
+        "avoid_for": [
+          "dense enterprise detail pages (prefer quiet tabs)"
+        ],
+        "compatible_with": [
+          "shadcn/tabs"
+        ],
+        "composition_patterns": [
+          "navigation surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/card-stack",
+      "set": {
+        "category": "core-primitives",
+        "capabilities": [
+          "carousel",
+          "container",
+          "animation"
+        ],
+        "visual_intensity": 3,
+        "motion_intensity": 3,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/card-stack.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:generic"
+        ],
+        "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping."
+      },
+      "merge": {
+        "best_for": [
+          "featured card carousels",
+          "card stack interactions"
+        ],
+        "avoid_for": [
+          "dense data surfaces",
+          "replacing list views"
+        ],
+        "compatible_with": [
+          "shadcn/card"
+        ],
+        "composition_patterns": [
+          "core-primitives surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/crypto-checkout-card",
+      "set": {
+        "category": "compositions",
+        "capabilities": [
+          "checkout",
+          "token-input",
+          "form"
+        ],
+        "visual_intensity": 3,
+        "motion_intensity": 3,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/crypto-checkout-card.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:web3",
+          "domain:solana",
+          "domain:web3"
+        ],
+        "accessibility": "Source-verified (2026-09-19): reduced-motion handling. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "crypto checkout flow",
+          "payment confirmation"
+        ],
+        "avoid_for": [
+          "fiat-only checkout without token semantics"
+        ],
+        "compatible_with": [
+          "oxygen-ui/crypto-subscription-card"
+        ],
+        "composition_patterns": [
+          "compositions surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/crypto-subscription-card",
+      "set": {
+        "category": "compositions",
+        "capabilities": [
+          "subscription",
+          "form",
+          "action"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 3,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/crypto-subscription-card.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:web3",
+          "domain:solana",
+          "domain:web3"
+        ],
+        "accessibility": "Source-verified (2026-09-19): reduced-motion handling. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "crypto subscription/recurring plans"
+        ],
+        "avoid_for": [
+          "non-crypto billing"
+        ],
+        "compatible_with": [
+          "oxygen-ui/crypto-checkout-card"
+        ],
+        "composition_patterns": [
+          "compositions surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/family-dialog",
+      "set": {
+        "category": "overlays",
+        "capabilities": [
+          "dialog"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 2,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/family-dialog.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:generic"
+        ],
+        "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping."
+      },
+      "merge": {
+        "best_for": [
+          "focused single-action dialogs"
+        ],
+        "avoid_for": [
+          "replacing project dialog system"
+        ],
+        "compatible_with": [
+          "shadcn/dialog"
+        ],
+        "composition_patterns": [
+          "overlays surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/financial-metrics-grid",
+      "set": {
+        "category": "charts-metrics-portfolio",
+        "capabilities": [
+          "kpi",
+          "metric-card",
+          "layout"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 2,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/financial-metrics-grid.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:financial",
+          "domain:financial"
+        ],
+        "accessibility": "Source-verified (2026-09-19): reduced-motion handling. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "financial KPI grid",
+          "portfolio metrics band"
+        ],
+        "avoid_for": [
+          "generic dashboard KPI row without financial semantics"
+        ],
+        "compatible_with": [
+          "shadcn/card"
+        ],
+        "composition_patterns": [
+          "charts-metrics-portfolio surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/gauge",
+      "set": {
+        "category": "charts-metrics-portfolio",
+        "capabilities": [
+          "gauge",
+          "progress",
+          "chart"
+        ],
+        "visual_intensity": 3,
+        "motion_intensity": 2,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/gauge.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:financial",
+          "domain:financial"
+        ],
+        "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping."
+      },
+      "merge": {
+        "best_for": [
+          "risk, health or completion gauges",
+          "staking/LTV meters"
+        ],
+        "avoid_for": [
+          "precise values (use numbers)",
+          "several gauges competing"
+        ],
+        "compatible_with": [
+          "shadcn/card"
+        ],
+        "composition_patterns": [
+          "charts-metrics-portfolio surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/liquid-radio",
+      "set": {
+        "category": "core-primitives",
+        "capabilities": [
+          "radio",
+          "animation"
+        ],
+        "visual_intensity": 1,
+        "motion_intensity": 2,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/liquid-radio.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:generic"
+        ],
+        "accessibility": "Source-verified (2026-09-19): focus styles. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "expressive radio selection"
+        ],
+        "avoid_for": [
+          "dense settings forms"
+        ],
+        "compatible_with": [
+          "shadcn/radio-group"
+        ],
+        "composition_patterns": [
+          "core-primitives surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/marquee",
+      "set": {
+        "category": "core-primitives",
+        "capabilities": [
+          "marquee",
+          "animation"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 3,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/marquee.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:generic"
+        ],
+        "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping."
+      },
+      "merge": {
+        "best_for": [
+          "ticker strips",
+          "asset or logo scroll"
+        ],
+        "avoid_for": [
+          "content users must read",
+          "data surfaces"
+        ],
+        "compatible_with": [
+          "shadcn/card"
+        ],
+        "composition_patterns": [
+          "core-primitives surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/multi-state-badge",
+      "set": {
+        "category": "status-feedback-network",
+        "capabilities": [
+          "status",
+          "badge"
+        ],
+        "visual_intensity": 1,
+        "motion_intensity": 2,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/multi-state-badge.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:generic"
+        ],
+        "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping."
+      },
+      "merge": {
+        "best_for": [
+          "multi-state statuses in crypto flows"
+        ],
+        "avoid_for": [
+          "replacing semantic status badges without mapping states"
+        ],
+        "compatible_with": [
+          "shadcn/badge"
+        ],
+        "composition_patterns": [
+          "status-feedback-network surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/notifications-stack",
+      "set": {
+        "category": "transactions-activity",
+        "capabilities": [
+          "notification",
+          "toast",
+          "activity-feed"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 3,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/notifications-stack.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:generic"
+        ],
+        "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping."
+      },
+      "merge": {
+        "best_for": [
+          "notification center stack",
+          "activity notifications"
+        ],
+        "avoid_for": [
+          "replacing the project's global toast system"
+        ],
+        "compatible_with": [
+          "shadcn/sonner"
+        ],
+        "composition_patterns": [
+          "transactions-activity surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/qr-code",
+      "set": {
+        "category": "account-identity",
+        "capabilities": [
+          "qr-code",
+          "address-display"
+        ],
+        "visual_intensity": 1,
+        "motion_intensity": 1,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/qr-code.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:financial",
+          "domain:financial"
+        ],
+        "accessibility": "Source-verified (2026-09-19): reduced-motion handling, aria labels. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "receive/address sharing",
+          "wallet connect QR"
+        ],
+        "avoid_for": [
+          "non-address contexts"
+        ],
+        "compatible_with": [
+          "shadcn/card"
+        ],
+        "composition_patterns": [
+          "account-identity surface"
+        ],
+        "data_shape": "{ value, size, label }"
+      }
+    },
+    {
+      "id": "oxygen-ui/segmented-progress-card",
+      "set": {
+        "category": "charts-metrics-portfolio",
+        "capabilities": [
+          "progress",
+          "allocation"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 2,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/segmented-progress-card.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:financial",
+          "domain:financial"
+        ],
+        "accessibility": "Source-verified (2026-09-19): reduced-motion handling. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "allocation/composition progress",
+          "multi-segment completion"
+        ],
+        "avoid_for": [
+          "single-value progress (use progress-ring)"
+        ],
+        "compatible_with": [
+          "shadcn/card"
+        ],
+        "composition_patterns": [
+          "charts-metrics-portfolio surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/smooth-tabs",
+      "set": {
+        "category": "navigation",
+        "capabilities": [
+          "tabs",
+          "animation"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 2,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/smooth-tabs.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:generic"
+        ],
+        "accessibility": "Source-verified (2026-09-19): aria labels, explicit roles, focus styles. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "polished tab switching",
+          "content sections"
+        ],
+        "avoid_for": [
+          "dense enterprise detail pages"
+        ],
+        "compatible_with": [
+          "shadcn/tabs"
+        ],
+        "composition_patterns": [
+          "navigation surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/step-tracker-widget",
+      "set": {
+        "category": "transactions-activity",
+        "capabilities": [
+          "stepper",
+          "progress",
+          "transaction-pipeline"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 2,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/step-tracker-widget.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:financial",
+          "domain:financial"
+        ],
+        "accessibility": "Source-verified (2026-09-19): reduced-motion handling. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "transaction pipeline stages",
+          "multi-step flows"
+        ],
+        "avoid_for": [
+          "decorative step indicators without state"
+        ],
+        "compatible_with": [
+          "rare-ui/step-player"
+        ],
+        "composition_patterns": [
+          "transactions-activity surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/run-stats-stacks",
+      "set": {
+        "category": "charts-metrics-portfolio",
+        "capabilities": [
+          "kpi",
+          "bar-chart",
+          "chart"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 2,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/run-stats-stacks.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:financial",
+          "domain:financial"
+        ],
+        "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping."
+      },
+      "merge": {
+        "best_for": [
+          "compact stat stacks",
+          "run/volume mini analytics"
+        ],
+        "avoid_for": [
+          "primary analytics surface"
+        ],
+        "compatible_with": [
+          "shadcn/card"
+        ],
+        "composition_patterns": [
+          "charts-metrics-portfolio surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/timeline",
+      "set": {
+        "category": "transactions-activity",
+        "capabilities": [
+          "timeline",
+          "activity-feed"
+        ],
+        "visual_intensity": 1,
+        "motion_intensity": 1,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/timeline.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:generic"
+        ],
+        "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping."
+      },
+      "merge": {
+        "best_for": [
+          "activity timelines",
+          "historical event sequences"
+        ],
+        "avoid_for": [
+          "audit logs needing virtualization (use table)"
+        ],
+        "compatible_with": [
+          "shadcn/card"
+        ],
+        "composition_patterns": [
+          "transactions-activity surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/action-box",
+      "set": {
+        "category": "core-primitives",
+        "capabilities": [
+          "action",
+          "container"
+        ],
+        "visual_intensity": 1,
+        "motion_intensity": 1,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/action-box.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:generic"
+        ],
+        "accessibility": "Source-verified (2026-09-19): focus styles. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "compact action prompts and callouts"
+        ],
+        "avoid_for": [
+          "primary CTAs"
+        ],
+        "compatible_with": [
+          "shadcn/alert"
+        ],
+        "composition_patterns": [
+          "core-primitives surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/activity-feed",
+      "set": {
+        "category": "transactions-activity",
+        "capabilities": [
+          "blockchain-activity",
+          "activity-feed",
+          "timeline"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 2,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/activity-feed.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:financial",
+          "domain:financial"
+        ],
+        "accessibility": "Source-verified (2026-09-19): reduced-motion handling. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "wallet/account activity feeds",
+          "transaction history sidebars"
+        ],
+        "avoid_for": [
+          "generic product activity where the project feed exists"
+        ],
+        "compatible_with": [
+          "oxygen-ui/txn-table"
+        ],
+        "composition_patterns": [
+          "transactions-activity surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/leverage-slider",
+      "set": {
+        "category": "swap-trading",
+        "capabilities": [
+          "leverage",
+          "slider",
+          "input"
+        ],
+        "visual_intensity": 3,
+        "motion_intensity": 3,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/leverage-slider.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:trading",
+          "domain:web3",
+          "domain:trading"
+        ],
+        "accessibility": "Source-verified (2026-09-19): focus styles. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "leverage selection in trading UIs"
+        ],
+        "avoid_for": [
+          "non-trading products"
+        ],
+        "compatible_with": [
+          "oxygen-ui/order-form"
+        ],
+        "composition_patterns": [
+          "swap-trading surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/order-book",
+      "set": {
+        "category": "swap-trading",
+        "capabilities": [
+          "order-book",
+          "crypto-price"
+        ],
+        "visual_intensity": 3,
+        "motion_intensity": 3,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/order-book.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:trading",
+          "domain:web3",
+          "domain:trading"
+        ],
+        "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping."
+      },
+      "merge": {
+        "best_for": [
+          "trading terminal order depth",
+          "market microstructure"
+        ],
+        "avoid_for": [
+          "non-trading products",
+          "mobile-first without a condensed design"
+        ],
+        "compatible_with": [
+          "oxygen-ui/price-chart",
+          "oxygen-ui/order-form"
+        ],
+        "composition_patterns": [
+          "swap-trading surface"
+        ],
+        "data_shape": "{ bids[], asks[], spread, midPrice }"
+      }
+    },
+    {
+      "id": "oxygen-ui/pool-card",
+      "set": {
+        "category": "charts-metrics-portfolio",
+        "capabilities": [
+          "pool-position",
+          "portfolio"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 2,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/pool-card.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:web3",
+          "domain:web3",
+          "domain:defi"
+        ],
+        "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping."
+      },
+      "merge": {
+        "best_for": [
+          "liquidity pool cards",
+          "DeFi position summaries"
+        ],
+        "avoid_for": [
+          "non-DeFi products"
+        ],
+        "compatible_with": [
+          "oxygen-ui/pool-table"
+        ],
+        "composition_patterns": [
+          "charts-metrics-portfolio surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/pool-table",
+      "set": {
+        "category": "charts-metrics-portfolio",
+        "capabilities": [
+          "pool-position",
+          "data-table",
+          "sortable"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 2,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/pool-table.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:web3",
+          "domain:web3",
+          "domain:defi"
+        ],
+        "accessibility": "Source-verified (2026-09-19): explicit roles. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "liquidity pool tables with sorting"
+        ],
+        "avoid_for": [
+          "generic tables without pool semantics"
+        ],
+        "compatible_with": [
+          "shadcn/table"
+        ],
+        "composition_patterns": [
+          "charts-metrics-portfolio surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/position-table",
+      "set": {
+        "category": "charts-metrics-portfolio",
+        "capabilities": [
+          "portfolio",
+          "data-table",
+          "sortable"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 2,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/position-table.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:financial",
+          "domain:financial"
+        ],
+        "accessibility": "Source-verified (2026-09-19): explicit roles, focus styles. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "open positions tables",
+          "portfolio holdings"
+        ],
+        "avoid_for": [
+          "generic record tables (project table wins)"
+        ],
+        "compatible_with": [
+          "shadcn/table"
+        ],
+        "composition_patterns": [
+          "charts-metrics-portfolio surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/stat-card",
+      "set": {
+        "category": "charts-metrics-portfolio",
+        "capabilities": [
+          "kpi",
+          "metric-card",
+          "trend"
+        ],
+        "visual_intensity": 1,
+        "motion_intensity": 2,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/stat-card.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:generic",
+          "domain:financial"
+        ],
+        "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping."
+      },
+      "merge": {
+        "best_for": [
+          "metric cards with deltas in fintech/crypto",
+          "portfolio stats"
+        ],
+        "avoid_for": [
+          "four identical cards without hierarchy",
+          "animating every metric"
+        ],
+        "compatible_with": [
+          "shadcn/card",
+          "rare-ui/animated-counter"
+        ],
+        "composition_patterns": [
+          "charts-metrics-portfolio surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/token-command",
+      "set": {
+        "category": "tokens-assets",
+        "capabilities": [
+          "token-command",
+          "command-menu",
+          "global-search"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 3,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/token-command.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:web3",
+          "domain:solana",
+          "domain:web3"
+        ],
+        "accessibility": "Source-verified (2026-09-19): explicit roles, focus styles. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "token search and selection palette",
+          "quick token switching"
+        ],
+        "avoid_for": [
+          "non-token products"
+        ],
+        "compatible_with": [
+          "shadcn/command"
+        ],
+        "composition_patterns": [
+          "tokens-assets surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/token-icon-group",
+      "set": {
+        "category": "tokens-assets",
+        "capabilities": [
+          "token-card",
+          "avatar"
+        ],
+        "visual_intensity": 1,
+        "motion_intensity": 2,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/token-icon-group.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:web3",
+          "domain:solana",
+          "domain:web3"
+        ],
+        "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping."
+      },
+      "merge": {
+        "best_for": [
+          "overlapping token avatars",
+          "asset clusters"
+        ],
+        "avoid_for": [
+          "non-token products"
+        ],
+        "compatible_with": [
+          "shadcn/avatar"
+        ],
+        "composition_patterns": [
+          "tokens-assets surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/token-input",
+      "set": {
+        "category": "tokens-assets",
+        "capabilities": [
+          "token-input",
+          "input",
+          "form"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 2,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/token-input.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:web3",
+          "domain:solana",
+          "domain:web3"
+        ],
+        "accessibility": "Source-verified (2026-09-19): explicit roles, focus styles. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "token amount entry in swap/send forms"
+        ],
+        "avoid_for": [
+          "non-token forms"
+        ],
+        "compatible_with": [
+          "shadcn/field"
+        ],
+        "composition_patterns": [
+          "tokens-assets surface"
+        ],
+        "data_shape": "{ token, amount, balance, usdValue }"
+      }
+    },
+    {
+      "id": "oxygen-ui/trade-buttons",
+      "set": {
+        "category": "swap-trading",
+        "capabilities": [
+          "trade-action",
+          "action"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 3,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/trade-buttons.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:trading",
+          "domain:web3",
+          "domain:trading"
+        ],
+        "accessibility": "Source-verified (2026-09-19): reduced-motion handling, aria labels, explicit roles, focus styles. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "buy/sell execution actions",
+          "trade CTA cluster"
+        ],
+        "avoid_for": [
+          "primary CTA duplication",
+          "non-trading products"
+        ],
+        "compatible_with": [
+          "shadcn/button"
+        ],
+        "composition_patterns": [
+          "swap-trading surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/trend-badge",
+      "set": {
+        "category": "status-feedback-network",
+        "capabilities": [
+          "trend",
+          "badge"
+        ],
+        "visual_intensity": 1,
+        "motion_intensity": 2,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/trend-badge.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:generic",
+          "domain:financial"
+        ],
+        "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping."
+      },
+      "merge": {
+        "best_for": [
+          "price/PnL deltas",
+          "metric changes in cards and tables"
+        ],
+        "avoid_for": [
+          "color-only semantics",
+          "rainbow badges"
+        ],
+        "compatible_with": [
+          "shadcn/badge"
+        ],
+        "composition_patterns": [
+          "status-feedback-network surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/txn-toast",
+      "set": {
+        "category": "transactions-activity",
+        "capabilities": [
+          "transaction-toast",
+          "toast",
+          "notification"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 3,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/txn-toast.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:web3",
+          "domain:solana",
+          "domain:web3"
+        ],
+        "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping."
+      },
+      "merge": {
+        "best_for": [
+          "transaction submission/confirmation toasts"
+        ],
+        "avoid_for": [
+          "generic messages (keep the project toast system)"
+        ],
+        "compatible_with": [
+          "shadcn/sonner"
+        ],
+        "composition_patterns": [
+          "transactions-activity surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/address-display",
+      "set": {
+        "category": "account-identity",
+        "capabilities": [
+          "address-display",
+          "blockchain-identity"
+        ],
+        "visual_intensity": 1,
+        "motion_intensity": 2,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/address-display.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:web3",
+          "domain:solana",
+          "domain:web3"
+        ],
+        "accessibility": "Source-verified (2026-09-19): reduced-motion handling, aria labels, focus styles. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "truncated addresses with copy",
+          "transaction counterparties"
+        ],
+        "avoid_for": [
+          "non-web3 identifiers",
+          "repeating full addresses in dense tables"
+        ],
+        "compatible_with": [
+          "shadcn/button"
+        ],
+        "composition_patterns": [
+          "account-identity surface"
+        ],
+        "data_shape": "{ address, startChars, endChars }"
+      }
+    },
+    {
+      "id": "oxygen-ui/auth-card",
+      "set": {
+        "category": "account-identity",
+        "capabilities": [
+          "wallet-connect",
+          "blockchain-identity",
+          "form"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 2,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/auth-card.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:web3",
+          "domain:solana",
+          "domain:web3"
+        ],
+        "accessibility": "Source-verified (2026-09-19): reduced-motion handling, aria labels, explicit roles, focus styles. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "wallet connection/auth entry card",
+          "dApp sign-in surface"
+        ],
+        "avoid_for": [
+          "email/password-only auth (project form wins)"
+        ],
+        "compatible_with": [
+          "shadcn/card"
+        ],
+        "composition_patterns": [
+          "account-identity surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/order-form",
+      "set": {
+        "category": "swap-trading",
+        "capabilities": [
+          "order-form",
+          "trade-action",
+          "form"
+        ],
+        "visual_intensity": 3,
+        "motion_intensity": 3,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/order-form.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:trading",
+          "domain:web3",
+          "domain:trading"
+        ],
+        "accessibility": "Source-verified (2026-09-19): focus styles. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "limit/market order entry",
+          "trading form panel"
+        ],
+        "avoid_for": [
+          "non-trading products"
+        ],
+        "compatible_with": [
+          "oxygen-ui/order-book"
+        ],
+        "composition_patterns": [
+          "swap-trading surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/position-card",
+      "set": {
+        "category": "charts-metrics-portfolio",
+        "capabilities": [
+          "portfolio",
+          "pool-position"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 2,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/position-card.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:financial",
+          "domain:financial"
+        ],
+        "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping."
+      },
+      "merge": {
+        "best_for": [
+          "position summaries",
+          "PnL cards"
+        ],
+        "avoid_for": [
+          "generic metrics"
+        ],
+        "compatible_with": [
+          "shadcn/card"
+        ],
+        "composition_patterns": [
+          "charts-metrics-portfolio surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/price-chart",
+      "set": {
+        "category": "charts-metrics-portfolio",
+        "capabilities": [
+          "price-chart",
+          "crypto-price",
+          "chart"
+        ],
+        "visual_intensity": 3,
+        "motion_intensity": 2,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/price-chart.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:financial",
+          "domain:financial"
+        ],
+        "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping."
+      },
+      "merge": {
+        "best_for": [
+          "primary market price chart",
+          "asset detail price action"
+        ],
+        "avoid_for": [
+          "non-market analytics (use line-chart)"
+        ],
+        "compatible_with": [
+          "oxygen-ui/crypto-sales-candlestick-chart"
+        ],
+        "composition_patterns": [
+          "charts-metrics-portfolio surface"
+        ],
+        "data_shape": "{ prices[], interval, asset, changePct }"
+      }
+    },
+    {
+      "id": "oxygen-ui/trade-box",
+      "set": {
+        "category": "swap-trading",
+        "capabilities": [
+          "swap",
+          "trade-action",
+          "route-summary"
+        ],
+        "visual_intensity": 3,
+        "motion_intensity": 4,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/trade-box.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:trading",
+          "domain:web3",
+          "domain:trading"
+        ],
+        "accessibility": "Source-verified (2026-09-19): aria labels, explicit roles, focus styles. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "compact trade/swap box",
+          "quote plus route summary"
+        ],
+        "avoid_for": [
+          "non-trading products"
+        ],
+        "compatible_with": [
+          "oxygen-ui/crypto-swap-box"
+        ],
+        "composition_patterns": [
+          "swap-trading surface"
+        ],
+        "data_shape": "{ inputToken, outputToken, route, priceImpact }"
+      }
+    },
+    {
+      "id": "oxygen-ui/txn-table",
+      "set": {
+        "category": "transactions-activity",
+        "capabilities": [
+          "transaction-history",
+          "transaction-status",
+          "data-table"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 2,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/txn-table.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:web3",
+          "domain:solana",
+          "domain:web3"
+        ],
+        "accessibility": "Source-verified (2026-09-19): explicit roles. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "transaction history tables",
+          "wallet activity tables"
+        ],
+        "avoid_for": [
+          "generic record tables (project table wins)"
+        ],
+        "compatible_with": [
+          "shadcn/table"
+        ],
+        "composition_patterns": [
+          "transactions-activity surface"
+        ],
+        "data_shape": "{ signature, type, amount, status, timestamp, fee }"
+      }
+    },
+    {
+      "id": "oxygen-ui/wallet-sheet",
+      "set": {
+        "category": "account-identity",
+        "capabilities": [
+          "wallet-switcher",
+          "sheet",
+          "wallet-connect"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 3,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/wallet-sheet.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:web3",
+          "domain:solana",
+          "domain:web3"
+        ],
+        "accessibility": "Source-verified (2026-09-19): aria labels. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "wallet selection sheet",
+          "switching accounts on mobile"
+        ],
+        "avoid_for": [
+          "non-wallet products"
+        ],
+        "compatible_with": [
+          "shadcn/sheet"
+        ],
+        "composition_patterns": [
+          "account-identity surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/digit-swap",
+      "set": {
+        "category": "core-primitives",
+        "capabilities": [
+          "digit-transition",
+          "animated-number"
+        ],
+        "visual_intensity": 1,
+        "motion_intensity": 2,
+        "density": [
+          "default",
+          "comfortable"
+        ],
+        "source": "https://www.oxygenui.xyz/r/digit-swap.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:generic"
+        ],
+        "accessibility": "Source-verified (2026-09-19): no accessibility signals found in the released file \u2014 add labels, keyboard path, focus ring and reduced-motion before shipping."
+      },
+      "merge": {
+        "best_for": [
+          "digit-level transitions in counters",
+          "odometer-style numeric choreography"
+        ],
+        "avoid_for": [
+          "animating every number on a page"
+        ],
+        "compatible_with": [
+          "rare-ui/animated-counter"
+        ],
+        "composition_patterns": [
+          "core-primitives surface"
+        ]
+      }
+    },
+    {
+      "id": "oxygen-ui/solana-event-card",
+      "set": {
+        "category": "tokens-assets",
+        "capabilities": [
+          "event-card",
+          "token-card",
+          "container"
+        ],
+        "visual_intensity": 2,
+        "motion_intensity": 2,
+        "density": [
+          "compact",
+          "default"
+        ],
+        "source": "https://www.oxygenui.xyz/r/solana-event-card.json",
+        "documentation": "https://www.oxygenui.xyz/components",
+        "tags": [
+          "tier:web3",
+          "domain:solana",
+          "domain:web3"
+        ],
+        "accessibility": "Source-verified (2026-09-19): reduced-motion handling, aria labels. Confirm focus order and contrast after token adaptation."
+      },
+      "merge": {
+        "best_for": [
+          "Solana event/announcement cards",
+          "community surfaces"
+        ],
+        "avoid_for": [
+          "non-web3 products"
+        ],
+        "compatible_with": [
+          "shadcn/card"
+        ],
+        "composition_patterns": [
+          "tokens-assets surface"
+        ]
+      }
+    }
+  ]
+}

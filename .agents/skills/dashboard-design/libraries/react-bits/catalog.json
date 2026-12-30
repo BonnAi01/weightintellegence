@@ -1,0 +1,6700 @@
+{
+  "library": "react-bits",
+  "updated": "2026-09-19",
+  "generator": "manual-curation@1",
+  "items": [
+    {
+      "id": "react-bits/AnimatedContent",
+      "name": "AnimatedContent",
+      "title": "AnimatedContent",
+      "library": "react-bits",
+      "category": "animations",
+      "purpose": "Wrapper that animates children on scroll or mount with direction, distance, duration and easing options.",
+      "capabilities": [
+        "animation"
+      ],
+      "best_for": [
+        "onboarding sections",
+        "empty-state reveals",
+        "marketing sections"
+      ],
+      "avoid_for": [
+        "data surfaces",
+        "repeated list items"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 2,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Verify reduced-motion fallback in source; content must be visible if animation never runs.",
+      "dependencies": [
+        "gsap"
+      ],
+      "install": "npx shadcn@latest add @react-bits/AnimatedContent-TS-TW",
+      "source": "https://reactbits.dev/animations/animated-content",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/FadeContent",
+      "name": "FadeContent",
+      "title": "FadeContent",
+      "library": "react-bits",
+      "category": "animations",
+      "purpose": "Directional fade/slide entrance and exit wrapper with threshold activation.",
+      "capabilities": [
+        "animation"
+      ],
+      "best_for": [
+        "entrance transitions",
+        "empty states",
+        "onboarding"
+      ],
+      "avoid_for": [
+        "tables",
+        "forms",
+        "anything re-rendered often"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 2,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Opacity-only fallback is safest; confirm source respects reduced motion.",
+      "dependencies": [
+        "gsap"
+      ],
+      "install": "npx shadcn@latest add @react-bits/FadeContent-TS-TW",
+      "source": "https://reactbits.dev/animations/fade-content",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/BlurText",
+      "name": "BlurText",
+      "title": "BlurText",
+      "library": "react-bits",
+      "category": "text-animations",
+      "purpose": "Text that animates in with a blur/word reveal effect.",
+      "capabilities": [
+        "text-animation",
+        "animation"
+      ],
+      "best_for": [
+        "hero headlines",
+        "onboarding headlines",
+        "empty-state titles"
+      ],
+      "avoid_for": [
+        "labels",
+        "data",
+        "in-product copy read repeatedly"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Ensure full text is present for screen readers immediately.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @react-bits/BlurText-TS-TW",
+      "source": "https://reactbits.dev/text-animations/blur-text",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/LogoLoop",
+      "name": "LogoLoop",
+      "title": "LogoLoop",
+      "library": "react-bits",
+      "category": "components",
+      "purpose": "Continuously looping marquee of brand or tech logos with seamless repeat and hover pause.",
+      "capabilities": [
+        "marquee",
+        "brand-logos"
+      ],
+      "best_for": [
+        "integration walls",
+        "auth pages",
+        "marketing sections",
+        "empty-state social proof"
+      ],
+      "avoid_for": [
+        "in-product navigation"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Pause controls or hover-pause; keep contrast sufficient for logos.",
+      "dependencies": [],
+      "install": "npx shadcn@latest add @react-bits/LogoLoop-TS-TW",
+      "source": "https://reactbits.dev/components/logo-loop",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/StarBorder",
+      "name": "StarBorder",
+      "title": "StarBorder",
+      "library": "react-bits",
+      "category": "components",
+      "purpose": "Animated sparkle border orbiting content with twinkle pulses.",
+      "capabilities": [
+        "gradient",
+        "animation"
+      ],
+      "best_for": [
+        "single premium CTA",
+        "upgrade button"
+      ],
+      "avoid_for": [
+        "multiple per page",
+        "dense surfaces"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "The border must not be the only affordance; focus ring must remain visible.",
+      "dependencies": [],
+      "install": "npx shadcn@latest add @react-bits/StarBorder-TS-TW",
+      "source": "https://reactbits.dev/components/star-border",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Magnet",
+      "name": "Magnet",
+      "title": "Magnet",
+      "library": "react-bits",
+      "category": "animations",
+      "purpose": "Element magnetically eases toward the cursor and springs back.",
+      "capabilities": [
+        "cursor-effect",
+        "action"
+      ],
+      "best_for": [
+        "hero CTAs",
+        "single focal action"
+      ],
+      "avoid_for": [
+        "toolbars",
+        "touch flows",
+        "data surfaces"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "comfortable"
+      ],
+      "responsive": false,
+      "accessibility": "Pointer-only; keyboard users get no benefit \u2014 ensure parity of experience.",
+      "dependencies": [],
+      "install": "npx shadcn@latest add @react-bits/Magnet-TS-TW",
+      "source": "https://reactbits.dev/animations/magnet",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/GlareHover",
+      "name": "GlareHover",
+      "title": "GlareHover",
+      "library": "react-bits",
+      "category": "components",
+      "purpose": "Moving glare highlight on hover over any element.",
+      "capabilities": [
+        "gradient",
+        "animation"
+      ],
+      "best_for": [
+        "plan cards",
+        "integration cards",
+        "portfolio tiles"
+      ],
+      "avoid_for": [
+        "table rows",
+        "record cards"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Hover-only flourish; content must not depend on it.",
+      "dependencies": [],
+      "install": "npx shadcn@latest add @react-bits/GlareHover-TS-TW",
+      "source": "https://reactbits.dev/components/glare-hover",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/ClickSpark",
+      "name": "ClickSpark",
+      "title": "ClickSpark",
+      "library": "react-bits",
+      "category": "animations",
+      "purpose": "Particle spark burst at click position.",
+      "capabilities": [
+        "particles",
+        "cursor-effect"
+      ],
+      "best_for": [
+        "playful marketing moments",
+        "success celebrations"
+      ],
+      "avoid_for": [
+        "productivity tools",
+        "repeated interactions"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Purely decorative; must not delay the actual interaction.",
+      "dependencies": [],
+      "install": "npx shadcn@latest add @react-bits/ClickSpark-TS-TW",
+      "source": "https://reactbits.dev/animations/click-spark",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/SplashCursor",
+      "name": "SplashCursor",
+      "title": "SplashCursor",
+      "library": "react-bits",
+      "category": "backgrounds",
+      "purpose": "Liquid splash burst at the cursor with curling ripples.",
+      "capabilities": [
+        "cursor-effect",
+        "background-effect"
+      ],
+      "best_for": [
+        "expressive landing pages",
+        "creative portfolios"
+      ],
+      "avoid_for": [
+        "all dashboard contexts"
+      ],
+      "visual_intensity": 4,
+      "motion_intensity": 4,
+      "density": [
+        "comfortable"
+      ],
+      "responsive": false,
+      "accessibility": "Pointer-only; can obscure content. Verify reduced-motion and provide an off switch.",
+      "dependencies": [],
+      "install": "npx shadcn@latest add @react-bits/SplashCursor-TS-TW",
+      "source": "https://reactbits.dev/backgrounds/splash-cursor",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/MetaBalls",
+      "name": "MetaBalls",
+      "title": "MetaBalls",
+      "library": "react-bits",
+      "category": "backgrounds",
+      "purpose": "Liquid metaball blobs that merge and separate.",
+      "capabilities": [
+        "background-effect",
+        "particles"
+      ],
+      "best_for": [
+        "AI product heroes",
+        "loading interludes in expressive products"
+      ],
+      "avoid_for": [
+        "dense data surfaces"
+      ],
+      "visual_intensity": 4,
+      "motion_intensity": 4,
+      "density": [
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Canvas decorative layer; no content meaning attached.",
+      "dependencies": [
+        "ogl"
+      ],
+      "install": "npx shadcn@latest add @react-bits/MetaBalls-TS-TW",
+      "source": "https://reactbits.dev/backgrounds/meta-balls",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Noise",
+      "name": "Noise",
+      "title": "Noise",
+      "library": "react-bits",
+      "category": "backgrounds",
+      "purpose": "Animated film grain / noise overlay for texture.",
+      "capabilities": [
+        "background-effect"
+      ],
+      "best_for": [
+        "premium dark surfaces",
+        "hero sections"
+      ],
+      "avoid_for": [
+        "tables",
+        "small panels",
+        "light mode readability"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Keep opacity low; verify text contrast against it.",
+      "dependencies": [],
+      "install": "npx shadcn@latest add @react-bits/Noise-TS-TW",
+      "source": "https://reactbits.dev/backgrounds/noise",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/ElectricBorder",
+      "name": "ElectricBorder",
+      "title": "ElectricBorder",
+      "library": "react-bits",
+      "category": "components",
+      "purpose": "Jittery electric energy border with arcs, glow and adjustable intensity.",
+      "capabilities": [
+        "gradient",
+        "animation"
+      ],
+      "best_for": [
+        "single high-emphasis element",
+        "gaming/creative products"
+      ],
+      "avoid_for": [
+        "enterprise dashboards",
+        "multiple elements"
+      ],
+      "visual_intensity": 4,
+      "motion_intensity": 4,
+      "density": [
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Strong flashing risk: verify frequency, provide reduced-motion static border.",
+      "dependencies": [],
+      "install": "npx shadcn@latest add @react-bits/ElectricBorder-TS-TW",
+      "source": "https://reactbits.dev/animations/electric-border",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/GradualBlur",
+      "name": "GradualBlur",
+      "title": "GradualBlur",
+      "library": "react-bits",
+      "category": "animations",
+      "purpose": "Progressively un-blurs content based on scroll or trigger for a cinematic reveal.",
+      "capabilities": [
+        "animation",
+        "background-effect"
+      ],
+      "best_for": [
+        "hero reveals",
+        "image galleries",
+        "onboarding"
+      ],
+      "avoid_for": [
+        "data surfaces",
+        "repeated visibility"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Blur can be disorienting; ensure content is readable when motion is disabled.",
+      "dependencies": [],
+      "install": "npx shadcn@latest add @react-bits/GradualBlur-TS-TW",
+      "source": "https://reactbits.dev/animations/gradual-blur",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/PixelTrail",
+      "name": "PixelTrail",
+      "title": "PixelTrail",
+      "library": "react-bits",
+      "category": "animations",
+      "purpose": "Pixelated cursor trail emitting fading squares.",
+      "capabilities": [
+        "cursor-effect",
+        "particles"
+      ],
+      "best_for": [
+        "retro-themed marketing",
+        "creative demos"
+      ],
+      "avoid_for": [
+        "dashboards",
+        "accessibility-sensitive contexts"
+      ],
+      "visual_intensity": 4,
+      "motion_intensity": 4,
+      "density": [
+        "comfortable"
+      ],
+      "responsive": false,
+      "accessibility": "Pointer-only decoration; can hurt focus and pointer tracking.",
+      "dependencies": [
+        "three",
+        "@react-three/fiber",
+        "@react-three/drei"
+      ],
+      "install": "npx shadcn@latest add @react-bits/PixelTrail-TS-TW",
+      "source": "https://reactbits.dev/animations/pixel-trail",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Cubes",
+      "name": "Cubes",
+      "title": "Cubes",
+      "library": "react-bits",
+      "category": "backgrounds",
+      "purpose": "3D rotating cube cluster with auto-rotation or hover interaction.",
+      "capabilities": [
+        "3d",
+        "background-effect"
+      ],
+      "best_for": [
+        "developer-tool heroes",
+        "tech marketing"
+      ],
+      "avoid_for": [
+        "in-product surfaces",
+        "bundle-sensitive routes"
+      ],
+      "visual_intensity": 4,
+      "motion_intensity": 4,
+      "density": [
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Canvas decoration; lazy-load; verify reduced-motion.",
+      "dependencies": [
+        "gsap"
+      ],
+      "install": "npx shadcn@latest add @react-bits/Cubes-TS-TW",
+      "source": "https://reactbits.dev/backgrounds/cubes",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/ImageTrail",
+      "name": "ImageTrail",
+      "title": "ImageTrail",
+      "library": "react-bits",
+      "category": "animations",
+      "purpose": "Cursor-based image trail with several built-in variants.",
+      "capabilities": [
+        "cursor-effect",
+        "animation"
+      ],
+      "best_for": [
+        "portfolio and gallery pages"
+      ],
+      "avoid_for": [
+        "dashboards",
+        "e-commerce product lists"
+      ],
+      "visual_intensity": 4,
+      "motion_intensity": 4,
+      "density": [
+        "comfortable"
+      ],
+      "responsive": false,
+      "accessibility": "Pointer-only; ensure the same content is reachable without hovering.",
+      "dependencies": [
+        "gsap"
+      ],
+      "install": "npx shadcn@latest add @react-bits/ImageTrail-TS-TW",
+      "source": "https://reactbits.dev/animations/image-trail",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/BlobCursor",
+      "name": "BlobCursor",
+      "title": "BlobCursor",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Organic blob cursor that smoothly follows the pointer with inertia and elastic morphing.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/BlobCursor-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Crosshair",
+      "name": "Crosshair",
+      "title": "Crosshair",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Custom crosshair cursor with tracking, and link hover effects.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Crosshair-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/GlowCursor",
+      "name": "GlowCursor",
+      "title": "GlowCursor",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Shader-powered light trail that smoothly follows the pointer with customizable glow, color, taper and pulse.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/GlowCursor-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/GhostCursor",
+      "name": "GhostCursor",
+      "title": "GhostCursor",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Semi-transparent ghost cursor that smoothly follows the real cursor with a trailing effect.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "three@^0.180.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/GhostCursor-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/MagnetLines",
+      "name": "MagnetLines",
+      "title": "MagnetLines",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Animated field lines bend toward the cursor.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/MagnetLines-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Strands",
+      "name": "Strands",
+      "title": "Strands",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Glowing ribbon-like strands that ripple and weave across a transparent canvas.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Strands-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/MetallicPaint",
+      "name": "MetallicPaint",
+      "title": "MetallicPaint",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Liquid metallic paint shader which can be applied to SVG elements.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/MetallicPaint-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/PixelTransition",
+      "name": "PixelTransition",
+      "title": "PixelTransition",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Pixel dissolve transition for content reveal on hover.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/PixelTransition-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/PixelSwap",
+      "name": "PixelSwap",
+      "title": "PixelSwap",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Pixel fragments assemble into a full cover, swap arbitrary content, then dissolve away with reversible colors and triggers.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/PixelSwap-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Ribbons",
+      "name": "Ribbons",
+      "title": "Ribbons",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Flowing responsive ribbons/cursor trail driven by physics and pointer motion.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Ribbons-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/ShapeBlur",
+      "name": "ShapeBlur",
+      "title": "ShapeBlur",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Morphing blurred geometric shape. The effect occurs on hover.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "three@^0.180.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/ShapeBlur-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/StickerPeel",
+      "name": "StickerPeel",
+      "title": "StickerPeel",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Sticker corner lift + peel interaction using 3D transform and shadow depth.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/StickerPeel-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/TargetCursor",
+      "name": "TargetCursor",
+      "title": "TargetCursor",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "A cursor follow animation with 4 corners that lock onto targets.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "react-dom@^19.0.0",
+        "gsap@^3.13.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/TargetCursor-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/LaserFlow",
+      "name": "LaserFlow",
+      "title": "LaserFlow",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Dynamic laser light that flows onto a surface, customizable effect.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "three@^0.180.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/LaserFlow-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Antigravity",
+      "name": "Antigravity",
+      "title": "Antigravity",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "3D antigravity particle field that repels from the cursor with smooth motion.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "@react-three/fiber@^9.3.0",
+        "three@^0.180.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Antigravity-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/OrbitImages",
+      "name": "OrbitImages",
+      "title": "OrbitImages",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "SVG Path customizable orbiting images effect",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/OrbitImages-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/MagicRings",
+      "name": "MagicRings",
+      "title": "MagicRings",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Interactive magic rings effect with customizable parameters.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "three@^0.180.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/MagicRings-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/ASCIIText",
+      "name": "ASCIIText",
+      "title": "ASCIIText",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Renders text with an animated ASCII background for a retro feel.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "three@^0.180.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/ASCIIText-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/CircularText",
+      "name": "CircularText",
+      "title": "CircularText",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Layouts characters around a circle with optional rotation animation.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/CircularText-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/CountUp",
+      "name": "CountUp",
+      "title": "CountUp",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Animated number counter supporting formatting and decimals.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/CountUp-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/CurvedLoop",
+      "name": "CurvedLoop",
+      "title": "CurvedLoop",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Flowing looping text path along a customizable curve with drag interaction.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/CurvedLoop-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/DecryptedText",
+      "name": "DecryptedText",
+      "title": "DecryptedText",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Hacker-style decryption cycling random glyphs until resolving to real text.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/DecryptedText-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/FallingText",
+      "name": "FallingText",
+      "title": "FallingText",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Characters fall with gravity + bounce creating a playful entrance.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "matter-js@^0.20.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/FallingText-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/FuzzyText",
+      "name": "FuzzyText",
+      "title": "FuzzyText",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Vibrating fuzzy text with controllable hover intensity.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/FuzzyText-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/GlitchText",
+      "name": "GlitchText",
+      "title": "GlitchText",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "RGB split and distortion glitch effect with jitter effects.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/GlitchText-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/GradientText",
+      "name": "GradientText",
+      "title": "GradientText",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Animated gradient sweep across live text with speed and color control.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/GradientText-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/RotatingText",
+      "name": "RotatingText",
+      "title": "RotatingText",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Cycles through multiple phrases with 3D rotate / flip transitions.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/RotatingText-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/ScrambledText",
+      "name": "ScrambledText",
+      "title": "ScrambledText",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Detects cursor position and applies a distortion effect to text.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/ScrambledText-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/ScrollFloat",
+      "name": "ScrollFloat",
+      "title": "ScrollFloat",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Text gently floats / parallax shifts on scroll.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/ScrollFloat-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/ScrollReveal",
+      "name": "ScrollReveal",
+      "title": "ScrollReveal",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Text gently unblurs and reveals on scroll.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/ScrollReveal-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/ScrollVelocity",
+      "name": "ScrollVelocity",
+      "title": "ScrollVelocity",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Text marquee animatio - speed and distortion scale with user's scroll velocity.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/ScrollVelocity-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/ShinyText",
+      "name": "ShinyText",
+      "title": "ShinyText",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Metallic sheen sweeps across text producing a reflective highlight.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/ShinyText-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/SplitText",
+      "name": "SplitText",
+      "title": "SplitText",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Splits text into characters / words for staggered entrance animation.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "gsap@^3.13.0",
+        "@gsap/react@^2.1.2"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/SplitText-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/TextCursor",
+      "name": "TextCursor",
+      "title": "TextCursor",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Make any text element follow your cursor, leaving a trail of copies behind it.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/TextCursor-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/TextPressure",
+      "name": "TextPressure",
+      "title": "TextPressure",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Characters scale / warp interactively based on pointer pressure zone.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/TextPressure-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/TextType",
+      "name": "TextType",
+      "title": "TextType",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Typewriter effect with blinking cursor and adjustable typing cadence.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/TextType-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/TrueFocus",
+      "name": "TrueFocus",
+      "title": "TrueFocus",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Applies dynamic blur / clarity based over a series of words in order.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/TrueFocus-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/VariableProximity",
+      "name": "VariableProximity",
+      "title": "VariableProximity",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Letter styling changes continuously with pointer distance mapping.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/VariableProximity-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Shuffle",
+      "name": "Shuffle",
+      "title": "Shuffle",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Animated text reveal where characters shuffle before settling.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "gsap@^3.13.0",
+        "@gsap/react@^2.1.2"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Shuffle-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/ParticleText",
+      "name": "ParticleText",
+      "title": "ParticleText",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Text assembles from drifting particles that scatter and reform on demand.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/ParticleText-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/SplitFlapText",
+      "name": "SplitFlapText",
+      "title": "SplitFlapText",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Mechanical split-flap departure board that clacks through to each new phrase.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/SplitFlapText-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/WarpText",
+      "name": "WarpText",
+      "title": "WarpText",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "WebGL warp that bends and refracts the text around the pointer.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/WarpText-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/StrokeText",
+      "name": "StrokeText",
+      "title": "StrokeText",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Outlined letterforms draw themselves on, then flood with fill.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/StrokeText-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/DepthText",
+      "name": "DepthText",
+      "title": "DepthText",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Layered extruded type with parallax that shifts against the pointer.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/DepthText-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/FoldText",
+      "name": "FoldText",
+      "title": "FoldText",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Lines unfold into place like creased paper opening flat.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/FoldText-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/EchoText",
+      "name": "EchoText",
+      "title": "EchoText",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Ghosted copies trail behind the text and settle into a single word.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/EchoText-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/MaskedHeading",
+      "name": "MaskedHeading",
+      "title": "MaskedHeading",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "A large headline with a drifting colour mesh or image showing through the glyphs, revealed word by word.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/MaskedHeading-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/TextLoop",
+      "name": "TextLoop",
+      "title": "TextLoop",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "A seamless text marquee that flows along curved SVG paths.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/TextLoop-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/AnimatedList",
+      "name": "AnimatedList",
+      "title": "AnimatedList",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "List items enter with staggered motion variants for polished reveals.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/AnimatedList-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/BounceCards",
+      "name": "BounceCards",
+      "title": "BounceCards",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Cards bounce that bounce in on mount.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/BounceCards-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/BubbleMenu",
+      "name": "BubbleMenu",
+      "title": "BubbleMenu",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Floating circular expanding menu with staggered item reveal.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/BubbleMenu-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/CardNav",
+      "name": "CardNav",
+      "title": "CardNav",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Expandable navigation bar with card panels revealing nested links.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "gsap@^3.13.0",
+        "react-icons@^5.5.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/CardNav-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/CardSwap",
+      "name": "CardSwap",
+      "title": "CardSwap",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Cards animate position swapping with smooth layout transitions.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/CardSwap-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Carousel",
+      "name": "Carousel",
+      "title": "Carousel",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Responsive carousel with touch gestures, looping and transitions.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12",
+        "react-icons@^5.5.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Carousel-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/ChromaGrid",
+      "name": "ChromaGrid",
+      "title": "ChromaGrid",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "A responsive grid of grayscale tiles. Hovering the grid reaveals their colors.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/ChromaGrid-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/DepthCarousel",
+      "name": "DepthCarousel",
+      "title": "DepthCarousel",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Cards recede into depth on a 3D rail, with drag, keyboard and auto-advance.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/DepthCarousel-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/AccordionGallery",
+      "name": "AccordionGallery",
+      "title": "AccordionGallery",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Panels expand on hover or focus, revealing parallax imagery and captions.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/AccordionGallery-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/MorphSlider",
+      "name": "MorphSlider",
+      "title": "MorphSlider",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "WebGL slider that melts between images with a displacement transition.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11",
+        "gsap@^3.13.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/MorphSlider-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/DriftWall",
+      "name": "DriftWall",
+      "title": "DriftWall",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "An endless perspective wall of tiles drifting past, lifting on hover.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/DriftWall-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/CircularGallery",
+      "name": "CircularGallery",
+      "title": "CircularGallery",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Circular orbit gallery rotating images.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/CircularGallery-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Counter",
+      "name": "Counter",
+      "title": "Counter",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Flexible animated counter supporting increments + easing.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Counter-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/DecayCard",
+      "name": "DecayCard",
+      "title": "DecayCard",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Hover parallax effect that disintegrates the content of a card.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/DecayCard-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Dock",
+      "name": "Dock",
+      "title": "Dock",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "macOS style magnifying dock with proximity scaling of icons.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Dock-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/DomeGallery",
+      "name": "DomeGallery",
+      "title": "DomeGallery",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Immersive 3D dome gallery projecting images on a hemispheric surface.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "@use-gesture/react@^10.2.27"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/DomeGallery-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/ElasticSlider",
+      "name": "ElasticSlider",
+      "title": "ElasticSlider",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Slider handle stretches elastically then snaps with spring physics.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/ElasticSlider-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/FlowingMenu",
+      "name": "FlowingMenu",
+      "title": "FlowingMenu",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Liquid flowing active indicator glides between menu items.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/FlowingMenu-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/FluidGlass",
+      "name": "FluidGlass",
+      "title": "FluidGlass",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Glassmorphism container with animated liquid distortion refraction.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "three@^0.180.0",
+        "@react-three/fiber@^9.3.0",
+        "@react-three/drei@^10.7.4",
+        "maath@^0.10.8"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/FluidGlass-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/FlyingPosters",
+      "name": "FlyingPosters",
+      "title": "FlyingPosters",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "3D posters rotate on scroll infinitely.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/FlyingPosters-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Folder",
+      "name": "Folder",
+      "title": "Folder",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Interactive folder opens to reveal nested content smooth motion.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Folder-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/GlassIcons",
+      "name": "GlassIcons",
+      "title": "GlassIcons",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Icon set styled with frosted glass blur.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/GlassIcons-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/GlassSurface",
+      "name": "GlassSurface",
+      "title": "GlassSurface",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Advanced Apple-style glass surface with real-time distortion + lighting.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/GlassSurface-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/GooeyNav",
+      "name": "GooeyNav",
+      "title": "GooeyNav",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Navigation indicator morphs with gooey blob transitions between items.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/GooeyNav-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/InfiniteSpiral",
+      "name": "InfiniteSpiral",
+      "title": "InfiniteSpiral",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "An endlessly looping 3D helix of images with customizable motion, depth, spacing and interaction.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/InfiniteSpiral-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/InfiniteMenu",
+      "name": "InfiniteMenu",
+      "title": "InfiniteMenu",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Horizontally looping menu effect that scrolls endlessly with seamless wrap.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "gl-matrix@^3.4.3"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/InfiniteMenu-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Lanyard",
+      "name": "Lanyard",
+      "title": "Lanyard",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Swinging 3D lanyard / badge card with realistic inertial motion.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Lanyard-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/MagicBento",
+      "name": "MagicBento",
+      "title": "MagicBento",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Interactive bento grid tiles expand + animate with various options.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/MagicBento-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Masonry",
+      "name": "Masonry",
+      "title": "Masonry",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Responsive masonry layout with animated reflow + gaps optimization.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Masonry-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/ModelViewer",
+      "name": "ModelViewer",
+      "title": "ModelViewer",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Three.js model viewer with orbit controls and lighting presets.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "@react-three/fiber@^9.3.0",
+        "@react-three/drei@^10.7.4",
+        "three@^0.180.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/ModelViewer-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/PillNav",
+      "name": "PillNav",
+      "title": "PillNav",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Minimal pill nav with sliding active highlight + smooth easing.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "react-router-dom@^6.30.1",
+        "gsap@^3.13.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/PillNav-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/PixelCard",
+      "name": "PixelCard",
+      "title": "PixelCard",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Card content revealed through pixel expansion transition.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/PixelCard-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/ProfileCard",
+      "name": "ProfileCard",
+      "title": "ProfileCard",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Animated profile card glare with 3D hover effect.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/ProfileCard-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/ScrollStack",
+      "name": "ScrollStack",
+      "title": "ScrollStack",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Overlapping card stack reveals on scroll with depth layering.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "lenis@^1.3.13"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/ScrollStack-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/SpotlightCard",
+      "name": "SpotlightCard",
+      "title": "SpotlightCard",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Dynamic spotlight follows cursor casting gradient illumination.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/SpotlightCard-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/BorderGlow",
+      "name": "BorderGlow",
+      "title": "BorderGlow",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Glowing mesh-gradient border that follows cursor direction and intensifies near edges.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/BorderGlow-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/LineSidebar",
+      "name": "LineSidebar",
+      "title": "LineSidebar",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Static list navigation with a cursor-proximity effect that shifts and highlights nearby items.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/LineSidebar-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/OptionWheel",
+      "name": "OptionWheel",
+      "title": "OptionWheel",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Curved option picker that spins via scroll, drag, or arrow keys, fading and tilting items away from the selection.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/OptionWheel-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/SpecularButton",
+      "name": "SpecularButton",
+      "title": "SpecularButton",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Glass button with a shader-driven specular rim light that sweeps around the edge and follows the cursor.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/SpecularButton-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/ElasticMesh",
+      "name": "ElasticMesh",
+      "title": "ElasticMesh",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Spring-mesh surface that stretches under the pointer and settles back with damped physics.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/ElasticMesh-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/RippleDistortion",
+      "name": "RippleDistortion",
+      "title": "RippleDistortion",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Pointer-driven water displacement that warps content and leaves a decaying wake.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/RippleDistortion-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/SwarmCursor",
+      "name": "SwarmCursor",
+      "title": "SwarmCursor",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Flocking particle swarm that chases the pointer, jostles for space and drifts apart at rest.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/SwarmCursor-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/HalftoneReveal",
+      "name": "HalftoneReveal",
+      "title": "HalftoneReveal",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Print-style halftone dot matrix that resolves into sharp content around the cursor.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/HalftoneReveal-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/ScrollExpand",
+      "name": "ScrollExpand",
+      "title": "ScrollExpand",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "A rounded media frame that grows to full bleed as it scrolls through the viewport.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/ScrollExpand-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/CursorGrid",
+      "name": "CursorGrid",
+      "title": "CursorGrid",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Canvas grid whose cells light up around the cursor with configurable radius, falloff and click pulses.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/CursorGrid-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/CurvedInput",
+      "name": "CurvedInput",
+      "title": "CurvedInput",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Arc-bent input bar with text, caret and submit button all following the curve.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/CurvedInput-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Stack",
+      "name": "Stack",
+      "title": "Stack",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Layered stack with swipe animations, autoplay and smooth transitions.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Stack-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Stepper",
+      "name": "Stepper",
+      "title": "Stepper",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Animated multi-step progress indicator with active state transitions.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Stepper-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/TiltedCard",
+      "name": "TiltedCard",
+      "title": "TiltedCard",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "3D perspective tilt card reacting to pointer.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/TiltedCard-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/StaggeredMenu",
+      "name": "StaggeredMenu",
+      "title": "StaggeredMenu",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Menu with staggered item animations and smooth transitions on open/close.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/StaggeredMenu-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/ReflectiveCard",
+      "name": "ReflectiveCard",
+      "title": "ReflectiveCard",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Card with dynamic webcam reflection and glare effects that respond to cursor movement.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "lucide-react@^0.542.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/ReflectiveCard-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/ShapeWaves",
+      "name": "ShapeWaves",
+      "title": "ShapeWaves",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "A WebGPU field of triangles, circles and squares that brighten and grow along rolling waves, with an optional text cutout the waves flow around.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "vgpu@^0.3.1"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/ShapeWaves-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/AeroShards",
+      "name": "AeroShards",
+      "title": "AeroShards",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "A GPU-driven wind sculpture of folded foil shards with crisp detail, content-safe placements, and responsive pointer interactions.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "vgpu@^0.3.1"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/AeroShards-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/GhostFibers",
+      "name": "GhostFibers",
+      "title": "GhostFibers",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "A deep-blue recursive fiber field with luminous bands, radial twisting and soft atmospheric glow.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/GhostFibers-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Aurora",
+      "name": "Aurora",
+      "title": "Aurora",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Flowing aurora gradient background.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Aurora-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Balatro",
+      "name": "Balatro",
+      "title": "Balatro",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "The balatro shader, fully customizalbe and interactive.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Balatro-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Ballpit",
+      "name": "Ballpit",
+      "title": "Ballpit",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Physics ball pit simulation with bouncing colorful spheres.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "gsap@^3.13.0",
+        "three@^0.180.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Ballpit-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Beams",
+      "name": "Beams",
+      "title": "Beams",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Crossing animated ribbons with customizable properties.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "three@^0.180.0",
+        "@react-three/fiber@^9.3.0",
+        "@react-three/drei@^10.7.4"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Beams-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/ColorBends",
+      "name": "ColorBends",
+      "title": "ColorBends",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Vibrant color bends with smooth flowing animation.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "three@^0.180.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/ColorBends-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/CRTWarp",
+      "name": "CRTWarp",
+      "title": "CRTWarp",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Full-canvas CRT plasma with curved distortion, scanlines, bloom and pointer interaction.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "three@^0.180.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/CRTWarp-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/DarkVeil",
+      "name": "DarkVeil",
+      "title": "DarkVeil",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Subtle dark background with a smooth animation and postprocessing.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/DarkVeil-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Dither",
+      "name": "Dither",
+      "title": "Dither",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Retro dithered noise shader background.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "@react-three/fiber@^9.3.0",
+        "@react-three/postprocessing@^3.0.4",
+        "postprocessing@^6.36.0",
+        "three@^0.180.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Dither-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/DotField",
+      "name": "DotField",
+      "title": "DotField",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Interactive dot grid with cursor bulge, glow, sparkle, and wave effects.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/DotField-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/DotGrid",
+      "name": "DotGrid",
+      "title": "DotGrid",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Animated dot grid with cursor interactions.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/DotGrid-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/FaultyTerminal",
+      "name": "FaultyTerminal",
+      "title": "FaultyTerminal",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Terminal CRT scanline squares effect with flicker + noise.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/FaultyTerminal-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Galaxy",
+      "name": "Galaxy",
+      "title": "Galaxy",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Parallax realistic starfield with pointer interactions.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Galaxy-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/GradientBlinds",
+      "name": "GradientBlinds",
+      "title": "GradientBlinds",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Layered gradient blinds with spotlight and noise distortion.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/GradientBlinds-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Lightfall",
+      "name": "Lightfall",
+      "title": "Lightfall",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Colorful light streaks raining down a glowing tunnel with a cursor light.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Lightfall-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Ferrofluid",
+      "name": "Ferrofluid",
+      "title": "Ferrofluid",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "A churning magnetic fluid traced by glowing contour lines, with a cursor magnet.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Ferrofluid-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/MoltenMetal",
+      "name": "MoltenMetal",
+      "title": "MoltenMetal",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Swirling caustic plasma filaments with molten, white-hot cores.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/MoltenMetal-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/GradientWaves",
+      "name": "GradientWaves",
+      "title": "GradientWaves",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Raymarched sine waves rolling toward a soft, hazy horizon.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/GradientWaves-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/WebThreads",
+      "name": "WebThreads",
+      "title": "WebThreads",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Glowing sine threads woven through a luminous convergence point.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/WebThreads-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Topography",
+      "name": "Topography",
+      "title": "Topography",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "A living contour map with glowing, elevation-tinted lines.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Topography-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/LightTunnel",
+      "name": "LightTunnel",
+      "title": "LightTunnel",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "A radial fibre-optic tunnel with light pulses racing into depth.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/LightTunnel-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/SlicedWaves",
+      "name": "SlicedWaves",
+      "title": "SlicedWaves",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "A grid of soft glowing bars rippling like a slatted equalizer.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/SlicedWaves-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/AcidSquares",
+      "name": "AcidSquares",
+      "title": "AcidSquares",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "A crystalline corridor of stacked squares receding into depth.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/AcidSquares-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Scanner",
+      "name": "Scanner",
+      "title": "Scanner",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Calm interference bands sweeping across the screen like an oscilloscope.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Scanner-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Grainient",
+      "name": "Grainient",
+      "title": "Grainient",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Grainy gradient swirls with soft wave distortion.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Grainient-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/GridScan",
+      "name": "GridScan",
+      "title": "GridScan",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Animated grid room 3D scan effect and cool interactions.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "face-api.js@^0.22.2",
+        "postprocessing@^6.36.0",
+        "three@^0.180.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/GridScan-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/GridDistortion",
+      "name": "GridDistortion",
+      "title": "GridDistortion",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Warped grid mesh distorts smoothly reacting to cursor.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "three@^0.180.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/GridDistortion-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/GridMotion",
+      "name": "GridMotion",
+      "title": "GridMotion",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Perspective moving grid lines based on cusror position.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/GridMotion-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Hyperspeed",
+      "name": "Hyperspeed",
+      "title": "Hyperspeed",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Animated lines continuously moving to simulate hyperspace travel on click hold.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "postprocessing@^6.36.0",
+        "three@^0.180.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Hyperspeed-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Iridescence",
+      "name": "Iridescence",
+      "title": "Iridescence",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Slick iridescent shader with shifting waves.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Iridescence-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/LetterGlitch",
+      "name": "LetterGlitch",
+      "title": "LetterGlitch",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Matrix style letter animation.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/LetterGlitch-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/LightRays",
+      "name": "LightRays",
+      "title": "LightRays",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Volumetric light rays/beams with customizable direction.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/LightRays-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Lightning",
+      "name": "Lightning",
+      "title": "Lightning",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Procedural lightning bolts with branching and glow flicker.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Lightning-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/LineWaves",
+      "name": "LineWaves",
+      "title": "LineWaves",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Animated line wave pattern with colorful warped distortion.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/LineWaves-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/EvilEye",
+      "name": "EvilEye",
+      "title": "EvilEye",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Procedural evil eye shader with animated iris, slit pupil, and fiery outer glow.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/EvilEye-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Radar",
+      "name": "Radar",
+      "title": "Radar",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Radar sweep effect with concentric rings, radial spokes, and a rotating beam.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Radar-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/SoftAurora",
+      "name": "SoftAurora",
+      "title": "SoftAurora",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Soft aurora borealis shader with 3D Perlin noise and cosine gradient palettes.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/SoftAurora-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/LiquidChrome",
+      "name": "LiquidChrome",
+      "title": "LiquidChrome",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Liquid metallic chrome shader with flowing reflective surface.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/LiquidChrome-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Orb",
+      "name": "Orb",
+      "title": "Orb",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Floating energy orb with customizable hover effect.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Orb-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Particles",
+      "name": "Particles",
+      "title": "Particles",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Configurable particle system.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Particles-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/PixelBlast",
+      "name": "PixelBlast",
+      "title": "PixelBlast",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Exploding pixel particle bursts with optional liquid postprocessing.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "postprocessing@^6.36.0",
+        "three@^0.180.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/PixelBlast-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Plasma",
+      "name": "Plasma",
+      "title": "Plasma",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Organic plasma gradients swirl + morph with smooth turbulence.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Plasma-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/PlasmaWave",
+      "name": "PlasmaWave",
+      "title": "PlasmaWave",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Raymarched plasma waves with dual-wave interference and OGL.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/PlasmaWave-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Prism",
+      "name": "Prism",
+      "title": "Prism",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Rotating prism with configurable intensity, size, and colors.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Prism-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/PrismaticBurst",
+      "name": "PrismaticBurst",
+      "title": "PrismaticBurst",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Burst of light rays with controllable color, distortion, amount.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/PrismaticBurst-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/RippleGrid",
+      "name": "RippleGrid",
+      "title": "RippleGrid",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "A grid that continuously animates with a ripple effect.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/RippleGrid-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Silk",
+      "name": "Silk",
+      "title": "Silk",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Smooth waves background with soft lighting.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "@react-three/fiber@^9.3.0",
+        "three@^0.180.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Silk-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/SideRays",
+      "name": "SideRays",
+      "title": "SideRays",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Animated light rays emanating from the side with customizable colors and speed.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/SideRays-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/ShapeGrid",
+      "name": "ShapeGrid",
+      "title": "ShapeGrid",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Animated grid with shape variants (square, hexagon, circle, triangle) + direction customization.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/ShapeGrid-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Threads",
+      "name": "Threads",
+      "title": "Threads",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Animated pattern of lines forming a fabric-like motion.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Threads-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/Waves",
+      "name": "Waves",
+      "title": "Waves",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Layered lines that form smooth wave patterns with animation.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/Waves-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/LiquidEther",
+      "name": "LiquidEther",
+      "title": "LiquidEther",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Interactive liquid shader with flowing distortion and customizable colors.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "three@^0.180.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/LiquidEther-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/FloatingLines",
+      "name": "FloatingLines",
+      "title": "FloatingLines",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "3D floating lines that react to cursor movement.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "three@^0.180.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/FloatingLines-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/LightPillar",
+      "name": "LightPillar",
+      "title": "LightPillar",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Vertical pillar of light with glow effects.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "three@^0.180.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/LightPillar-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/PixelSnow",
+      "name": "PixelSnow",
+      "title": "PixelSnow",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Falling pixelated snow effect with customizable density and speed.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "three@^0.180.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/PixelSnow-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/SquishSwitch",
+      "name": "SquishSwitch",
+      "title": "SquishSwitch",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Drag-scrubbable switch whose thumb stretches by how fast it moves, flips at the midpoint and squashes against the track end on a flick.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/SquishSwitch-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/HoldButton",
+      "name": "HoldButton",
+      "title": "HoldButton",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Hold-to-confirm button whose liquid fill rises while pressed, snaps back on an early release and swaps its label through a blur when the hold completes.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/HoldButton-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/PeekRating",
+      "name": "PeekRating",
+      "title": "PeekRating",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Star rating you can try before you commit: sweeping the row lifts a trailing wave of stars up to the pointer while a tip hops along with the label; a click commits with a pop.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/PeekRating-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/SpringCheck",
+      "name": "SpringCheck",
+      "title": "SpringCheck",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Checkbox row where a single spring fills the box, draws the tick, strikes the label and dims the words in one press.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/SpringCheck-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/PulseHeart",
+      "name": "PulseHeart",
+      "title": "PulseHeart",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Like button that contracts to a dot, flips colour at its smallest frame and pulses back while the count swaps one glyph.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/PulseHeart-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/RubberSegment",
+      "name": "RubberSegment",
+      "title": "RubberSegment",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Segmented control with a rubber thumb: taps stretch it across the gap and squash it onto the target, and you can grab, drag and flick it between slots.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/RubberSegment-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/SlideCommit",
+      "name": "SlideCommit",
+      "title": "SlideCommit",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Slide-to-confirm handle that plants with a spinner while your action runs, unfurls into a done pill on success and springs home with a squash and shake on failure.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12",
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/SlideCommit-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/WarmTooltip",
+      "name": "WarmTooltip",
+      "title": "WarmTooltip",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Tooltip group with one shared delay: the first label waits and pops from its trigger, then siblings open instantly while the group is warm, with an optional velocity lean.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "react-dom@^19.0.0",
+        "motion@^12.23.12"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/WarmTooltip-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/FuseButton",
+      "name": "FuseButton",
+      "title": "FuseButton",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Action button whose done state carries its own undo on a burning fuse: press, the label crossfades to Undo, a hairline burns for the undo window, and Undo or Escape runs it back.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/FuseButton-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/ScrubField",
+      "name": "ScrubField",
+      "title": "ScrubField",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Number chip you drag to scrub: the value follows the hand, pushes past the range on a rubber band, and a click without moving opens it for typing.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/ScrubField-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/LatticeLoader",
+      "name": "LatticeLoader",
+      "title": "LatticeLoader",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Inline agent-status row: a 3x3 or 4x4 lattice whose cells brighten in a phase-offset wave beside a verb and a live stopwatch, resolving into a check or a cross when the task ends.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/LatticeLoader-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/DodgeField",
+      "name": "DodgeField",
+      "title": "DodgeField",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Wrapper that makes any child flee the pointer inside a bounded field, dodges once per approach, then relents after a few tries and glides home.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/DodgeField-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/CodeSlots",
+      "name": "CodeSlots",
+      "title": "CodeSlots",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "One-time-code input where a hidden overlay input owns focus, paste and SMS autofill while each slot lands its digit on one spring: the fill swells from the centre, the digit rises and the caret glides; a wrong code drains the slots in a cascade, a right one merges them into a single accent wash.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12",
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/CodeSlots-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/WakeSlider",
+      "name": "WakeSlider",
+      "title": "WakeSlider",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Range slider drawn as thin bars with no thumb: drag speed raises a wake that trails behind the handle and flattens again at rest.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/WakeSlider-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/CometDial",
+      "name": "CometDial",
+      "title": "CometDial",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Tick-ring dial you flick by angle: the reading launches on a spring and a velocity-driven comet streaks behind the lit head, trailing the direction of travel and vanishing at rest.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/CometDial-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/JellyRadio",
+      "name": "JellyRadio",
+      "title": "JellyRadio",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Radio group of labelled chips where the chosen one swells wide-then-tall on two springs and barges its neighbours outward with a travelling stagger, so a selection reads as a force moving through the row.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/JellyRadio-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/SwipeRow",
+      "name": "SwipeRow",
+      "title": "SwipeRow",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "List row that swipes open to reveal actions, snaps by flick velocity, and deletes on a full swipe that stretches the action colour across the row.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12",
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/SwipeRow-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/GlideSelect",
+      "name": "GlideSelect",
+      "title": "GlideSelect",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Select chip whose menu pops out of its own corner and whose single hover highlight glides between rows, remembering where you left it so re-entry slides from there instead of blinking in.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/GlideSelect-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/StatusMark",
+      "name": "StatusMark",
+      "title": "StatusMark",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "A 20px status glyph for agent task lists that morphs in place from a dashed idle ring to a spinning or real-progress arc, then draws a check or a cross, with an optional label strike.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/StatusMark-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/CallChip",
+      "name": "CallChip",
+      "title": "CallChip",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Inline tool-call chip whose fill wipes across while a live ms counter ticks, completing with a green wash on success or stopping short and shaking red with a retry glyph on error.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/CallChip-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/BellToggle",
+      "name": "BellToggle",
+      "title": "BellToggle",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Pill toggle that answers a press at three tempos: the bell rings on damped keyframes, the label blur-crossfades, and the pill unfurls to the longer label through a clip-path on a critically damped spring. The pressed state is the receipt.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12",
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/BellToggle-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/SlingButton",
+      "name": "SlingButton",
+      "title": "SlingButton",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Send button you pull back like a slingshot: the band stretches, a power arc arms it, and releasing fires the action with the flick's velocity.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12",
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/SlingButton-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/SwipeToast",
+      "name": "SwipeToast",
+      "title": "SwipeToast",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Single toast that rises through its bottom edge, swipes down to dismiss on a flick or a distance, and burns a thin fuse for exactly its remaining time; hover pauses it and an inline mode keeps it inside any container.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12",
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/SwipeToast-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/PromptBar",
+      "name": "PromptBar",
+      "title": "PromptBar",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Chat composer with an @ sources menu, a / commands menu, a model picker, dictation and attachments, whose send tile charges to ink the moment there is something to send and morphs its arrow into a stop square while busy.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12",
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/PromptBar-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/SloshGauge",
+      "name": "SloshGauge",
+      "title": "SloshGauge",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Tank gauge whose liquid chases the value with mass, tilts with its own speed and splashes against the top when it slams full; optionally a vertical slider.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/SloshGauge-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/VoicePill",
+      "name": "VoicePill",
+      "title": "VoicePill",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Mic button that swells into a tinted capsule of level-driven equalizer bars and an elapsed clock while held or toggled, then relaxes back into the mic on release; simulated voice by default, real microphone as an opt-in.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/VoicePill-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/ThoughtLine",
+      "name": "ThoughtLine",
+      "title": "ThoughtLine",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Reasoning-trace header: a glyph and a label breathe beside a live clock while steps appear beneath, then the line settles on one beat into \"Thought for 4.2s\" through a blur crossfade and the trace folds into it.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion@^12.23.12",
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/ThoughtLine-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/RefineFrame",
+      "name": "RefineFrame",
+      "title": "RefineFrame",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Reserved-aspect frame that walks any media through queued, generating, refining and complete without layout shift: each stage is one blur, saturate, scale and opacity tween, a soft band sweeps while it works, a chip reports the stage, and an error dims the picture behind a retry pill.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/RefineFrame-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/FolderFloat",
+      "name": "FolderFloat",
+      "title": "FolderFloat",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Folder that opens on hover or press: the flap tilts toward you, a paper edge rises, and its notes spring out from behind the flap into a floating cloud to pick from, then sink back when the folder closes.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "matter-js@^0.20.0"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/FolderFloat-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "react-bits/BranchedMenu",
+      "name": "BranchedMenu",
+      "title": "BranchedMenu",
+      "library": "react-bits",
+      "category": "unclassified",
+      "purpose": "Collapsible menu whose sections unfold into a trunk with a curved branch to each child, and an accent line that travels down the trunk and around the curve to whatever you pick, while a marker glides to the open section.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @react-bits/BranchedMenu-TS-TW",
+      "source": "https://reactbits.dev",
+      "registry": "@react-bits",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    }
+  ],
+  "last_refresh": {
+    "date": "2026-09-19",
+    "source": "https://reactbits.dev/r/registry.json",
+    "added": 186,
+    "refreshed": 0,
+    "deprecated": 0,
+    "manual_untouched": 16
+  }
+}

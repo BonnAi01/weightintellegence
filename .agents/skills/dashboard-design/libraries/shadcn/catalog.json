@@ -1,0 +1,2988 @@
+{
+  "library": "shadcn",
+  "updated": "2026-09-19",
+  "generator": "manual-curation@1",
+  "items": [
+    {
+      "id": "shadcn/button",
+      "name": "button",
+      "title": "Button",
+      "library": "shadcn",
+      "category": "actions",
+      "purpose": "Primary/secondary/ghost/destructive action trigger with size and variant props.",
+      "capabilities": [
+        "action",
+        "form"
+      ],
+      "tags": [
+        "cta",
+        "toolbar"
+      ],
+      "best_for": [
+        "forms",
+        "toolbars",
+        "dialogs",
+        "empty-states",
+        "table row actions"
+      ],
+      "avoid_for": [
+        "page navigation (use links)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 0,
+      "density": [
+        "compact",
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Native button semantics; disabled/aria handled; focus-visible ring from theme.",
+      "dependencies": [
+        "@radix-ui/react-slot"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/dialog",
+        "shadcn/dropdown-menu",
+        "shadcn/field"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add button",
+      "source": "https://ui.shadcn.com/docs/components/button",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/input",
+      "name": "input",
+      "title": "Input",
+      "library": "shadcn",
+      "category": "forms",
+      "purpose": "Single-line text input styled to the design system with invalid/disabled handling.",
+      "capabilities": [
+        "input",
+        "form"
+      ],
+      "tags": [
+        "text-field",
+        "search-field"
+      ],
+      "best_for": [
+        "forms",
+        "toolbars",
+        "inline edit",
+        "filters"
+      ],
+      "avoid_for": [
+        "rich text (use textarea/editor)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 0,
+      "density": [
+        "compact",
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Use with Field/Label; error via aria-invalid + aria-describedby.",
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/field",
+        "shadcn/label",
+        "shadcn/button"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add input",
+      "source": "https://ui.shadcn.com/docs/components/input",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/textarea",
+      "name": "textarea",
+      "title": "Textarea",
+      "library": "shadcn",
+      "category": "forms",
+      "purpose": "Multi-line text input for notes, descriptions and comments.",
+      "capabilities": [
+        "textarea",
+        "input",
+        "form"
+      ],
+      "tags": [
+        "notes",
+        "comment"
+      ],
+      "best_for": [
+        "forms",
+        "activity composers",
+        "notes panels"
+      ],
+      "avoid_for": [
+        "code editing"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 0,
+      "density": [
+        "compact",
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Standard textarea semantics; label via Field/Label.",
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/field"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add textarea",
+      "source": "https://ui.shadcn.com/docs/components/textarea",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/select",
+      "name": "select",
+      "title": "Select",
+      "library": "shadcn",
+      "category": "forms",
+      "purpose": "Single-choice select with keyboard support and grouped options.",
+      "capabilities": [
+        "select",
+        "form",
+        "filterable"
+      ],
+      "tags": [
+        "dropdown",
+        "filter-control"
+      ],
+      "best_for": [
+        "forms",
+        "toolbar filters",
+        "settings"
+      ],
+      "avoid_for": [
+        "free-text search (use combobox)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 0,
+      "density": [
+        "compact",
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Radix select: roving focus, typeahead, aria-expanded.",
+      "dependencies": [
+        "@radix-ui/react-select"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/field",
+        "shadcn/card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add select",
+      "source": "https://ui.shadcn.com/docs/components/select",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/combobox",
+      "name": "combobox",
+      "title": "Combobox",
+      "library": "shadcn",
+      "category": "forms",
+      "purpose": "Searchable single-select combining Popover + Command; scales to long option lists.",
+      "capabilities": [
+        "combobox",
+        "select",
+        "search",
+        "form"
+      ],
+      "tags": [
+        "typeahead",
+        "picker"
+      ],
+      "best_for": [
+        "owner pickers",
+        "assignee fields",
+        "filter controls with many options"
+      ],
+      "avoid_for": [
+        "2-4 static options (use select)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Combobox pattern (listbox + input); ensure labels and aria-activedescendant intact.",
+      "dependencies": [
+        "cmdk"
+      ],
+      "registry_dependencies": [
+        "popover",
+        "command"
+      ],
+      "compatible_with": [
+        "shadcn/popover",
+        "shadcn/command"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add combobox",
+      "source": "https://ui.shadcn.com/docs/components/combobox",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/checkbox",
+      "name": "checkbox",
+      "title": "Checkbox",
+      "library": "shadcn",
+      "category": "forms",
+      "purpose": "Binary choice plus indeterminate state for table selection headers.",
+      "capabilities": [
+        "checkbox",
+        "selectable",
+        "form"
+      ],
+      "tags": [
+        "row-selection"
+      ],
+      "best_for": [
+        "table row selection",
+        "multi-select lists",
+        "form consent"
+      ],
+      "avoid_for": [
+        "instant-apply settings (use switch)"
+      ],
+      "visual_intensity": 0,
+      "motion_intensity": 0,
+      "density": [
+        "compact",
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Radix checkbox: aria-checked incl. mixed; pair with visible label.",
+      "dependencies": [
+        "@radix-ui/react-checkbox"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/table"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add checkbox",
+      "source": "https://ui.shadcn.com/docs/components/checkbox",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/switch",
+      "name": "switch",
+      "title": "Switch",
+      "library": "shadcn",
+      "category": "forms",
+      "purpose": "Instant on/off toggle for settings that apply immediately.",
+      "capabilities": [
+        "switch",
+        "form"
+      ],
+      "tags": [
+        "settings-toggle"
+      ],
+      "best_for": [
+        "settings pages",
+        "feature toggles",
+        "preferences"
+      ],
+      "avoid_for": [
+        "form values submitted later (use checkbox)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Radix switch with role=switch; label must describe the setting.",
+      "dependencies": [
+        "@radix-ui/react-switch"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/card",
+        "shadcn/field"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add switch",
+      "source": "https://ui.shadcn.com/docs/components/switch",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/radio-group",
+      "name": "radio-group",
+      "title": "Radio Group",
+      "library": "shadcn",
+      "category": "forms",
+      "purpose": "Single choice from a small visible option set.",
+      "capabilities": [
+        "radio",
+        "form"
+      ],
+      "tags": [
+        "choice"
+      ],
+      "best_for": [
+        "plan pickers",
+        "small option sets (2-5)"
+      ],
+      "avoid_for": [
+        "long option lists (use select)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 0,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Radix radio group: arrow-key navigation, roving tabindex.",
+      "dependencies": [
+        "@radix-ui/react-radio-group"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/field",
+        "shadcn/card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add radio-group",
+      "source": "https://ui.shadcn.com/docs/components/radio-group",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/slider",
+      "name": "slider",
+      "title": "Slider",
+      "library": "shadcn",
+      "category": "forms",
+      "purpose": "Range/number selection for thresholds and ranges.",
+      "capabilities": [
+        "slider",
+        "form",
+        "filterable"
+      ],
+      "tags": [
+        "range-filter",
+        "threshold"
+      ],
+      "best_for": [
+        "numeric range filters",
+        "threshold settings"
+      ],
+      "avoid_for": [
+        "precise values (pair with numeric input)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 0,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Radix slider: keyboard arrows/Home/End; aria-valuenow by default.",
+      "dependencies": [
+        "@radix-ui/react-slider"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/field"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add slider",
+      "source": "https://ui.shadcn.com/docs/components/slider",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/calendar",
+      "name": "calendar",
+      "title": "Calendar",
+      "library": "shadcn",
+      "category": "forms",
+      "purpose": "Date grid for date selection and date-range picking.",
+      "capabilities": [
+        "calendar",
+        "date-picker"
+      ],
+      "tags": [
+        "date"
+      ],
+      "best_for": [
+        "date pickers",
+        "range selection",
+        "scheduling"
+      ],
+      "avoid_for": [
+        "charts/heatmaps (different component)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 0,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "react-day-picker: grid semantics, arrow-key navigation.",
+      "dependencies": [
+        "react-day-picker",
+        "date-fns"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/popover",
+        "shadcn/date-picker"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add calendar",
+      "source": "https://ui.shadcn.com/docs/components/calendar",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/date-picker",
+      "name": "date-picker",
+      "title": "Date Picker",
+      "library": "shadcn",
+      "category": "patterns",
+      "purpose": "Pattern (not a registry item): Popover + Calendar composed into a date or range picker.",
+      "capabilities": [
+        "date-picker",
+        "date-range",
+        "filterable"
+      ],
+      "tags": [
+        "pattern",
+        "toolbar-filter"
+      ],
+      "best_for": [
+        "analytics date ranges",
+        "form date fields",
+        "filter bars"
+      ],
+      "avoid_for": [
+        "free-text dates"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Compose with labeled trigger button; announce selected range as text.",
+      "dependencies": [
+        "react-day-picker"
+      ],
+      "registry_dependencies": [
+        "popover",
+        "calendar"
+      ],
+      "compatible_with": [
+        "shadcn/popover",
+        "shadcn/calendar",
+        "shadcn/button"
+      ],
+      "incompatible_with": [],
+      "install": null,
+      "source": "https://ui.shadcn.com/docs/components/date-picker",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/field",
+      "name": "field",
+      "title": "Field",
+      "library": "shadcn",
+      "category": "forms",
+      "purpose": "Form field wrapper providing label, description, error and required layout semantics.",
+      "capabilities": [
+        "form",
+        "form-validation",
+        "input"
+      ],
+      "tags": [
+        "form-layout"
+      ],
+      "best_for": [
+        "all form groups",
+        "settings pages",
+        "validation errors"
+      ],
+      "avoid_for": [
+        "label-less search inputs (use aria-label)"
+      ],
+      "visual_intensity": 0,
+      "motion_intensity": 0,
+      "density": [
+        "compact",
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Centralizes id/aria-describedby/aria-invalid wiring across field controls.",
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/input",
+        "shadcn/select",
+        "shadcn/switch",
+        "shadcn/textarea"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add field",
+      "source": "https://ui.shadcn.com/docs/components/field",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/label",
+      "name": "label",
+      "title": "Label",
+      "library": "shadcn",
+      "category": "forms",
+      "purpose": "Accessible label bound to a single control.",
+      "capabilities": [
+        "form",
+        "input"
+      ],
+      "tags": [
+        "label"
+      ],
+      "best_for": [
+        "form controls"
+      ],
+      "avoid_for": [],
+      "visual_intensity": 0,
+      "motion_intensity": 0,
+      "density": [
+        "compact",
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "htmlFor association; prefer Field for grouped semantics.",
+      "dependencies": [
+        "@radix-ui/react-label"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/input",
+        "shadcn/checkbox",
+        "shadcn/select"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add label",
+      "source": "https://ui.shadcn.com/docs/components/label",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/dialog",
+      "name": "dialog",
+      "title": "Dialog",
+      "library": "shadcn",
+      "category": "overlays",
+      "purpose": "Modal for focused single-purpose actions and confirmations.",
+      "capabilities": [
+        "dialog"
+      ],
+      "tags": [
+        "modal"
+      ],
+      "best_for": [
+        "create/edit small forms",
+        "confirmations",
+        "destructive flows"
+      ],
+      "avoid_for": [
+        "multi-step workflows or context-heavy edits (use page/drawer)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 2,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Radix dialog: focus trap, Esc close, focus restore, aria-modal.",
+      "dependencies": [
+        "@radix-ui/react-dialog"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/button",
+        "shadcn/field"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add dialog",
+      "source": "https://ui.shadcn.com/docs/components/dialog",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/alert-dialog",
+      "name": "alert-dialog",
+      "title": "Alert Dialog",
+      "library": "shadcn",
+      "category": "overlays",
+      "purpose": "Blocking confirmation dialog for destructive or irreversible actions.",
+      "capabilities": [
+        "dialog",
+        "alert",
+        "approval"
+      ],
+      "tags": [
+        "confirm",
+        "destructive"
+      ],
+      "best_for": [
+        "delete confirmations",
+        "irreversible actions",
+        "type-to-confirm flows"
+      ],
+      "avoid_for": [
+        "routine saves"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Forces an explicit decision; no outside-click dismiss by default.",
+      "dependencies": [
+        "@radix-ui/react-alert-dialog"
+      ],
+      "registry_dependencies": [
+        "button"
+      ],
+      "compatible_with": [
+        "shadcn/button"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add alert-dialog",
+      "source": "https://ui.shadcn.com/docs/components/alert-dialog",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/sheet",
+      "name": "sheet",
+      "title": "Sheet",
+      "library": "shadcn",
+      "category": "overlays",
+      "purpose": "Edge-anchored panel (side/top/bottom) for contextual content with page context preserved.",
+      "capabilities": [
+        "sheet",
+        "drawer"
+      ],
+      "tags": [
+        "side-panel",
+        "mobile-sheet"
+      ],
+      "best_for": [
+        "mobile filter panels",
+        "contextual detail",
+        "settings drawers"
+      ],
+      "avoid_for": [
+        "dense multi-section editing (drawer/page better)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Radix dialog semantics; labeled close control required.",
+      "dependencies": [
+        "@radix-ui/react-dialog"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/button",
+        "shadcn/table"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add sheet",
+      "source": "https://ui.shadcn.com/docs/components/sheet",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/drawer",
+      "name": "drawer",
+      "title": "Drawer",
+      "library": "shadcn",
+      "category": "overlays",
+      "purpose": "Vaul-based drawer for mobile-friendly panels and entity detail with snap points.",
+      "capabilities": [
+        "drawer",
+        "sheet"
+      ],
+      "tags": [
+        "detail-panel",
+        "mobile"
+      ],
+      "best_for": [
+        "entity detail from tables",
+        "mobile filters/actions",
+        "edit with context"
+      ],
+      "avoid_for": [
+        "desktop-only dense editing"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Vaul dialog semantics; ensure focus and scroll-lock behavior on open.",
+      "dependencies": [
+        "vaul"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/table",
+        "shadcn/button"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add drawer",
+      "source": "https://ui.shadcn.com/docs/components/drawer",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/dropdown-menu",
+      "name": "dropdown-menu",
+      "title": "Dropdown Menu",
+      "library": "shadcn",
+      "category": "overlays",
+      "purpose": "Contextual action menu for row actions, toolbars and user menus.",
+      "capabilities": [
+        "dropdown-menu",
+        "action"
+      ],
+      "tags": [
+        "row-actions",
+        "overflow-menu"
+      ],
+      "best_for": [
+        "table row menus",
+        "toolbar overflow",
+        "user menu"
+      ],
+      "avoid_for": [
+        "primary navigation"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Radix menu: arrow keys, typeahead, Esc, focus restore.",
+      "dependencies": [
+        "@radix-ui/react-dropdown-menu"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/button",
+        "shadcn/table"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add dropdown-menu",
+      "source": "https://ui.shadcn.com/docs/components/dropdown-menu",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/context-menu",
+      "name": "context-menu",
+      "title": "Context Menu",
+      "library": "shadcn",
+      "category": "overlays",
+      "purpose": "Right-click menu mirroring row/entity actions for power users.",
+      "capabilities": [
+        "context-menu",
+        "action"
+      ],
+      "tags": [
+        "right-click"
+      ],
+      "best_for": [
+        "table rows",
+        "board cards",
+        "power-user flows"
+      ],
+      "avoid_for": [
+        "touch-primary interfaces (pair with \u22ef menu)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": false,
+      "accessibility": "Never the only path to an action; mirror it in a dropdown menu.",
+      "dependencies": [
+        "@radix-ui/react-context-menu"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/dropdown-menu"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add context-menu",
+      "source": "https://ui.shadcn.com/docs/components/context-menu",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/popover",
+      "name": "popover",
+      "title": "Popover",
+      "library": "shadcn",
+      "category": "overlays",
+      "purpose": "Anchored non-modal panel for filters, pickers and inline detail.",
+      "capabilities": [
+        "popover"
+      ],
+      "tags": [
+        "anchored-panel"
+      ],
+      "best_for": [
+        "filter dropdowns",
+        "date pickers",
+        "inline previews"
+      ],
+      "avoid_for": [
+        "long content (use drawer)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Radix popover: focus management; keep trigger label meaningful.",
+      "dependencies": [
+        "@radix-ui/react-popover"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/calendar",
+        "shadcn/command"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add popover",
+      "source": "https://ui.shadcn.com/docs/components/popover",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/tooltip",
+      "name": "tooltip",
+      "title": "Tooltip",
+      "library": "shadcn",
+      "category": "feedback",
+      "purpose": "Hover/focus hint for icon-only controls and truncated values.",
+      "capabilities": [
+        "tooltip"
+      ],
+      "tags": [
+        "hint"
+      ],
+      "best_for": [
+        "icon buttons",
+        "truncated text",
+        "keyboard hints"
+      ],
+      "avoid_for": [
+        "critical information",
+        "touch-only interfaces"
+      ],
+      "visual_intensity": 0,
+      "motion_intensity": 1,
+      "density": [
+        "compact",
+        "default",
+        "comfortable"
+      ],
+      "responsive": false,
+      "accessibility": "Never the only label: icon buttons keep aria-label; tooltip complements.",
+      "dependencies": [
+        "@radix-ui/react-tooltip"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/button"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add tooltip",
+      "source": "https://ui.shadcn.com/docs/components/tooltip",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/command",
+      "name": "command",
+      "title": "Command",
+      "library": "shadcn",
+      "category": "navigation",
+      "purpose": "\u2318K command palette base: fuzzy search, grouped results, keyboard-first execution.",
+      "capabilities": [
+        "command-menu",
+        "keyboard-first",
+        "global-search",
+        "search"
+      ],
+      "tags": [
+        "cmd-k",
+        "palette"
+      ],
+      "best_for": [
+        "global search",
+        "app actions",
+        "entity lookup",
+        "navigation"
+      ],
+      "avoid_for": [
+        "inline form selects (use combobox)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 2,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "cmdk semantics: aria-activedescendant, arrow navigation; trap focus while open.",
+      "dependencies": [
+        "cmdk"
+      ],
+      "registry_dependencies": [
+        "dialog"
+      ],
+      "compatible_with": [
+        "shadcn/dialog",
+        "shadcn/combobox"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add command",
+      "source": "https://ui.shadcn.com/docs/components/command",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/sidebar",
+      "name": "sidebar",
+      "title": "Sidebar",
+      "library": "shadcn",
+      "category": "navigation",
+      "purpose": "Composable application sidebar with collapse behavior, groups and mobile sheet fallback.",
+      "capabilities": [
+        "sidebar",
+        "navigation"
+      ],
+      "tags": [
+        "app-shell",
+        "collapsible-rail"
+      ],
+      "best_for": [
+        "app shells",
+        "grouped navigation",
+        "workspace switchers"
+      ],
+      "avoid_for": [
+        "marketing nav bars"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Expose nav landmarks, aria-current on active item, keyboard toggle control.",
+      "dependencies": [],
+      "registry_dependencies": [
+        "button",
+        "input",
+        "separator",
+        "sheet",
+        "skeleton",
+        "tooltip"
+      ],
+      "compatible_with": [
+        "shadcn/breadcrumb",
+        "shadcn/dropdown-menu"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add sidebar",
+      "source": "https://ui.shadcn.com/docs/components/sidebar",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/breadcrumb",
+      "name": "breadcrumb",
+      "title": "Breadcrumb",
+      "library": "shadcn",
+      "category": "navigation",
+      "purpose": "Hierarchy trail for detail pages.",
+      "capabilities": [
+        "breadcrumb",
+        "navigation"
+      ],
+      "tags": [
+        "hierarchy"
+      ],
+      "best_for": [
+        "detail pages",
+        "deep settings trees"
+      ],
+      "avoid_for": [
+        "top-level list pages"
+      ],
+      "visual_intensity": 0,
+      "motion_intensity": 0,
+      "density": [
+        "compact",
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "nav landmark with aria-label; aria-current on last item.",
+      "dependencies": [
+        "@radix-ui/react-slot"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/dropdown-menu"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add breadcrumb",
+      "source": "https://ui.shadcn.com/docs/components/breadcrumb",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/tabs",
+      "name": "tabs",
+      "title": "Tabs",
+      "library": "shadcn",
+      "category": "navigation",
+      "purpose": "Same-context view switching (overview/activity/settings) within a page or card.",
+      "capabilities": [
+        "tabs",
+        "segmented-control"
+      ],
+      "tags": [
+        "view-switcher"
+      ],
+      "best_for": [
+        "detail page sections",
+        "analytics view modes"
+      ],
+      "avoid_for": [
+        "primary navigation between pages"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Radix tabs: arrow keys, aria-selected, tabpanel association.",
+      "dependencies": [
+        "@radix-ui/react-tabs"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/card",
+        "shadcn/badge"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add tabs",
+      "source": "https://ui.shadcn.com/docs/components/tabs",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/card",
+      "name": "card",
+      "title": "Card",
+      "library": "shadcn",
+      "category": "layout",
+      "purpose": "Surface container with header/content/footer slots.",
+      "capabilities": [
+        "container",
+        "layout"
+      ],
+      "tags": [
+        "surface",
+        "panel"
+      ],
+      "best_for": [
+        "grouping related content",
+        "KPI and chart containers",
+        "settings groups"
+      ],
+      "avoid_for": [
+        "nesting cards inside cards"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 0,
+      "density": [
+        "compact",
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Use headings for card titles; clickable cards need a real link/button.",
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/chart",
+        "shadcn/badge",
+        "shadcn/table"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add card",
+      "source": "https://ui.shadcn.com/docs/components/card",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/table",
+      "name": "table",
+      "title": "Table",
+      "library": "shadcn",
+      "category": "data-display",
+      "purpose": "Semantic styled table primitives; the base for the DataTable pattern.",
+      "capabilities": [
+        "data-table"
+      ],
+      "tags": [
+        "rows",
+        "columns"
+      ],
+      "best_for": [
+        "any record list",
+        "comparison views"
+      ],
+      "avoid_for": [
+        "layout (never use tables for page layout)"
+      ],
+      "visual_intensity": 0,
+      "motion_intensity": 0,
+      "density": [
+        "compact",
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Real table semantics with th scope; caption for screen readers.",
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/checkbox",
+        "shadcn/badge",
+        "shadcn/dropdown-menu",
+        "shadcn/pagination"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add table",
+      "source": "https://ui.shadcn.com/docs/components/table",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/data-table",
+      "name": "data-table",
+      "title": "Data Table",
+      "library": "shadcn",
+      "category": "patterns",
+      "purpose": "Documented pattern (not a registry item): table + @tanstack/react-table composition covering sorting, filtering, selection, pagination, column visibility.",
+      "capabilities": [
+        "data-table",
+        "sortable",
+        "filterable",
+        "selectable",
+        "bulk-actions",
+        "pagination",
+        "sticky-header",
+        "inline-edit"
+      ],
+      "tags": [
+        "pattern",
+        "tanstack"
+      ],
+      "best_for": [
+        "CRM record lists",
+        "admin tables",
+        "billing/invoice tables",
+        "any 5+ column dataset"
+      ],
+      "avoid_for": [
+        "simple 3-row lists (plain table suffices)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 0,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Follow the pattern's semantics; add aria-sort and announcements per references/data-tables.md.",
+      "dependencies": [
+        "@tanstack/react-table"
+      ],
+      "registry_dependencies": [
+        "table"
+      ],
+      "compatible_with": [
+        "shadcn/checkbox",
+        "shadcn/dropdown-menu",
+        "shadcn/drawer",
+        "shadcn/pagination"
+      ],
+      "incompatible_with": [],
+      "install": null,
+      "source": "https://ui.shadcn.com/docs/components/data-table",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/chart",
+      "name": "chart",
+      "title": "Chart",
+      "library": "shadcn",
+      "category": "data-display",
+      "purpose": "Chart container + config wrapper around Recharts with tooltip/legend theming via tokens.",
+      "capabilities": [
+        "chart",
+        "line-chart",
+        "bar-chart",
+        "area-chart",
+        "donut-chart",
+        "funnel",
+        "sparkline",
+        "legend"
+      ],
+      "tags": [
+        "recharts",
+        "analytics"
+      ],
+      "best_for": [
+        "KPI trends",
+        "revenue/cost charts",
+        "breakdowns",
+        "sparklines"
+      ],
+      "avoid_for": [
+        "real-time 100k-point streams (downsample or use a canvas lib)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Provide accessible summary or view-as-table; never rely on hover alone.",
+      "dependencies": [
+        "recharts"
+      ],
+      "registry_dependencies": [
+        "card"
+      ],
+      "compatible_with": [
+        "shadcn/card",
+        "shadcn/tabs"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add chart",
+      "source": "https://ui.shadcn.com/docs/components/chart",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/badge",
+      "name": "badge",
+      "title": "Badge",
+      "library": "shadcn",
+      "category": "data-display",
+      "purpose": "Compact label for statuses, segments and counts.",
+      "capabilities": [
+        "badge",
+        "status"
+      ],
+      "tags": [
+        "tag",
+        "pill"
+      ],
+      "best_for": [
+        "record status",
+        "segment labels",
+        "counts"
+      ],
+      "avoid_for": [
+        "interactive filters (make a chip with hover/remove)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 0,
+      "density": [
+        "compact",
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Pair color with text; never color-only status.",
+      "dependencies": [
+        "@radix-ui/react-slot"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/table",
+        "shadcn/card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add badge",
+      "source": "https://ui.shadcn.com/docs/components/badge",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/avatar",
+      "name": "avatar",
+      "title": "Avatar",
+      "library": "shadcn",
+      "category": "data-display",
+      "purpose": "User/entity avatar with image fallback.",
+      "capabilities": [
+        "avatar"
+      ],
+      "tags": [
+        "user",
+        "owner"
+      ],
+      "best_for": [
+        "owner columns",
+        "activity feeds",
+        "user menus"
+      ],
+      "avoid_for": [],
+      "visual_intensity": 0,
+      "motion_intensity": 0,
+      "density": [
+        "compact",
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "alt text or aria-label with the person's name; initials fallback deterministic.",
+      "dependencies": [
+        "@radix-ui/react-avatar"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/table",
+        "shadcn/dropdown-menu"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add avatar",
+      "source": "https://ui.shadcn.com/docs/components/avatar",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/skeleton",
+      "name": "skeleton",
+      "title": "Skeleton",
+      "library": "shadcn",
+      "category": "feedback",
+      "purpose": "Loading placeholder that preserves final layout dimensions.",
+      "capabilities": [
+        "skeleton",
+        "loading"
+      ],
+      "tags": [
+        "loading"
+      ],
+      "best_for": [
+        "table first-load",
+        "card loading",
+        "detail panels"
+      ],
+      "avoid_for": [
+        "brief <300ms operations"
+      ],
+      "visual_intensity": 0,
+      "motion_intensity": 1,
+      "density": [
+        "compact",
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Mark loading regions aria-busy; skeletons are decorative.",
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/table",
+        "shadcn/card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add skeleton",
+      "source": "https://ui.shadcn.com/docs/components/skeleton",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/spinner",
+      "name": "spinner",
+      "title": "Spinner",
+      "library": "shadcn",
+      "category": "feedback",
+      "purpose": "Small inline loading indicator for buttons and compact regions.",
+      "capabilities": [
+        "spinner",
+        "loading"
+      ],
+      "tags": [
+        "busy"
+      ],
+      "best_for": [
+        "button loading",
+        "inline refresh"
+      ],
+      "avoid_for": [
+        "full-page first loads (use skeletons)"
+      ],
+      "visual_intensity": 0,
+      "motion_intensity": 2,
+      "density": [
+        "compact",
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "aria-busy on the region; keep button width stable during load.",
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/button"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add spinner",
+      "source": "https://ui.shadcn.com/docs/components/spinner",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/progress",
+      "name": "progress",
+      "title": "Progress",
+      "library": "shadcn",
+      "category": "feedback",
+      "purpose": "Determinate progress bar for quotas, uploads and goals.",
+      "capabilities": [
+        "progress"
+      ],
+      "tags": [
+        "meter"
+      ],
+      "best_for": [
+        "quota usage",
+        "upload progress",
+        "goal tracking"
+      ],
+      "avoid_for": [
+        "indeterminate waits"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "role=progressbar with aria-valuenow when determinate.",
+      "dependencies": [
+        "@radix-ui/react-progress"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add progress",
+      "source": "https://ui.shadcn.com/docs/components/progress",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/sonner",
+      "name": "sonner",
+      "title": "Sonner (Toasts)",
+      "library": "shadcn",
+      "category": "feedback",
+      "purpose": "Toast notifications for async results with actions (Undo/View).",
+      "capabilities": [
+        "toast",
+        "notification"
+      ],
+      "tags": [
+        "feedback"
+      ],
+      "best_for": [
+        "save confirmations",
+        "undo flows",
+        "background errors"
+      ],
+      "avoid_for": [
+        "inline validation errors (show at field)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "aria-live region; keep messages short and actionable.",
+      "dependencies": [
+        "sonner"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/button",
+        "shadcn/table"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add sonner",
+      "source": "https://ui.shadcn.com/docs/components/sonner",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/alert",
+      "name": "alert",
+      "title": "Alert",
+      "library": "shadcn",
+      "category": "feedback",
+      "purpose": "Inline persistent notice for warnings, degraded states and permission limits.",
+      "capabilities": [
+        "alert",
+        "banner"
+      ],
+      "tags": [
+        "notice"
+      ],
+      "best_for": [
+        "page-level warnings",
+        "partial failures",
+        "permission notes"
+      ],
+      "avoid_for": [
+        "transient confirmations (toast)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 0,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "role=alert only for urgent; otherwise standard text with icon + label.",
+      "dependencies": [
+        "@radix-ui/react-slot"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/button"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add alert",
+      "source": "https://ui.shadcn.com/docs/components/alert",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/empty",
+      "name": "empty",
+      "title": "Empty",
+      "library": "shadcn",
+      "category": "feedback",
+      "purpose": "Empty-state layout with icon, title, description and action slots.",
+      "capabilities": [
+        "empty-state"
+      ],
+      "tags": [
+        "zero-state"
+      ],
+      "best_for": [
+        "new accounts",
+        "no-results distinction",
+        "cleared filters"
+      ],
+      "avoid_for": [
+        "loading states"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 0,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Use heading for the title; action is a real button.",
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/button"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add empty",
+      "source": "https://ui.shadcn.com/docs/components/empty",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/pagination",
+      "name": "pagination",
+      "title": "Pagination",
+      "library": "shadcn",
+      "category": "navigation",
+      "purpose": "Page navigation for record lists with prev/next and page numbers.",
+      "capabilities": [
+        "pagination"
+      ],
+      "tags": [
+        "table-footer"
+      ],
+      "best_for": [
+        "tables",
+        "search results"
+      ],
+      "avoid_for": [
+        "activity feeds (Load more better)"
+      ],
+      "visual_intensity": 0,
+      "motion_intensity": 0,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "nav landmark, aria-current on active page, labeled previous/next.",
+      "dependencies": [
+        "@radix-ui/react-slot"
+      ],
+      "registry_dependencies": [
+        "button"
+      ],
+      "compatible_with": [
+        "shadcn/table",
+        "shadcn/data-table"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add pagination",
+      "source": "https://ui.shadcn.com/docs/components/pagination",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/scroll-area",
+      "name": "scroll-area",
+      "title": "Scroll Area",
+      "library": "shadcn",
+      "category": "layout",
+      "purpose": "Custom scrollbars for internal scroll regions (activity feeds, log viewers).",
+      "capabilities": [
+        "scroll-area",
+        "layout"
+      ],
+      "tags": [
+        "scrolling"
+      ],
+      "best_for": [
+        "activity feeds",
+        "log panels",
+        "command results"
+      ],
+      "avoid_for": [
+        "page-level scrolling"
+      ],
+      "visual_intensity": 0,
+      "motion_intensity": 0,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Radix scroll area; ensure keyboard scrolling works inside.",
+      "dependencies": [
+        "@radix-ui/react-scroll-area"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/table",
+        "shadcn/sidebar"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add scroll-area",
+      "source": "https://ui.shadcn.com/docs/components/scroll-area",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/navigation-menu",
+      "name": "navigation-menu",
+      "title": "Navigation Menu",
+      "library": "shadcn",
+      "category": "navigation",
+      "purpose": "Top-level dropdown navigation with rich panels for marketing/app headers.",
+      "capabilities": [
+        "navigation",
+        "topbar"
+      ],
+      "tags": [
+        "header-nav"
+      ],
+      "best_for": [
+        "marketing headers",
+        "docs nav"
+      ],
+      "avoid_for": [
+        "app sidebar navigation"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Radix menu: arrow keys, aria-expanded; collapses to sheet on mobile.",
+      "dependencies": [
+        "@radix-ui/react-navigation-menu"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/sheet"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add navigation-menu",
+      "source": "https://ui.shadcn.com/docs/components/navigation-menu",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/message-scroller",
+      "name": "message-scroller",
+      "title": "Message Scroller",
+      "library": "shadcn",
+      "category": "data-display",
+      "purpose": "Scrollable message/thread viewport with sticky-to-latest behavior for chat and agent UIs.",
+      "capabilities": [
+        "chat",
+        "message",
+        "scroll-area",
+        "streaming"
+      ],
+      "tags": [
+        "ai",
+        "conversation"
+      ],
+      "best_for": [
+        "AI assistants",
+        "agent transcripts",
+        "support chat"
+      ],
+      "avoid_for": [
+        "static comment lists (plain list is cheaper)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Announce incoming messages politely; do not steal scroll from readers.",
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add message-scroller",
+      "source": "https://ui.shadcn.com/docs/react/message-scroller",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/accordion",
+      "name": "accordion",
+      "title": "accordion",
+      "library": "shadcn",
+      "category": "unclassified",
+      "purpose": "accordion \u2014 auto-indexed from the shadcn/ui registry; enrich metadata before first use.",
+      "capabilities": [
+        "accordion"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "FAQ sections",
+        "settings groups",
+        "collapsible filter panels"
+      ],
+      "avoid_for": [
+        "primary page sections in dense tools (plain sections scan faster)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/card",
+        "shadcn/form"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add accordion",
+      "source": "https://ui.shadcn.com",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "data_shape": "{ title, content, open }",
+      "enriched": true
+    },
+    {
+      "id": "shadcn/aspect-ratio",
+      "name": "aspect-ratio",
+      "title": "aspect-ratio",
+      "library": "shadcn",
+      "category": "unclassified",
+      "purpose": "aspect-ratio \u2014 auto-indexed from the shadcn/ui registry; enrich metadata before first use.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 0,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add aspect-ratio",
+      "source": "https://ui.shadcn.com",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/attachment",
+      "name": "attachment",
+      "title": "attachment",
+      "library": "shadcn",
+      "category": "unclassified",
+      "purpose": "attachment \u2014 auto-indexed from the shadcn/ui registry; enrich metadata before first use.",
+      "capabilities": [
+        "file-upload",
+        "message"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "chat attachments",
+        "AI prompt file uploads",
+        "record attachments"
+      ],
+      "avoid_for": [
+        "bulk media management (file manager pattern)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 0,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [
+        "button"
+      ],
+      "compatible_with": [
+        "shadcn/message",
+        "shadcn/input-group"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add attachment",
+      "source": "https://ui.shadcn.com",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "data_shape": "{ name, type, size, url, status }",
+      "enriched": true
+    },
+    {
+      "id": "shadcn/bubble",
+      "name": "bubble",
+      "title": "bubble",
+      "library": "shadcn",
+      "category": "unclassified",
+      "purpose": "bubble \u2014 auto-indexed from the shadcn/ui registry; enrich metadata before first use.",
+      "capabilities": [
+        "message",
+        "chat"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "chat messages",
+        "AI conversation surfaces"
+      ],
+      "avoid_for": [
+        "email-style thread lists"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/avatar",
+        "shadcn/message"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add bubble",
+      "source": "https://ui.shadcn.com",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "data_shape": "{ role, content, timestamp, status }",
+      "enriched": true
+    },
+    {
+      "id": "shadcn/button-group",
+      "name": "button-group",
+      "title": "button-group",
+      "library": "shadcn",
+      "category": "unclassified",
+      "purpose": "button-group \u2014 auto-indexed from the shadcn/ui registry; enrich metadata before first use.",
+      "capabilities": [
+        "action",
+        "segmented-control"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "toolbar action clusters",
+        "view-mode switches with actions"
+      ],
+      "avoid_for": [
+        "primary/secondary button rows (use separate buttons)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 0,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [
+        "separator"
+      ],
+      "compatible_with": [
+        "shadcn/button",
+        "shadcn/separator"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add button-group",
+      "source": "https://ui.shadcn.com",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "shadcn/carousel",
+      "name": "carousel",
+      "title": "carousel",
+      "library": "shadcn",
+      "category": "unclassified",
+      "purpose": "carousel \u2014 auto-indexed from the shadcn/ui registry; enrich metadata before first use.",
+      "capabilities": [
+        "carousel"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "onboarding showcases",
+        "media galleries",
+        "feature tours"
+      ],
+      "avoid_for": [
+        "record lists",
+        "dashboards"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "embla-carousel-react"
+      ],
+      "registry_dependencies": [
+        "button"
+      ],
+      "compatible_with": [
+        "shadcn/card",
+        "shadcn/badge"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add carousel",
+      "source": "https://ui.shadcn.com",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "data_shape": "[{ id, title, media }]",
+      "enriched": true
+    },
+    {
+      "id": "shadcn/collapsible",
+      "name": "collapsible",
+      "title": "collapsible",
+      "library": "shadcn",
+      "category": "unclassified",
+      "purpose": "collapsible \u2014 auto-indexed from the shadcn/ui registry; enrich metadata before first use.",
+      "capabilities": [
+        "accordion",
+        "layout"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "expandable metadata",
+        "advanced filter sections",
+        "progressive disclosure in forms"
+      ],
+      "avoid_for": [
+        "hiding primary content"
+      ],
+      "visual_intensity": 0,
+      "motion_intensity": 1,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/sidebar",
+        "shadcn/form"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add collapsible",
+      "source": "https://ui.shadcn.com",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "shadcn/direction",
+      "name": "direction",
+      "title": "direction",
+      "library": "shadcn",
+      "category": "unclassified",
+      "purpose": "direction \u2014 auto-indexed from the shadcn/ui registry; enrich metadata before first use.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 0,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add direction",
+      "source": "https://ui.shadcn.com",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/form",
+      "name": "form",
+      "title": "form",
+      "library": "shadcn",
+      "category": "unclassified",
+      "purpose": "form \u2014 auto-indexed from the shadcn/ui registry; enrich metadata before first use.",
+      "capabilities": [
+        "form",
+        "form-validation"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "all application forms",
+        "settings pages",
+        "validated creation dialogs"
+      ],
+      "avoid_for": [
+        "search inputs (no validation needed)"
+      ],
+      "visual_intensity": 0,
+      "motion_intensity": 0,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/field",
+        "shadcn/input",
+        "shadcn/select",
+        "shadcn/switch"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add form",
+      "source": "https://ui.shadcn.com",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "data_shape": "react-hook-form schema-driven fields",
+      "enriched": true
+    },
+    {
+      "id": "shadcn/hover-card",
+      "name": "hover-card",
+      "title": "hover-card",
+      "library": "shadcn",
+      "category": "unclassified",
+      "purpose": "hover-card \u2014 auto-indexed from the shadcn/ui registry; enrich metadata before first use.",
+      "capabilities": [
+        "popover",
+        "tooltip"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "user/entity previews on hover",
+        "rich metadata peek without navigation"
+      ],
+      "avoid_for": [
+        "touch-primary flows",
+        "critical information"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/avatar",
+        "shadcn/badge"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add hover-card",
+      "source": "https://ui.shadcn.com",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "shadcn/input-group",
+      "name": "input-group",
+      "title": "input-group",
+      "library": "shadcn",
+      "category": "unclassified",
+      "purpose": "input-group \u2014 auto-indexed from the shadcn/ui registry; enrich metadata before first use.",
+      "capabilities": [
+        "input",
+        "form"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "inputs with addons (prefix/suffix, buttons)",
+        "search with hint kbd",
+        "amount fields with currency"
+      ],
+      "avoid_for": [
+        "plain single inputs"
+      ],
+      "visual_intensity": 0,
+      "motion_intensity": 0,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [
+        "button",
+        "input",
+        "textarea"
+      ],
+      "compatible_with": [
+        "shadcn/input",
+        "shadcn/button",
+        "shadcn/kbd"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add input-group",
+      "source": "https://ui.shadcn.com",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "data_shape": "{ value, prefix, suffix, addonAction }",
+      "enriched": true
+    },
+    {
+      "id": "shadcn/input-otp",
+      "name": "input-otp",
+      "title": "input-otp",
+      "library": "shadcn",
+      "category": "unclassified",
+      "purpose": "input-otp \u2014 auto-indexed from the shadcn/ui registry; enrich metadata before first use.",
+      "capabilities": [
+        "input",
+        "form"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "2FA/verification codes",
+        "onboarding verification"
+      ],
+      "avoid_for": [
+        "general numeric inputs"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "input-otp"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/field",
+        "shadcn/button"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add input-otp",
+      "source": "https://ui.shadcn.com",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "shadcn/item",
+      "name": "item",
+      "title": "item",
+      "library": "shadcn",
+      "category": "unclassified",
+      "purpose": "item \u2014 auto-indexed from the shadcn/ui registry; enrich metadata before first use.",
+      "capabilities": [
+        "container",
+        "layout"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "list rows with media + actions",
+        "settings items",
+        "activity rows"
+      ],
+      "avoid_for": [
+        "table data (use table)"
+      ],
+      "visual_intensity": 0,
+      "motion_intensity": 0,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [
+        "separator"
+      ],
+      "compatible_with": [
+        "shadcn/avatar",
+        "shadcn/badge",
+        "shadcn/dropdown-menu"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add item",
+      "source": "https://ui.shadcn.com",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "shadcn/kbd",
+      "name": "kbd",
+      "title": "kbd",
+      "library": "shadcn",
+      "category": "unclassified",
+      "purpose": "kbd \u2014 auto-indexed from the shadcn/ui registry; enrich metadata before first use.",
+      "capabilities": [
+        "keyboard-first",
+        "badge"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "shortcut hints in search/menus/command",
+        "tooltip shortcut display"
+      ],
+      "avoid_for": [
+        "mobile-primary surfaces (no keyboard)"
+      ],
+      "visual_intensity": 0,
+      "motion_intensity": 0,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/command",
+        "shadcn/tooltip",
+        "shadcn/input-group"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add kbd",
+      "source": "https://ui.shadcn.com",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "shadcn/marker",
+      "name": "marker",
+      "title": "marker",
+      "library": "shadcn",
+      "category": "unclassified",
+      "purpose": "marker \u2014 auto-indexed from the shadcn/ui registry; enrich metadata before first use.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 0,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add marker",
+      "source": "https://ui.shadcn.com",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/menubar",
+      "name": "menubar",
+      "title": "menubar",
+      "library": "shadcn",
+      "category": "unclassified",
+      "purpose": "menubar \u2014 auto-indexed from the shadcn/ui registry; enrich metadata before first use.",
+      "capabilities": [
+        "navigation",
+        "dropdown-menu"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "desktop app-style menus",
+        "power-user tools"
+      ],
+      "avoid_for": [
+        "web apps with sidebars"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [
+        "dropdown-menu"
+      ],
+      "compatible_with": [
+        "shadcn/dropdown-menu"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add menubar",
+      "source": "https://ui.shadcn.com",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "shadcn/message",
+      "name": "message",
+      "title": "message",
+      "library": "shadcn",
+      "category": "unclassified",
+      "purpose": "message \u2014 auto-indexed from the shadcn/ui registry; enrich metadata before first use.",
+      "capabilities": [
+        "message",
+        "chat"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "AI/chat message rows",
+        "conversation grouping"
+      ],
+      "avoid_for": [
+        "email clients"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/bubble",
+        "shadcn/avatar",
+        "shadcn/message-scroller"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add message",
+      "source": "https://ui.shadcn.com",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "data_shape": "{ role, content, avatar, timestamp }",
+      "enriched": true
+    },
+    {
+      "id": "shadcn/native-select",
+      "name": "native-select",
+      "title": "native-select",
+      "library": "shadcn",
+      "category": "unclassified",
+      "purpose": "native-select \u2014 auto-indexed from the shadcn/ui registry; enrich metadata before first use.",
+      "capabilities": [
+        "select",
+        "form",
+        "filterable"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "compact toolbar filters",
+        "mobile-friendly selects",
+        "forms where native behavior is preferred"
+      ],
+      "avoid_for": [
+        "rich option rendering (use select/combobox)"
+      ],
+      "visual_intensity": 0,
+      "motion_intensity": 0,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/toolbar patterns",
+        "shadcn/table"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add native-select",
+      "source": "https://ui.shadcn.com",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "shadcn/questionnaire",
+      "name": "questionnaire",
+      "title": "questionnaire",
+      "library": "shadcn",
+      "category": "unclassified",
+      "purpose": "questionnaire \u2014 auto-indexed from the shadcn/ui registry; enrich metadata before first use.",
+      "capabilities": [
+        "form",
+        "onboarding",
+        "checklist"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "onboarding intake flows",
+        "AI preference gathering",
+        "survey steps"
+      ],
+      "avoid_for": [
+        "settings forms",
+        "repeated data entry"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "@shadcn/react"
+      ],
+      "registry_dependencies": [
+        "button"
+      ],
+      "compatible_with": [
+        "shadcn/button",
+        "shadcn/progress"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add questionnaire",
+      "source": "https://ui.shadcn.com",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "data_shape": "{ questions[], answers, step }",
+      "enriched": true
+    },
+    {
+      "id": "shadcn/resizable",
+      "name": "resizable",
+      "title": "resizable",
+      "library": "shadcn",
+      "category": "unclassified",
+      "purpose": "resizable \u2014 auto-indexed from the shadcn/ui registry; enrich metadata before first use.",
+      "capabilities": [
+        "resizable",
+        "layout"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "IDE-like layouts",
+        "detail pages with adjustable rails",
+        "log/detail splits"
+      ],
+      "avoid_for": [
+        "simple 2-column pages (fixed grid suffices)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "react-resizable-panels"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/sidebar",
+        "shadcn/scroll-area"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add resizable",
+      "source": "https://ui.shadcn.com",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "data_shape": "{ panels: [{id, minSize, defaultSize}] }",
+      "enriched": true
+    },
+    {
+      "id": "shadcn/separator",
+      "name": "separator",
+      "title": "separator",
+      "library": "shadcn",
+      "category": "unclassified",
+      "purpose": "separator \u2014 auto-indexed from the shadcn/ui registry; enrich metadata before first use.",
+      "capabilities": [
+        "layout"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "grouping menu items",
+        "sectioning settings",
+        "table-adjacent structure"
+      ],
+      "avoid_for": [
+        "creating card-in-card nesting"
+      ],
+      "visual_intensity": 0,
+      "motion_intensity": 0,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/dropdown-menu",
+        "shadcn/sidebar",
+        "shadcn/card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add separator",
+      "source": "https://ui.shadcn.com",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "shadcn/toast",
+      "name": "toast",
+      "title": "toast",
+      "library": "shadcn",
+      "category": "unclassified",
+      "purpose": "toast \u2014 auto-indexed from the shadcn/ui registry; enrich metadata before first use.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 0,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry_dependencies": [
+        "button"
+      ],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add toast",
+      "source": "https://ui.shadcn.com",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "shadcn/toggle",
+      "name": "toggle",
+      "title": "toggle",
+      "library": "shadcn",
+      "category": "unclassified",
+      "purpose": "toggle \u2014 auto-indexed from the shadcn/ui registry; enrich metadata before first use.",
+      "capabilities": [
+        "action"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "toolbar pressed states",
+        "favorite/star actions",
+        "bold/italic style controls"
+      ],
+      "avoid_for": [
+        "binary settings (use switch)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 0,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/button",
+        "shadcn/tooltip"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add toggle",
+      "source": "https://ui.shadcn.com",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "shadcn/toggle-group",
+      "name": "toggle-group",
+      "title": "toggle-group",
+      "library": "shadcn",
+      "category": "unclassified",
+      "purpose": "toggle-group \u2014 auto-indexed from the shadcn/ui registry; enrich metadata before first use.",
+      "capabilities": [
+        "segmented-control",
+        "action"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "view-mode switchers (table/board/list)",
+        "formatting controls in editors",
+        "density toggles"
+      ],
+      "avoid_for": [
+        "primary navigation",
+        "more than 4 options"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [
+        "toggle"
+      ],
+      "compatible_with": [
+        "shadcn/button",
+        "shadcn/data-table"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add toggle-group",
+      "source": "https://ui.shadcn.com",
+      "registry": "@shadcn",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "data_shape": "{ value, options: [{value, label, icon}] }",
+      "enriched": true
+    }
+  ],
+  "last_refresh": {
+    "date": "2026-09-19",
+    "source": "https://ui.shadcn.com/r/index.json",
+    "added": 24,
+    "refreshed": 0,
+    "deprecated": 0,
+    "manual_untouched": 39
+  }
+}

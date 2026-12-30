@@ -1,0 +1,339 @@
+@import "tailwindcss";
+
+:root {
+  /* Fernly Forest Design System Tokens (light-first, calm sage shell + floating paper cards) */
+  --fy-a: #1d7347;
+  --fy-950: color-mix(in srgb, var(--fy-a) 46%, #000);
+  --fy-800: color-mix(in srgb, var(--fy-a) 76%, #000);
+  --fy-700: var(--fy-a);
+  --fy-600: color-mix(in oklab, var(--fy-a) 86%, #fff);
+  --fy-400: color-mix(in oklab, var(--fy-a) 60%, #fff);
+  --fy-100: color-mix(in oklab, var(--fy-a) 13%, #fff);
+  --fy-faint: #6c756f;
+  --fy-hatch: #8d9a92;
+  --fy-text: var(--fy-800);
+  --fy-mark: var(--fy-700);
+  --fy-strong: var(--fy-950);
+  --fy-line: var(--fy-950);
+  --fy-soft: var(--fy-100);
+  --fy-amber: #b06d0a;
+  --fy-amber-bg: #fdf3e2;
+  --fy-rose: #c23b3b;
+  --fy-rose-bg: #fdeceb;
+  --fy-deep: color-mix(in srgb, var(--fy-950) 55%, #000);
+  --fy-swirl: color-mix(in srgb, var(--fy-400) 22%, transparent);
+  --fy-shadow: 0 1px 2px rgb(19 26 21 / 0.04), 0 4px 12px -6px rgb(19 26 21 / 0.08);
+  --fy-shadow-hover: 0 2px 4px rgb(19 26 21 / 0.06), 0 8px 20px -8px rgb(19 26 21 / 0.14);
+  --fy-pop: 0 0 0 1px var(--border), 0 20px 44px -16px rgb(19 26 21 / 0.28);
+
+  /* Mapped portal semantic tokens */
+  --background: #e9ebe9;
+  --surface: #fdfdfc;
+  --surface-elevated: #f5f6f5;
+  --surface-hover: #eef1ee;
+  --surface-active: #e4e8e5;
+  --surface-selected: var(--fy-soft);
+
+  /* Borders */
+  --border: #e3e7e4;
+  --border-strong: #cdd4cf;
+  --border-subtle: #ebefec;
+
+  /* Text */
+  --text-primary: #131a15;
+  --text-secondary: #646d67;
+  --text-muted: #6c756f;
+  --text-disabled: #9ba49e;
+  --text-on-accent: #f2f8f4;
+
+  /* Primary Brand Accent (Fernly Forest) */
+  --accent: var(--fy-700);
+  --accent-hover: var(--fy-600);
+  --accent-active: var(--fy-950);
+  --accent-text: var(--fy-text);
+  --accent-subtle: var(--fy-soft);
+  --focus-ring: 0 0 0 3px var(--surface), 0 0 0 5px var(--fy-600);
+
+  /* Semantic Status (Fernly calibrated) */
+  --success: var(--fy-700);
+  --success-subtle: var(--fy-soft);
+  --success-text: var(--fy-text);
+  --warning: var(--fy-amber);
+  --warning-subtle: var(--fy-amber-bg);
+  --warning-text: var(--fy-amber);
+  --danger: var(--fy-rose);
+  --danger-subtle: var(--fy-rose-bg);
+  --danger-text: var(--fy-rose);
+  --info: var(--fy-700);
+  --info-subtle: var(--fy-soft);
+  --info-text: var(--fy-text);
+
+  /* Charts */
+  --chart-1: #1d7347;
+  --chart-2: #2f9e66;
+  --chart-3: #b06d0a;
+  --chart-4: #c23b3b;
+  --chart-5: #646d67;
+  --chart-grid: #e8ece9;
+  --chart-axis: #6c756f;
+
+  /* Crisp Rectangular Card Geometry */
+  --radius-control: 2px;
+  --radius-card: 0px;
+  --radius-overlay: 2px;
+  --radius-badge: 2px;
+
+  /* Elevation */
+  --shadow-card: var(--fy-shadow);
+  --shadow-card-hover: var(--fy-shadow-hover);
+  --shadow-overlay: var(--fy-pop);
+
+  /* Compact layout dimensions */
+  --row-height: 40px;
+  --control-height: 36px;
+  --sidebar-width: 228px;
+  --sidebar-rail-width: 64px;
+  --header-height: 56px;
+}
+
+[data-theme="dark"] {
+  --background: #0a0e0b;
+  --surface: #172019;
+  --surface-elevated: #111712;
+  --surface-hover: #1e2921;
+  --surface-active: #253328;
+  --surface-selected: color-mix(in oklab, var(--fy-a) 24%, #172019);
+
+  --border: #243029;
+  --border-strong: #324238;
+  --border-subtle: #1e2822;
+
+  --text-primary: #e7eee9;
+  --text-secondary: #9ba69f;
+  --text-muted: #8d9891;
+  --text-disabled: #556159;
+  --text-on-accent: #f2f8f4;
+
+  --fy-faint: #8d9891;
+  --fy-hatch: #5f6d65;
+  --fy-text: var(--fy-400);
+  --fy-mark: var(--fy-400);
+  --fy-strong: color-mix(in oklab, var(--fy-400) 38%, #eef4f0);
+  --fy-line: color-mix(in oklab, var(--fy-400) 60%, transparent);
+  --fy-soft: color-mix(in oklab, var(--fy-a) 24%, #172019);
+  --fy-amber: #f0b45a;
+  --fy-amber-bg: rgb(240 180 90 / 0.12);
+  --fy-rose: #f39191;
+  --fy-rose-bg: rgb(243 145 145 / 0.12);
+  --fy-shadow: 0 1px 2px rgb(0 0 0 / 0.30), 0 14px 30px -16px rgb(0 0 0 / 0.70);
+  --fy-shadow-hover: 0 4px 12px rgb(0 0 0 / 0.40), 0 20px 38px -16px rgb(0 0 0 / 0.80);
+  --fy-pop: 0 0 0 1px var(--border), 0 24px 60px -20px rgb(0 0 0 / 0.80);
+
+  --accent: var(--fy-700);
+  --accent-hover: var(--fy-600);
+  --accent-active: var(--fy-800);
+  --accent-text: var(--fy-400);
+  --accent-subtle: var(--fy-soft);
+  --focus-ring: 0 0 0 3px var(--surface), 0 0 0 5px var(--fy-400);
+
+  --success: var(--fy-400);
+  --success-subtle: var(--fy-soft);
+  --success-text: var(--fy-400);
+  --warning: var(--fy-amber);
+  --warning-subtle: var(--fy-amber-bg);
+  --warning-text: var(--fy-amber);
+  --danger: var(--fy-rose);
+  --danger-subtle: var(--fy-rose-bg);
+  --danger-text: var(--fy-rose);
+  --info: var(--fy-400);
+  --info-subtle: var(--fy-soft);
+  --info-text: var(--fy-400);
+
+  --chart-1: #52b788;
+  --chart-2: #74c69d;
+  --chart-3: #f0b45a;
+  --chart-4: #f39191;
+  --chart-5: #9ba69f;
+  --chart-grid: #1f2a23;
+  --chart-axis: #8d9891;
+
+  --shadow-card: var(--fy-shadow);
+  --shadow-card-hover: var(--fy-shadow-hover);
+  --shadow-overlay: var(--fy-pop);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-active: var(--surface-active);
+  --color-surface-selected: var(--surface-selected);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-border-subtle: var(--border-subtle);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-disabled: var(--text-disabled);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-text);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-success: var(--success);
+  --color-success-subtle: var(--success-subtle);
+  --color-success-text: var(--success-text);
+  --color-warning: var(--warning);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-warning-text: var(--warning-text);
+  --color-danger: var(--danger);
+  --color-danger-subtle: var(--danger-subtle);
+  --color-danger-text: var(--danger-text);
+  --color-info: var(--info);
+  --color-info-subtle: var(--info-subtle);
+  --color-info-text: var(--info-text);
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14.28px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@layer base {
+  h1 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+  }
+  table,
+  td {
+    font-family: var(--font-sans);
+  }
+  th {
+    font-family: var(--font-sans);
+    font-weight: 600;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Fernly signature card & button surfaces */
+.fy-primary {
+  color: #f2f8f4;
+  background: linear-gradient(180deg, var(--fy-700), var(--fy-950));
+}
+.fy-primary:hover {
+  background: linear-gradient(180deg, var(--fy-600), var(--fy-800));
+}
+.fy-ghost {
+  color: var(--text-primary);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1.5px var(--fy-line);
+}
+.fy-ghost:hover {
+  background: var(--fy-soft);
+}
+.fy-chip {
+  box-shadow: inset 0 0 0 1.5px var(--fy-line);
+}
+.fy-chip:hover {
+  background: var(--fy-soft);
+}
+.fy-hero {
+  color: #f1f8f3;
+  background: linear-gradient(135deg, var(--fy-800) 0%, var(--fy-950) 100%);
+  box-shadow: 0 14px 30px -16px color-mix(in srgb, var(--fy-950) 70%, transparent);
+}
+.fy-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    90% 80% at 100% 100%,
+    color-mix(in srgb, var(--fy-400) 28%, transparent),
+    transparent 60%
+  );
+}
+.fy-swirl {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #eef6f1;
+  background: var(--fy-deep);
+}
+.fy-swirl::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  z-index: -1;
+  background:
+    repeating-radial-gradient(circle at 78% 70%, transparent 0 14px, var(--fy-swirl) 15px 16px),
+    radial-gradient(70% 60% at 85% 85%, var(--fy-700), transparent 70%),
+    radial-gradient(60% 50% at 10% 0%, var(--fy-950), transparent 70%);
+}
+.fy-hatch {
+  background: repeating-linear-gradient(-45deg, var(--fy-hatch) 0 2.4px, transparent 2.4px 8px);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--fy-hatch) 35%, transparent);
+}
+
+@keyframes liveRowFlash {
+  0% {
+    background-color: var(--fy-soft);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.animate-live-row {
+  animation: liveRowFlash 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--fy-hatch) 55%, transparent);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-live-row {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

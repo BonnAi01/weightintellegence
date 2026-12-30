@@ -1,0 +1,61 @@
+{
+  "slug": "aceternity",
+  "name": "Aceternity UI",
+  "namespace": "@aceternity",
+  "role": "visual-enhancement",
+  "homepage": "https://ui.aceternity.com",
+  "repository": null,
+  "documentation": "https://ui.aceternity.com/docs",
+  "registry": {
+    "type": "namespaced-shadcn",
+    "item_url_template": "https://ui.aceternity.com/registry/{name}.json",
+    "catalog_url": "https://ui.aceternity.com/api/components",
+    "directory_listed": true,
+    "note": "Verified in the official shadcn registry directory (https://ui.shadcn.com/r/registries.json). Some Pro blocks/templates are paid and are not distributed through the free registry."
+  },
+  "mcp": {
+    "supported": true,
+    "endpoint": null,
+    "tools": ["search_items_in_registries", "list_items_in_registries"],
+    "setup": "Configure @aceternity in components.json, then use the shadcn MCP server (npx shadcn@latest mcp init)"
+  },
+  "framework": ["react", "nextjs"],
+  "styling": ["tailwind-css-v4", "motion"],
+  "peer_dependencies": ["motion", "clsx", "tailwind-merge"],
+  "license": "Free-tier components (see site terms); Pro blocks/templates are paid — keep metadata only, never mirror Pro source",
+  "component_categories": ["hero", "backgrounds", "cards", "text-effects", "navigation", "utility", "blocks"],
+  "visual_style": "High-impact effects: gradients, spotlights, 3D, shaders, scroll reveals",
+  "density": ["default", "comfortable"],
+  "motion_level": 4,
+  "accessibility": "Effect components are not primarily engineered as a11y primitives; verify contrast, reduced-motion behavior and keyboard paths when adapting. Prefer shadcn primitives for interactive controls.",
+  "best_for": ["landing pages", "onboarding surfaces", "empty-state upsell moments", "AI product hero and login screens", "premium-feeling accents in otherwise restrained apps"],
+  "avoid_for": ["dense data tables", "CRM/ops list pages", "any surface where scanning speed beats delight", "marketing pastiche inside enterprise tools"],
+  "installation": {
+    "method": "cli",
+    "command": "npx shadcn@latest add @aceternity/<component>",
+    "notes": "Requires the @aceternity registry entry in components.json. Each component page includes its exact install command."
+  },
+  "retrieval": {
+    "method": "registry-cli-or-mcp",
+    "search": "npx shadcn@latest search @aceternity -q \"<query>\"",
+    "view": "npx shadcn@latest view @aceternity/<component>",
+    "raw_source": null,
+    "docs": "https://ui.aceternity.com/llms.txt"
+  },
+  "refresh": {
+    "source": "registry-index",
+    "index_url": "https://ui.aceternity.com/api/components",
+    "items_path": "components",
+    "item_name_field": "name",
+    "item_title_field": "title",
+    "item_description_field": "description"
+  },
+  "verified": {
+    "date": "2026-09-19",
+    "sources": [
+      "https://ui.shadcn.com/r/registries.json",
+      "https://ui.aceternity.com/llms.txt",
+      "https://ui.aceternity.com/docs/cli"
+    ]
+  }
+}

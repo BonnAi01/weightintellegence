@@ -1,0 +1,75 @@
+{
+  "description": "The six product scenarios used to regression-test component intelligence. Each runs the selector against a fixture project and asserts the project-first, budget and retrieval behaviors.",
+  "scenarios": [
+    {
+      "id": "crm",
+      "name": "CRM dashboard",
+      "requirement": "compact CRM data table with owner, pipeline value and probability",
+      "context": "dense-enterprise",
+      "project": "next-shadcn-app",
+      "expect": {
+        "action": "reuse",
+        "top_id": "project/DataTable",
+        "top_max_visual_intensity": 2
+      }
+    },
+    {
+      "id": "ai-agent",
+      "name": "AI agent dashboard",
+      "requirement": "agent execution timeline with tool call results and streaming output",
+      "context": "ai-product",
+      "project": "next-shadcn-app",
+      "expect": {
+        "candidate_present": "beui/agent-activity",
+        "top_max_visual_intensity": 3
+      }
+    },
+    {
+      "id": "financial",
+      "name": "Financial analytics dashboard",
+      "requirement": "financial kpi card with trend and comparison period",
+      "context": "dense-enterprise",
+      "project": "next-shadcn-app",
+      "expect": {
+        "action": "reuse",
+        "candidate_capability": "chart",
+        "top_max_visual_intensity": 2
+      }
+    },
+    {
+      "id": "operations",
+      "name": "Operations/admin dashboard",
+      "requirement": "filterable operations table with bulk actions and pagination",
+      "context": "dense-enterprise",
+      "project": "next-shadcn-app",
+      "expect": {
+        "action": "reuse",
+        "top_id": "project/DataTable",
+        "top_max_visual_intensity": 2
+      }
+    },
+    {
+      "id": "settings",
+      "name": "Settings application",
+      "requirement": "settings form with validation, helper text and save states",
+      "context": "default-saas",
+      "project": "next-shadcn-app",
+      "expect": {
+        "candidate_present": "shadcn/field",
+        "top_max_visual_intensity": 2
+      }
+    },
+    {
+      "id": "data-table",
+      "name": "Data-heavy table",
+      "requirement": "virtualized data table for 10k rows with row selection",
+      "context": "dense-enterprise",
+      "project": "next-shadcn-app",
+      "expect": {
+        "action": "reuse",
+        "candidate_present": "beui/table",
+        "top_max_visual_intensity": 2
+      }
+    }
+  ]
+}

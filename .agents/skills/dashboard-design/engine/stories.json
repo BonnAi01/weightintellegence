@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "description": "Information stories: the order in which a surface should answer questions. Used by prompt_expander.py / blueprint_engine.py to order regions so the composition tells a story instead of stacking widgets.",
+  "pattern_stories": {
+    "analytics-overview": ["what happened", "how much", "trend over time", "why (breakdown)", "detail rows"],
+    "kpi-grid": ["what matters most", "comparison vs period", "delta", "supporting breakdown"],
+    "entity-list": ["what records matter", "current state/status", "what needs attention", "detail on selection", "activity"],
+    "entity-detail": ["what is this", "current state", "key facts", "history", "actions"],
+    "monitoring": ["is the system healthy", "what is broken", "severity", "history", "action"],
+    "agent-console": ["are agents healthy", "how many runs", "errors/cost/latency", "selected run", "execution details"],
+    "portfolio-overview": ["current balance", "change", "allocation", "positions", "activity"],
+    "wallet-dashboard": ["which wallet/network", "balance", "tokens", "actions", "activity"],
+    "token-overview": ["price and change", "market stats", "chart", "holders", "transactions"],
+    "swap-interface": ["input amount", "output quote", "route and fees", "signature", "confirmation"],
+    "trading-terminal": ["asset and price", "chart structure", "order book", "ticket", "positions"],
+    "transaction-monitor": ["pending and network status", "transaction list", "status transitions", "receipt detail", "timeline"],
+    "blockchain-explorer": ["search", "what was found", "activity tabs", "entity detail", "related entities"],
+    "timeline": ["what happened first", "sequence", "state at each step", "current state", "next action"],
+    "activity-feed": ["what changed", "who did it", "when", "context", "follow-up action"],
+    "logs": ["is there an error", "when did it start", "what changed", "trace context", "action"],
+    "billing": ["what plan am I on", "what do I owe/use", "history", "payment method", "cancel/downgrade"],
+    "settings": ["what can I change", "current values", "save pattern", "permissions", "danger zone"],
+    "project-board": ["what is the state of work", "what is blocked", "what is in progress", "detail of a task", "activity"],
+    "filterable-table": ["what does the data look like", "which filters matter", "what stands out", "row detail", "bulk action"],
+    "kanban": ["what is in each stage", "what is blocked", "what moved recently", "card detail", "stage action"],
+    "pipeline": ["what is the value in each stage", "what is stalling", "what changed", "deal detail", "next action"],
+    "command-interface": ["what am I looking for", "what matches", "what can I do with it", "context", "recent actions"],
+    "search": ["what was searched", "what matched", "why it matched", "result detail", "refine the query"],
+    "file-manager": ["where am I in the tree", "what is here", "what changed recently", "file preview", "organize or share"],
+    "notification-center": ["what needs me", "what happened", "when", "source context", "action"],
+    "audit-log": ["who did what", "when", "on what target", "policy context", "export"],
+    "user-management": ["who has access", "what role", "what changed", "audit trail", "invite/remove"]
+  },
+  "domain_stories": {
+    "crypto": ["current balance", "change", "allocation", "positions", "activity"],
+    "financial": ["position", "movement", "variance", "drivers", "transactions"],
+    "analytics": ["what happened", "how much", "trend", "why", "detail"],
+    "ai": ["health", "volume", "cost/latency", "selected run", "trace"],
+    "operations": ["health", "incidents", "severity", "history", "action"],
+    "crm": ["accounts that matter", "pipeline", "attention", "detail", "activity"],
+    "project": ["state of work", "blockers", "progress", "detail", "activity"],
+    "developer": ["shipped", "broken", "review", "history", "action"]
+  },
+  "rules": [
+    "The first two story steps must be visible without scrolling on desktop.",
+    "Each later step may collapse (rail, tab, drawer) but must not disappear.",
+    "Never place a detail table before the metric it explains.",
+    "Comparison periods come before breakdowns; breakdowns come before raw rows.",
+    "A story step with no data renders an explained empty state, not a hidden section."
+  ]
+}

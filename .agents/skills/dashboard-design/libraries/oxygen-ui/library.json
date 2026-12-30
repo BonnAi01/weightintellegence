@@ -1,0 +1,72 @@
+{
+  "slug": "oxygen-ui",
+  "name": "Oxygen UI",
+  "namespace": null,
+  "role": "web3-solana-product-layer",
+  "domain": "solana-web3-crypto-trading-fintech",
+  "homepage": "https://www.oxygenui.xyz",
+  "repository": "https://github.com/Subhan-code/oxygen-ui-solana",
+  "documentation": "https://www.oxygenui.xyz/docs/installation",
+  "registry": {
+    "type": "url-registry",
+    "item_url_template": "https://www.oxygenui.xyz/r/{name}.json",
+    "catalog_url": "https://www.oxygenui.xyz/r/registry.json",
+    "directory_listed": false,
+    "note": "Install identifiers are ambiguous across official sources (verified 2026-09-19). The README shows `npx shadcn@latest add Subhan-code/oxygen_ui/{name}` (repo oxygen_ui does not exist), the docs page shows `npx shadcn add oxygen/{name}` (no oxygen namespace is defined in the upstream components.json), and the live registry resolves via its item URL and via `Subhan-code/oxygen-ui-solana/{name}`. Live shadcn CLI validation: URL method and owner/repo method both returned the item JSON; both shorthand forms failed. The catalog uses the proven URL method. Not listed in ui.shadcn.com/r/registries.json."
+  },
+  "mcp": {
+    "supported": false,
+    "endpoint": null,
+    "tools": [],
+    "setup": null
+  },
+  "framework": ["react", "nextjs"],
+  "styling": ["tailwind-css", "motion", "shadcn-compatible"],
+  "peer_dependencies": ["motion", "lucide-react", "tailwindcss", "clsx", "tailwind-merge"],
+  "license": "NOASSERTION — no LICENSE file, no license field in the upstream package.json, and an empty GitHub license API response at verification time (2026-09-19). Verify with the maintainer before commercial redistribution; treat as all-rights-reserved until clarified.",
+  "component_categories": ["account-identity", "tokens-assets", "swap-trading", "charts-metrics-portfolio", "transactions-activity", "status-feedback-network", "core-primitives", "compositions", "overlays", "navigation"],
+  "enrichment_policy": "selective",
+  "visual_style": "Glassmorphic, Solana-native product components: wallet and account identity, SPL token / NFT displays, swap and trading execution, portfolio analytics, transaction status and activity, and animated numeric primitives. Tailwind + shadcn-compatible, motion-animated, light and dark friendly.",
+  "density": ["default", "comfortable"],
+  "motion_level": 3,
+  "accessibility": "Mixed per item. Numeric motion primitives (Digit Swap, Spinning Counter), status feedback and network states should be verified for keyboard paths and reduced-motion during adaptation; glass surfaces need contrast checks against the product's tokens.",
+  "best_for": ["Solana / web3 dApps and wallets", "crypto portfolio and wallet dashboards", "swap and trading interfaces", "token, NFT and asset displays", "transaction status, receipts and activity", "portfolio analytics and allocation", "crypto checkout and subscription surfaces"],
+  "avoid_for": ["CRM, healthcare, HR, generic admin, project management, support desks", "non-web3 analytics products", "products with no wallet/token/chain semantics", "using a domain component as a generic primitive when project or shadcn components already exist"],
+  "installation": {
+    "method": "url-registry",
+    "command": "npx shadcn@latest add https://www.oxygenui.xyz/r/<item>.json",
+    "notes": "Proven by live CLI validation on 2026-09-19. Alternative verified identifier: npx shadcn@latest add Subhan-code/oxygen-ui-solana/<item>. Preview with `npx shadcn@latest view <identifier>` first. Per-item dependencies (motion, @number-flow/react, @visx/*, lightweight-charts, recharts, qrcode, thesvg, @squircle-js/react, radix packages, cmdk, vaul, sonner) are listed in each registry item."
+  },
+  "retrieval": {
+    "method": "registry-url + item-json",
+    "search": "fetch https://www.oxygenui.xyz/r/registry.json (73 entries: 72 registry:ui + 1 registry:lib) or browse https://www.oxygenui.xyz/components",
+    "view": "npx shadcn@latest view https://www.oxygenui.xyz/r/<name>.json",
+    "raw_source": "https://github.com/Subhan-code/oxygen-ui-solana/blob/main/components/ui/<name>.tsx",
+    "docs": "https://www.oxygenui.xyz/docs/installation"
+  },
+  "refresh": {
+    "source": "registry-index",
+    "index_url": "https://www.oxygenui.xyz/r/registry.json",
+    "items_path": "items",
+    "item_name_field": "name",
+    "item_title_field": "title",
+    "item_description_field": "description",
+    "item_type_field": "type",
+    "item_type_filter": "^registry:ui$",
+    "notes": "The index carries 73 entries: 72 registry:ui items plus one `utils` registry:lib helper, which the type filter excludes. The /components page (58 listed) and the registry (72 distributed) diverge: 26 page-listed names (e.g. account-card, balance-display, slippage-selector) return 404 at /r/<name>.json and are not yet distributable, while 40 registry items are not on the page listing. Trust the registry for distribution."
+  },
+  "verified": {
+    "date": "2026-09-19",
+    "sources": [
+      "https://www.oxygenui.xyz/components",
+      "https://www.oxygenui.xyz/docs/installation",
+      "https://www.oxygenui.xyz/r/registry.json",
+      "https://www.oxygenui.xyz/r/solana-wallet-card.json",
+      "https://github.com/Subhan-code/oxygen-ui-solana",
+      "https://raw.githubusercontent.com/Subhan-code/oxygen-ui-solana/main/registry.json",
+      "https://raw.githubusercontent.com/Subhan-code/oxygen-ui-solana/main/components.json",
+      "https://raw.githubusercontent.com/Subhan-code/oxygen-ui-solana/main/package.json",
+      "shadcn CLI view validation (URL, owner/repo, shorthand forms)"
+    ]
+  }
+}

@@ -1,0 +1,987 @@
+{
+  "library": "beautiful-ui",
+  "updated": "2026-09-19",
+  "generator": "manual-curation@1",
+  "items": [
+    {
+      "id": "beautiful-ui/prompt-bar",
+      "name": "prompt-bar",
+      "title": "Prompt Bar",
+      "library": "beautiful-ui",
+      "category": "ai-primitives",
+      "purpose": "Agent prompt input bar for AI-native product surfaces.",
+      "capabilities": [
+        "prompt-input",
+        "chat",
+        "form"
+      ],
+      "best_for": [
+        "AI product home and assistant surfaces"
+      ],
+      "avoid_for": [
+        "comment boxes"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 1,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Verify labels and keyboard submission in source.",
+      "dependencies": [],
+      "install": "npx shadcn@latest add https://www.beautifului.dev/r/prompt-bar.json",
+      "source": "https://www.beautifului.dev",
+      "registry": "https://www.beautifului.dev/r/{name}.json",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beautiful-ui/chat-composer",
+      "name": "chat-composer",
+      "title": "Chat Composer",
+      "library": "beautiful-ui",
+      "category": "ai-primitives",
+      "purpose": "Conversation composer for chat workspaces.",
+      "capabilities": [
+        "chat",
+        "prompt-input",
+        "form"
+      ],
+      "best_for": [
+        "support/agent chat products"
+      ],
+      "avoid_for": [
+        "non-conversational forms"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Ensure Enter/Shift+Enter behavior and labels.",
+      "dependencies": [],
+      "install": "npx shadcn@latest add https://www.beautifului.dev/r/chat-composer.json",
+      "source": "https://www.beautifului.dev",
+      "registry": "https://www.beautifului.dev/r/{name}.json",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beautiful-ui/thinking-state",
+      "name": "thinking-state",
+      "title": "Thinking State",
+      "library": "beautiful-ui",
+      "category": "ai-primitives",
+      "purpose": "Reasoning/thinking indicator for agents between prompt and answer.",
+      "capabilities": [
+        "loading",
+        "streaming",
+        "agent-activity"
+      ],
+      "best_for": [
+        "AI assistants during inference waits"
+      ],
+      "avoid_for": [
+        "generic page loading"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Announce status politely; avoid indefinite silent motion.",
+      "dependencies": [],
+      "install": "npx shadcn@latest add https://www.beautifului.dev/r/thinking-state.json",
+      "source": "https://www.beautifului.dev",
+      "registry": "https://www.beautifului.dev/r/{name}.json",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beautiful-ui/stream-text",
+      "name": "stream-text",
+      "title": "StreamText",
+      "library": "beautiful-ui",
+      "category": "ai-primitives",
+      "purpose": "Streaming text primitive for token-by-token output.",
+      "capabilities": [
+        "streaming",
+        "text-animation"
+      ],
+      "best_for": [
+        "LLM responses",
+        "live generation previews"
+      ],
+      "avoid_for": [
+        "static documents"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Screen readers should receive complete text; visual streaming only.",
+      "dependencies": [],
+      "install": "npx shadcn@latest add https://www.beautifului.dev/r/stream-text.json",
+      "source": "https://www.beautifului.dev",
+      "registry": "https://www.beautifului.dev/r/{name}.json",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beautiful-ui/loading-state",
+      "name": "loading-state",
+      "title": "Loading State",
+      "library": "beautiful-ui",
+      "category": "ai-primitives",
+      "purpose": "Loading state designed for AI workflows.",
+      "capabilities": [
+        "loading",
+        "skeleton"
+      ],
+      "best_for": [
+        "agent run initialization"
+      ],
+      "avoid_for": [
+        "table first-load (use skeletons matching layout)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "aria-busy on the region; explain what is loading.",
+      "dependencies": [],
+      "install": "npx shadcn@latest add https://www.beautifului.dev/r/loading-state.json",
+      "source": "https://www.beautifului.dev",
+      "registry": "https://www.beautifului.dev/r/{name}.json",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beautiful-ui/tool-chips",
+      "name": "tool-chips",
+      "title": "Tool Chips",
+      "library": "beautiful-ui",
+      "category": "agent-ux",
+      "purpose": "Compact chips representing tools used or available during agent runs.",
+      "capabilities": [
+        "tool-call",
+        "badge"
+      ],
+      "best_for": [
+        "agent transcripts",
+        "tool availability displays"
+      ],
+      "avoid_for": [
+        "status colors budget: keep neutral unless truly status"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Icon+text, not icon-only; tooltip for details.",
+      "dependencies": [],
+      "install": "npx shadcn@latest add https://www.beautifului.dev/r/tool-chips.json",
+      "source": "https://www.beautifului.dev",
+      "registry": "https://www.beautifului.dev/r/{name}.json",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beautiful-ui/task-rows",
+      "name": "task-rows",
+      "title": "Task Rows",
+      "library": "beautiful-ui",
+      "category": "agent-ux",
+      "purpose": "Rows for agent task plans with status and progress.",
+      "capabilities": [
+        "checklist",
+        "agent-activity",
+        "progress"
+      ],
+      "best_for": [
+        "agent plan visualization",
+        "run step lists"
+      ],
+      "avoid_for": [
+        "human todo lists needing full editing"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Status as text/icon; announce step transitions.",
+      "dependencies": [],
+      "install": "npx shadcn@latest add https://www.beautifului.dev/r/task-rows.json",
+      "source": "https://www.beautifului.dev",
+      "registry": "https://www.beautifului.dev/r/{name}.json",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beautiful-ui/approval-card",
+      "name": "approval-card",
+      "title": "Approval Card",
+      "library": "beautiful-ui",
+      "category": "workflow",
+      "purpose": "Card for approvals and permission decisions in AI workflows.",
+      "capabilities": [
+        "approval",
+        "action"
+      ],
+      "best_for": [
+        "human-in-the-loop AI flows",
+        "review queues"
+      ],
+      "avoid_for": [
+        "generic confirm dialogs"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 1,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Explicit outcome state; keyboard-operable decisions.",
+      "dependencies": [],
+      "install": "npx shadcn@latest add https://www.beautifului.dev/r/approval-card.json",
+      "source": "https://www.beautifului.dev",
+      "registry": "https://www.beautifului.dev/r/{name}.json",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beautiful-ui/recommendation-card",
+      "name": "recommendation-card",
+      "title": "Recommendation Card",
+      "library": "beautiful-ui",
+      "category": "workflow",
+      "purpose": "Card presenting AI recommendations with actions.",
+      "capabilities": [
+        "container",
+        "action",
+        "kpi"
+      ],
+      "best_for": [
+        "AI insight surfaces",
+        "next-best-action panels"
+      ],
+      "avoid_for": [
+        "replacing metric cards with decoration"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 1,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Actions must be real buttons; recommendation text readable at 13px+.",
+      "dependencies": [],
+      "install": "npx shadcn@latest add https://www.beautifului.dev/r/recommendation-card.json",
+      "source": "https://www.beautifului.dev",
+      "registry": "https://www.beautifului.dev/r/{name}.json",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beautiful-ui/insight-cards",
+      "name": "insight-cards",
+      "title": "Insight Cards",
+      "library": "beautiful-ui",
+      "category": "data",
+      "purpose": "Insight cards with chart content for AI/analytics summaries.",
+      "capabilities": [
+        "kpi",
+        "metric-card",
+        "chart",
+        "container"
+      ],
+      "best_for": [
+        "AI-generated insights",
+        "analytics summaries"
+      ],
+      "avoid_for": [
+        "dense KPI rows (plain metric cards scan faster)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 1,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Charts need textual values; not color-only.",
+      "dependencies": [],
+      "install": "npx shadcn@latest add https://www.beautifului.dev/r/insight-cards.json",
+      "source": "https://www.beautifului.dev",
+      "registry": "https://www.beautifului.dev/r/{name}.json",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beautiful-ui/records-table",
+      "name": "records-table",
+      "title": "Records Table",
+      "library": "beautiful-ui",
+      "category": "data",
+      "purpose": "Records table primitive tuned for AI-tool data.",
+      "capabilities": [
+        "data-table",
+        "sortable"
+      ],
+      "best_for": [
+        "AI operation logs",
+        "run records"
+      ],
+      "avoid_for": [
+        "projects with an existing table abstraction (project-first)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 0,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Follow references/data-tables.md semantics when adapting.",
+      "dependencies": [],
+      "install": "npx shadcn@latest add https://www.beautifului.dev/r/records-table.json",
+      "source": "https://www.beautifului.dev",
+      "registry": "https://www.beautifului.dev/r/{name}.json",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beautiful-ui/filter-table",
+      "name": "filter-table",
+      "title": "Filter Table",
+      "library": "beautiful-ui",
+      "category": "data",
+      "purpose": "Table with integrated filtering controls.",
+      "capabilities": [
+        "data-table",
+        "filterable",
+        "search"
+      ],
+      "best_for": [
+        "AI tool record lists with quick filters"
+      ],
+      "avoid_for": [
+        "large datasets needing virtualization"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Filter controls need labels; announce result counts.",
+      "dependencies": [],
+      "install": "npx shadcn@latest add https://www.beautifului.dev/r/filter-table.json",
+      "source": "https://www.beautifului.dev",
+      "registry": "https://www.beautifului.dev/r/{name}.json",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beautiful-ui/diff-table",
+      "name": "diff-table",
+      "title": "Diff Table",
+      "library": "beautiful-ui",
+      "category": "data",
+      "purpose": "Table rendering diffs between data versions.",
+      "capabilities": [
+        "diff",
+        "data-table"
+      ],
+      "best_for": [
+        "AI change review",
+        "config/version comparison"
+      ],
+      "avoid_for": [
+        "code diffs (use a code diff)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 0,
+      "density": [
+        "compact"
+      ],
+      "responsive": true,
+      "accessibility": "Use +/\u2212 markers alongside color for changes.",
+      "dependencies": [],
+      "install": "npx shadcn@latest add https://www.beautifului.dev/r/diff-table.json",
+      "source": "https://www.beautifului.dev",
+      "registry": "https://www.beautifului.dev/r/{name}.json",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beautiful-ui/sidebar-nav",
+      "name": "sidebar-nav",
+      "title": "Sidebar Nav",
+      "library": "beautiful-ui",
+      "category": "navigation",
+      "purpose": "Sidebar navigation for AI workspaces (folders, chats, tools).",
+      "capabilities": [
+        "sidebar",
+        "navigation"
+      ],
+      "best_for": [
+        "AI app shells",
+        "assistant workspaces"
+      ],
+      "avoid_for": [
+        "replacing an established app shell"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "nav landmark, aria-current, keyboard order.",
+      "dependencies": [],
+      "install": "npx shadcn@latest add https://www.beautifului.dev/r/sidebar-nav.json",
+      "source": "https://www.beautifului.dev",
+      "registry": "https://www.beautifului.dev/r/{name}.json",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beautiful-ui/search",
+      "name": "search",
+      "title": "Search",
+      "library": "beautiful-ui",
+      "category": "navigation",
+      "purpose": "Search surface for AI-native interfaces.",
+      "capabilities": [
+        "search",
+        "global-search"
+      ],
+      "best_for": [
+        "workspace search"
+      ],
+      "avoid_for": [
+        "table toolbar search (keep simple)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Search input labeled; results announce counts.",
+      "dependencies": [],
+      "install": "npx shadcn@latest add https://www.beautifului.dev/r/search.json",
+      "source": "https://www.beautifului.dev",
+      "registry": "https://www.beautifului.dev/r/{name}.json",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beautiful-ui/flowchart",
+      "name": "flowchart",
+      "title": "Flowchart",
+      "library": "beautiful-ui",
+      "category": "data",
+      "purpose": "Flowchart component for process and pipeline visualization.",
+      "capabilities": [
+        "flowchart",
+        "map"
+      ],
+      "best_for": [
+        "agent pipelines",
+        "workflow builders",
+        "process docs"
+      ],
+      "avoid_for": [
+        "org charts (different semantics)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 1,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Provide textual node listing for AT users.",
+      "dependencies": [],
+      "install": "npx shadcn@latest add https://www.beautifului.dev/r/flowchart.json",
+      "source": "https://www.beautifului.dev",
+      "registry": "https://www.beautifului.dev/r/{name}.json",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beautiful-ui/selection-actions",
+      "name": "selection-actions",
+      "title": "Selection Actions",
+      "library": "beautiful-ui",
+      "category": "workflow",
+      "purpose": "Contextual action surface for selected content (text/entities).",
+      "capabilities": [
+        "action",
+        "context-menu",
+        "bulk-actions"
+      ],
+      "best_for": [
+        "AI text interactions",
+        "inline entity actions"
+      ],
+      "avoid_for": [
+        "table bulk bars (compose explicitly)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Must have a keyboard-accessible path; not selection-only.",
+      "dependencies": [],
+      "install": "npx shadcn@latest add https://www.beautifului.dev/r/selection-actions.json",
+      "source": "https://www.beautifului.dev",
+      "registry": "https://www.beautifului.dev/r/{name}.json",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beautiful-ui/entity-chip",
+      "name": "entity-chip",
+      "title": "EntityChip",
+      "library": "beautiful-ui",
+      "category": "ai-primitives",
+      "purpose": "Compact chip representing an entity inside AI content (files, records, people).",
+      "capabilities": [
+        "badge",
+        "avatar"
+      ],
+      "best_for": [
+        "AI citations and references",
+        "inline entity mentions"
+      ],
+      "avoid_for": [
+        "status badges (use semantic badges)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Text label required; chip links are real anchors.",
+      "dependencies": [],
+      "install": "npx shadcn@latest add https://www.beautifului.dev/r/entity-chip.json",
+      "source": "https://www.beautifului.dev",
+      "registry": "https://www.beautifului.dev/r/{name}.json",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beautiful-ui/value-pill",
+      "name": "value-pill",
+      "title": "ValuePill",
+      "library": "beautiful-ui",
+      "category": "ai-primitives",
+      "purpose": "Small pill for values/metrics inline in AI content.",
+      "capabilities": [
+        "badge",
+        "metric-delta"
+      ],
+      "best_for": [
+        "inline metrics in AI summaries"
+      ],
+      "avoid_for": [
+        "KPI cards (use metric cards)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 0,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Tabular numerals; readable contrast.",
+      "dependencies": [],
+      "install": "npx shadcn@latest add https://www.beautifului.dev/r/value-pill.json",
+      "source": "https://www.beautifului.dev",
+      "registry": "https://www.beautifului.dev/r/{name}.json",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beautiful-ui/foundation",
+      "name": "foundation",
+      "title": "Beautiful UI Foundation",
+      "library": "beautiful-ui",
+      "category": "ai-primitives",
+      "purpose": "Registry style item providing the design foundation for the library.",
+      "capabilities": [
+        "container",
+        "layout"
+      ],
+      "best_for": [
+        "inspection of theme structure before adapting components"
+      ],
+      "avoid_for": [
+        "replacing this skill's design-tokens.css",
+        "importing a third-party visual identity into an established product"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 0,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "install": null,
+      "source": "https://www.beautifului.dev",
+      "registry": "https://www.beautifului.dev/r/{name}.json",
+      "lifecycle": "guidance",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beautiful-ui/button",
+      "name": "button",
+      "title": "Button",
+      "library": "beautiful-ui",
+      "category": "unclassified",
+      "purpose": "Button \u2014 auto-indexed from the Beautiful UI registry; enrich metadata before first use.",
+      "capabilities": [
+        "action"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "AI-native product surfaces matching the Beautiful UI family"
+      ],
+      "avoid_for": [
+        "projects already standardized on a foundation button"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "beautiful-ui/prompt-bar"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.beautifului.dev/r/button.json",
+      "source": "https://www.beautifului.dev",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "beautiful-ui/glide-menu",
+      "name": "glide-menu",
+      "title": "GlideMenu",
+      "library": "beautiful-ui",
+      "category": "unclassified",
+      "purpose": "GlideMenu \u2014 auto-indexed from the Beautiful UI registry; enrich metadata before first use.",
+      "capabilities": [
+        "navigation",
+        "tabs"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "compact section navigation with a gliding indicator",
+        "AI workspace switchers"
+      ],
+      "avoid_for": [
+        "primary app navigation with many items"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "beautiful-ui/sidebar-nav"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.beautifului.dev/r/glide-menu.json",
+      "source": "https://www.beautifului.dev",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "beautiful-ui/shimmer",
+      "name": "shimmer",
+      "title": "Shimmer",
+      "library": "beautiful-ui",
+      "category": "unclassified",
+      "purpose": "Shimmer \u2014 auto-indexed from the Beautiful UI registry; enrich metadata before first use.",
+      "capabilities": [
+        "skeleton",
+        "loading",
+        "text-animation"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "AI loading states with status text",
+        "thinking indicators"
+      ],
+      "avoid_for": [
+        "table first-load skeletons (layout-faithful skeletons preferred)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "beautiful-ui/thinking-state",
+        "beautiful-ui/loading-state"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.beautifului.dev/r/shimmer.json",
+      "source": "https://www.beautifului.dev",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "beautiful-ui/streaming-text",
+      "name": "streaming-text",
+      "title": "Streaming Text",
+      "library": "beautiful-ui",
+      "category": "unclassified",
+      "purpose": "Streaming Text \u2014 auto-indexed from the Beautiful UI registry; enrich metadata before first use.",
+      "capabilities": [
+        "streaming",
+        "text-animation",
+        "chat"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "token-by-token AI responses",
+        "live generation previews"
+      ],
+      "avoid_for": [
+        "static content",
+        "anything read repeatedly"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "beautiful-ui/chat-composer",
+        "beui/streaming-response"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.beautifului.dev/r/streaming-text.json",
+      "source": "https://www.beautifului.dev",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "data_shape": "{ stream, done, onComplete }",
+      "enriched": true
+    },
+    {
+      "id": "beautiful-ui/context-cards",
+      "name": "context-cards",
+      "title": "Context Cards",
+      "library": "beautiful-ui",
+      "category": "unclassified",
+      "purpose": "Context Cards \u2014 auto-indexed from the Beautiful UI registry; enrich metadata before first use.",
+      "capabilities": [
+        "container",
+        "file-upload",
+        "message"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "attached context in AI composers (documents, links, snippets)",
+        "prompt context chips"
+      ],
+      "avoid_for": [
+        "general file management"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 1,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "beautiful-ui/prompt-bar"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.beautifului.dev/r/context-cards.json",
+      "source": "https://www.beautifului.dev",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "data_shape": "{ items: [{type, title, source}] }",
+      "enriched": true
+    },
+    {
+      "id": "beautiful-ui/code-block",
+      "name": "code-block",
+      "title": "Code Block",
+      "library": "beautiful-ui",
+      "category": "unclassified",
+      "purpose": "Code Block \u2014 auto-indexed from the Beautiful UI registry; enrich metadata before first use.",
+      "capabilities": [
+        "code-block"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "AI answers containing code",
+        "developer tool panels"
+      ],
+      "avoid_for": [
+        "editable code (use an editor)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "beautiful-ui/streaming-text",
+        "beui/code-block"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.beautifului.dev/r/code-block.json",
+      "source": "https://www.beautifului.dev",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "beautiful-ui/fine-tune-card",
+      "name": "fine-tune-card",
+      "title": "Fine-tune Card",
+      "library": "beautiful-ui",
+      "category": "unclassified",
+      "purpose": "Fine-tune Card \u2014 auto-indexed from the Beautiful UI registry; enrich metadata before first use.",
+      "capabilities": [
+        "container",
+        "form",
+        "kpi"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "model tuning dashboards",
+        "AI experiment configuration"
+      ],
+      "avoid_for": [
+        "generic settings pages"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 1,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "beautiful-ui/insight-cards"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add https://www.beautifului.dev/r/fine-tune-card.json",
+      "source": "https://www.beautifului.dev",
+      "registry": null,
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "data_shape": "{ model, params, metrics, runState }",
+      "enriched": true
+    }
+  ],
+  "last_refresh": {
+    "date": "2026-09-19",
+    "source": "https://www.beautifului.dev/r/registry.json",
+    "added": 7,
+    "refreshed": 0,
+    "deprecated": 0,
+    "manual_untouched": 20
+  }
+}

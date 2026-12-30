@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "description": "Abstract composition patterns. Entries are GENERALIZED observations only - no markup, no brand styling. Patterns with origin 'internal-design-system' are seeds awaiting Watermelon corroboration; harvest upgrades them to 'observed' once at least two independent references support them.",
+  "admission_rules": [
+    "More than one useful example, or exceptional reusable value.",
+    "Product-agnostic enough to reuse across domains.",
+    "Improves information hierarchy and respects accessibility.",
+    "Never encodes brand-specific identity or copied composition.",
+    "No measured pixel values or typography from catalog descriptions."
+  ],
+  "patterns": [
+    {"id": "PRIMARY_ANALYTIC_CONTEXT_RAIL", "pattern": "primary analytic chart + compact context rail", "observation": "One dominant analytic surface explains the page; a narrow rail holds breakdown or context without competing.", "use_when": ["analytics", "finance", "monitoring"], "origin": "internal-design-system", "status": "seed", "corroboration": {"required": 2, "sources": []}},
+    {"id": "WORK_SURFACE_INSPECTOR", "pattern": "work surface + persistent inspector", "observation": "A dense list or table stays the primary surface while selection opens a persistent side inspector instead of a modal.", "use_when": ["records", "logs", "runs", "transactions"], "origin": "internal-design-system", "status": "seed", "corroboration": {"required": 2, "sources": []}},
+    {"id": "COMPACT_METRIC_STRIP", "pattern": "compact metric strip instead of card row", "observation": "A small strip of inline metrics with one promoted value preserves hierarchy without four equal cards.", "use_when": ["analytics", "finance", "saas"], "origin": "internal-design-system", "status": "seed", "corroboration": {"required": 2, "sources": []}},
+    {"id": "SECTION_WITHOUT_CARD_CONTAINER", "pattern": "section without card container", "observation": "Section titles plus dividers separate content better than boxing every block; cards are reserved for movable units.", "use_when": ["settings", "dashboards", "detail"], "origin": "internal-design-system", "status": "seed", "corroboration": {"required": 2, "sources": []}},
+    {"id": "VISUALIZATION_WITH_BREAKDOWN", "pattern": "visualization paired with semantic breakdown", "observation": "A chart is paired with the breakdown that explains it (money in/out, segments) rather than a decorative legend.", "use_when": ["analytics", "finance", "commerce"], "origin": "internal-design-system", "status": "seed", "corroboration": {"required": 2, "sources": []}},
+    {"id": "PAGE_RHYTHM_QUIET_EXPRESSIVE", "pattern": "alternating quiet and expressive page rhythm", "observation": "Large and small sections alternate; expressive regions are followed by quiet ones so hierarchy survives the scroll.", "use_when": ["showcases", "marketing", "onboarding"], "origin": "internal-design-system", "status": "seed", "corroboration": {"required": 2, "sources": []}}
+  ]
+}

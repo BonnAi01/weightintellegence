@@ -1,0 +1,96 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "dashboard-design/inventory.schema.json",
+  "title": "Project UI Inventory",
+  "description": "Output of scripts/project_analyzer.py. Describes the detected stack, design tokens, registries and existing components of the target project.",
+  "type": "object",
+  "required": ["root", "analyzed_at", "framework", "package_manager", "existing_components"],
+  "properties": {
+    "root": {"type": "string"},
+    "analyzed_at": {"type": "string"},
+    "framework": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": {"type": "string", "description": "nextjs | react | vite | remix | astro | vue | nuxt | svelte | sveltekit | angular | unknown"},
+        "version": {"type": ["string", "null"]},
+        "router": {"type": ["string", "null"], "description": "app-router | pages-router | react-router | tanstack-router | file-based | null"}
+      }
+    },
+    "package_manager": {"type": "string", "enum": ["npm", "pnpm", "yarn", "bun", "unknown"]},
+    "typescript": {"type": "boolean"},
+    "styling": {
+      "type": "object",
+      "properties": {
+        "tailwind": {
+          "type": ["object", "null"],
+          "properties": {
+            "version": {"type": ["string", "null"]},
+            "config": {"type": ["string", "null"]},
+            "css": {"type": ["string", "null"]}
+          }
+        },
+        "others": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "ui_system": {"type": "array", "items": {"type": "string"}, "description": "shadcn, radix, base-ui, mui, chakra, antd, mantine, heroui, ..."},
+    "icons": {"type": "array", "items": {"type": "string"}},
+    "charts": {"type": "array", "items": {"type": "string"}},
+    "tables": {"type": "array", "items": {"type": "string"}},
+    "animation": {"type": "array", "items": {"type": "string"}},
+    "state": {"type": "array", "items": {"type": "string"}},
+    "data_fetching": {"type": "array", "items": {"type": "string"}},
+    "theme": {
+      "type": "object",
+      "properties": {
+        "modes": {"type": "array", "items": {"type": "string"}},
+        "mechanism": {"type": "array", "items": {"type": "string"}},
+        "tokens": {
+          "type": "object",
+          "properties": {
+            "files": {"type": "array", "items": {"type": "string"}},
+            "count": {"type": "integer"},
+            "oklch": {"type": "boolean"},
+            "dark_selector": {"type": ["string", "null"]}
+          }
+        }
+      }
+    },
+    "fonts": {
+      "type": "object",
+      "properties": {
+        "detected": {"type": "array", "items": {"type": "string"}},
+        "mechanism": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "shadcn": {"type": ["object", "null"], "description": "Parsed components.json when present"},
+    "registries": {"type": "object", "description": "namespace -> url template from components.json registries"},
+    "mcp": {
+      "type": "object",
+      "properties": {
+        "files": {"type": "array", "items": {"type": "string"}},
+        "shadcn_mcp": {"type": "boolean"}
+      }
+    },
+    "existing_components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "file"],
+        "properties": {
+          "name": {"type": "string"},
+          "file": {"type": "string"},
+          "dir": {"type": "string", "description": "ui for primitives directories, domain otherwise"},
+          "exports": {"type": "array", "items": {"type": "string"}},
+          "lines": {"type": "integer"},
+          "imports": {"type": "array", "items": {"type": "string"}, "description": "External package imports found in the file"},
+          "inferred_capabilities": {"type": "array", "items": {"type": "string"}, "description": "Capabilities inferred from package imports (e.g. @tanstack/react-table -> data-table)"}
+        }
+      }
+    },
+    "component_dirs": {"type": "array", "items": {"type": "string"}},
+    "routes": {"type": "array", "items": {"type": "string"}},
+    "confidence": {"type": "object", "additionalProperties": {"type": "string", "enum": ["high", "medium", "low"]}},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  }
+}

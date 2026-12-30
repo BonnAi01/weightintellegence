@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "description": "Query planning for 21st.dev. Translate screen needs into 2-6 intentional, capability-level searches. Never search for primitives; never search randomly.",
+  "limits": {"min_queries": 2, "max_queries": 6, "max_results_per_query": 12, "shortlist_size": 3, "retrieve_top": 2},
+  "rules": [
+    "Search for capability and use case, not aesthetics: 'execution timeline', not 'cool dashboard'.",
+    "Search at section level first (a whole block), then at component level only if the section query is weak.",
+    "Never search for primitives the project or foundation already provides (button, input, dialog, table, tabs, badge, select, checkbox, tooltip).",
+    "One query per missing capability; do not issue synonyms for the same capability unless the first returns nothing usable.",
+    "Prefer concrete product vocabulary: 'agent run trace', 'cashflow breakdown', 'incident timeline', 'api usage chart'.",
+    "Use --type c for components, --type template only for architecture reference, --type theme only for palette exploration.",
+    "Stop after the shortlist is strong enough; do not exhaust the catalog."
+  ],
+  "search_worthy_capabilities": [
+    "agent-activity", "tool-call", "timeline", "activity-feed", "chat", "streaming", "prompt-input",
+    "kanban", "heatmap", "funnel", "flowchart", "command-menu", "onboarding", "empty-state", "stepper",
+    "code-block", "diff", "file-tree", "dock", "log-viewer", "logging", "terminal", "world-map",
+    "portfolio", "price-chart", "transaction-history", "transaction-status", "wallet-card",
+    "allocation", "gauge", "inspector", "notification", "search", "file-upload", "calendar"
+  ],
+  "suppressed_capabilities": [
+    "action", "form", "input", "textarea", "select", "combobox", "checkbox", "radio", "switch", "slider",
+    "dialog", "drawer", "sheet", "popover", "tooltip", "dropdown-menu", "context-menu", "badge", "avatar",
+    "tabs", "segmented-control", "breadcrumb", "pagination", "status", "skeleton", "spinner", "progress",
+    "scroll-area", "separator", "container", "layout", "icon", "table"
+  ],
+  "capability_queries": {
+    "agent-activity": ["agent execution trace", "agent run timeline", "ai agent activity"],
+    "tool-call": ["tool call ui", "function call card", "agent tool result"],
+    "timeline": ["activity timeline", "workflow trace", "execution timeline"],
+    "activity-feed": ["activity feed", "recent activity list", "audit activity"],
+    "chat": ["ai chat interface", "chat messages ui"],
+    "streaming": ["streaming response ui", "token stream text"],
+    "prompt-input": ["ai prompt input", "chat composer"],
+    "kanban": ["kanban board", "drag drop board"],
+    "heatmap": ["contribution heatmap", "activity heatmap"],
+    "funnel": ["conversion funnel chart", "funnel breakdown"],
+    "command-menu": ["command palette", "cmd k search"],
+    "onboarding": ["onboarding checklist", "getting started checklist"],
+    "empty-state": ["saas empty state", "no data state"],
+    "stepper": ["stepper wizard", "multi step progress"],
+    "code-block": ["code block", "diff viewer"],
+    "diff": ["code diff viewer", "file changes"],
+    "file-tree": ["file tree explorer", "file browser sidebar"],
+    "file-upload": ["file upload dropzone", "upload progress"],
+    "dock": ["app dock", "macos dock nav"],
+    "logging": ["log viewer", "live logs console"],
+    "terminal": ["terminal ui", "console output"],
+    "world-map": ["world map dashboard", "geo distribution"],
+    "portfolio": ["crypto portfolio dashboard", "asset allocation"],
+    "price-chart": ["candlestick chart", "market price chart"],
+    "transaction-history": ["transaction table", "transaction history list"],
+    "transaction-status": ["transaction status", "payment status tracker"],
+    "wallet-card": ["wallet card", "web3 wallet ui"],
+    "allocation": ["portfolio allocation chart", "asset breakdown"],
+    "gauge": ["gauge chart", "radial progress"],
+    "inspector": ["detail inspector panel", "side panel detail"],
+    "notification": ["notification center", "notification list"],
+    "search": ["search bar results", "instant search"],
+    "calendar": ["calendar scheduler", "availability calendar"],
+    "kpi": ["kpi stat card", "metric with trend"],
+    "chart": ["analytics chart section", "dashboard chart block"],
+    "data-table": ["dense data table", "advanced table"]
+  },
+  "section_queries": {
+    "agent-console": ["agent run timeline", "execution trace inspector"],
+    "analytics-overview": ["analytics dashboard section", "cashflow breakdown"],
+    "monitoring": ["incident timeline", "service status grid"],
+    "portfolio-overview": ["portfolio allocation section", "crypto stats cards"],
+    "user-management": ["team members table", "role management ui"]
+  },
+  "diversity_rules": {
+    "min_distinct_results_before_selecting": 2,
+    "max_results_from_one_author_per_surface": 2,
+    "coherence_bonus_same_author": 1.5,
+    "redundant_query_overlap_threshold": 0.6
+  },
+  "bad_queries": ["cool", "modern", "beautiful", "nice card", "awesome", "trendy", "dashboard like screenshot"],
+  "good_examples": [
+    "dense analytics KPI",
+    "AI execution timeline",
+    "compact data table",
+    "dashboard command palette",
+    "transaction activity",
+    "agent status",
+    "financial breakdown card",
+    "monitoring incident timeline",
+    "empty state SaaS",
+    "developer API usage chart"
+  ]
+}

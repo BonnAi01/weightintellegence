@@ -1,0 +1,150 @@
+{
+  "slug": "21st-dev",
+  "name": "21st.dev",
+  "type": "dynamic-marketplace",
+  "homepage": "https://21st.dev",
+  "repository": "https://github.com/21st-dev/skill",
+  "documentation": "https://21st.dev/mcp",
+  "roles": [
+    "live-component-discovery",
+    "semantic-component-search",
+    "visual-reference-discovery",
+    "screen-block-discovery",
+    "dashboard-section-discovery",
+    "component-code-retrieval",
+    "design-direction-exploration",
+    "theme-discovery",
+    "template-discovery",
+    "ai-interface-discovery",
+    "specialist-component-discovery"
+  ],
+  "retrieval_methods": [
+    {
+      "method": "cli",
+      "requires_auth": true,
+      "verified": true,
+      "command": ["npx", "--yes", "@21st-dev/cli@latest"],
+      "bin": "21st",
+      "notes": "CLI 1.17.1 reachable via npx on 2026-09-19; `search`/`whoami`/`usage` return 'Not signed in. Run 21st login or set TWENTYFIRST_TOKEN.' without auth. Search supports components/themes/templates with --json."
+    },
+    {
+      "method": "rest",
+      "requires_auth": true,
+      "verified": true,
+      "base_url": "https://21st.dev/api/v1",
+      "openapi": "https://21st.dev/openapi.json",
+      "notes": "GET /components/search?q=&scope=public&limit=; GET /me (plan + requestsRemaining); GET /components/install/{username}/{slug} returns a shadcn-registry-item-shaped payload with files/dependencies. Verified 401 without a bearer key on 2026-09-19."
+    },
+    {
+      "method": "public-markdown",
+      "requires_auth": false,
+      "verified": true,
+      "base_url": "https://21st.dev",
+      "notes": "Agent-sanctioned markdown twins: /community/components/s/<tag>.md lists up to 60 items (name, author, slug); /@<author>/components/<slug>.md exposes description, author, library, license (often 'unknown'), npm dependencies, live preview and the shadcn install reference. Works unauthenticated; cache short-lived."
+    },
+    {
+      "method": "mcp",
+      "requires_auth": true,
+      "verified": true,
+      "endpoint": "https://21st.dev/api/mcp",
+      "notes": "Tools: search (free, metadata), get_component (paid retrieval), get_inspiration (project Design Context rerank), search_logo (free), generate (21st AI, separate credits). Legacy @21st-dev/magic alias still works; old tool names are translated."
+    }
+  ],
+  "authentication": {
+    "login_session": "~/.config/21st/auth.json (created by `21st login`)",
+    "env_vars": ["TWENTYFIRST_TOKEN", "API_KEY_21ST"],
+    "api_key_prefix": "21st_sk_",
+    "header": "Authorization: Bearer <key>",
+    "never_log": true,
+    "notes": "Two interchangeable credentials: browser login session or API key from https://21st.dev/mcp. Never print, commit or store key material; report only presence/absence."
+  },
+  "search": {
+    "free": true,
+    "auth_required_verified": true,
+    "item_types": ["component", "theme", "template"],
+    "filters": ["--type", "--tag", "--color", "--sort", "--free", "--paid", "--author", "--mine", "--liked", "--context", "--limit", "--json"],
+    "json": true,
+    "scope_precedence": ["team", "mine", "public"],
+    "notes": "Docs describe search metadata as free, but live CLI and REST calls on 2026-09-19 both required auth. Treat authenticated search as the primary path; public markdown browse is the verified unauthenticated fallback."
+  },
+  "code_retrieval": {
+    "metered": true,
+    "free_daily_quota": 2,
+    "paid_unlimited": true,
+    "methods": ["21st get <id> --json", "MCP get_component", "REST /components/install/{username}/{slug}"],
+    "retrieve_after_shortlist_only": true,
+    "notes": "Code retrieval consumes the daily quota (2/day free; unlimited on Builder). Retrieve only shortlisted candidates; on quota exhaustion fall back immediately and never retry in a loop."
+  },
+  "installation": {
+    "method": "cli-or-shadcn",
+    "commands": ["npx @21st-dev/cli add <user>/<slug>", "npx shadcn@latest add \"https://21st.dev/r/<user>/<slug>\""],
+    "install_ref_template": "https://21st.dev/r/{author}/{slug}",
+    "writes": ["components/ui/<slug>.tsx"],
+    "collision_audit_required": true,
+    "team_libraries": true,
+    "notes": "`21st add` resolves the item, writes source into components/ui/<slug>.tsx and installs npm dependencies with the project's package manager. Public items also install through stock shadcn via the /r/ URL with an api_key parameter. Team items use @<team>/<slug>."
+  },
+  "themes": {
+    "supported": true,
+    "retrieval": "21st search --type theme --json, 21st theme <id> --json",
+    "auto_apply": false,
+    "notes": "Themes are design-direction references. Never overwrite project tokens automatically; extract palette/surface/radius choices and adopt only with user intent or when the project has no design system."
+  },
+  "templates": {
+    "supported": true,
+    "retrieval": "21st search --type template --json",
+    "auto_install": false,
+    "notes": "Templates are screen-architecture references. Analyze structure; never blind-install a full template into a mature project."
+  },
+  "mcp": {
+    "endpoint": "https://21st.dev/api/mcp",
+    "setup": "npx @21st-dev/cli@latest init --client <cursor|claude|codex|vscode|devin>",
+    "tools": ["search", "get_component", "get_inspiration", "search_logo", "generate"],
+    "legacy_alias": "@21st-dev/magic",
+    "notes": "Prefer MCP when the host agent has it configured; otherwise the CLI; otherwise the REST API; otherwise public markdown."
+  },
+  "cli": {
+    "package": "@21st-dev/cli",
+    "bin": "21st",
+    "version_verified": "1.17.1",
+    "npx_fallback": true,
+    "commands": ["login", "logout", "whoami", "usage --json", "search", "logo", "get", "theme", "generate", "generation", "iterate", "take", "bookmarks", "lists", "teams", "team", "team-components", "components", "init", "install-skill"]
+  },
+  "rate_limits": {
+    "metadata": "free (auth required in practice)",
+    "code_retrieval": "2/day free; unlimited on Builder",
+    "ai_generation": "separate 21st AI credits; base Builder has AI off",
+    "logos": "free and unmetered"
+  },
+  "quota_detection": {
+    "command": "21st usage --json",
+    "api": "GET /api/v1/me (plan, requestsRemaining) or MCP get_usage.aiGenerationEnabled",
+    "fields": ["plan", "requestsRemaining", "ai_generation_enabled"],
+    "on_exhausted": "fall back to project/static/custom immediately; do not retry generation or retrieval",
+    "unknown_policy": "treat capability as unavailable until verified"
+  },
+  "capabilities": ["execution-timeline", "agent-activity", "tool-call-ui", "chat", "streaming", "dashboard-sections", "data-visualization", "tables", "inspectors", "command-search", "onboarding", "empty-states", "timelines", "steppers", "file-trees", "docks", "navigation", "charts", "stats-kpis", "notifications", "themes", "templates"],
+  "cache_policy": "providers/21st-dev/cache-policy.json",
+  "license_strategy": "Per-item. Community marketplace: every item can have a different author, access tier and rights. Record the license the item page exposes (frequently 'unknown'); otherwise NOASSERTION. Never bypass paid/private/team access; never copy items you are not authorized to retrieve.",
+  "quality_strategy": "providers/21st-dev/quality-rules.json",
+  "team_registry": {
+    "supported": true,
+    "precedence": ["project", "team-registry", "curated-or-installed", "public-marketplace"],
+    "notes": "Team libraries (21st team <teamId>, team-components) are pre-approved by the organization and outrank public results. Never surface private item source or IDs outside authorized workflows."
+  },
+  "bookmarks": {
+    "supported": true,
+    "commands": ["21st bookmarks", "21st lists", "21st list <id>"],
+    "notes": "User/team bookmarks are a high-confidence discovery signal; treat them as favorites when present, never assume they exist."
+  },
+  "verified_at": "2026-09-19",
+  "sources": [
+    "https://21st.dev/mcp",
+    "https://21st.dev/llms.txt",
+    "https://21st.dev/.well-known/skills/21st-cli-use/SKILL.md",
+    "https://21st.dev/openapi.json",
+    "https://github.com/21st-dev/skill",
+    "https://registry.npmjs.org/@21st-dev/cli/latest",
+    "live validation: npx @21st-dev/cli@latest help/whoami/search, REST 401 unauthenticated, public markdown twins 200"
+  ]
+}

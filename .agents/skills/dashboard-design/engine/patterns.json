@@ -1,0 +1,3190 @@
+{
+  "version": 1,
+  "description": "The pattern layer: product patterns that sit ABOVE components. Selection order is intent -> pattern -> page archetype -> composition -> components. Recipes reference these patterns; composition_engine.py resolves pattern layers into multi-component sections and attaches the composition tree.",
+  "layer_order": [
+    "shell",
+    "header",
+    "toolbar",
+    "content",
+    "secondary",
+    "interaction",
+    "feedback"
+  ],
+  "budget_units": "Sum of resolved component visual_intensity (0-5 each) and motion_intensity. Project components count 0 (already in the product). Buffers, not hard caps: over-budget is a warning with named contributors.",
+  "state_library": {
+    "default": {
+      "label": "Default",
+      "treatment": "Populated, real data, comparison context where relevant."
+    },
+    "loading": {
+      "label": "Loading",
+      "treatment": "Layout-faithful skeletons at final dimensions. Never blank a populated region on refresh."
+    },
+    "empty": {
+      "label": "Empty (no data yet)",
+      "treatment": "Explain the entity, one primary action, optional secondary. Distinct copy from no-results."
+    },
+    "no-results": {
+      "label": "No results (filters)",
+      "treatment": "Show active filter chips + Clear filters. Do not show create CTAs for data that exists but is filtered out."
+    },
+    "error": {
+      "label": "Error",
+      "treatment": "What happened + likely why + what to do + Retry. Scoped to the failed region."
+    },
+    "disabled": {
+      "label": "Disabled",
+      "treatment": "Visually muted control + reason (tooltip or inline text). Never silent."
+    },
+    "permission": {
+      "label": "Permission denied / read-only",
+      "treatment": "Explain the missing access and offer request/ask-admin path; disable controls with reasons."
+    },
+    "partial": {
+      "label": "Partial data",
+      "treatment": "Render what loaded; annotate gaps (dashed line, row footnote, 'showing cached data from 10:24')."
+    },
+    "refreshing": {
+      "label": "Refreshing",
+      "treatment": "Keep rows visible; 2px indeterminate indicator; never full skeleton on refetch."
+    },
+    "stale": {
+      "label": "Stale data",
+      "treatment": "Show the last-updated timestamp prominently and offer refresh; never present stale numbers as live."
+    },
+    "optimistic": {
+      "label": "Optimistic pending",
+      "treatment": "Apply locally, mark pending subtly, roll back with error toast on failure."
+    },
+    "clean": {
+      "label": "Pristine form",
+      "treatment": "No changes since last save; save controls hidden or disabled."
+    },
+    "dirty": {
+      "label": "Unsaved changes",
+      "treatment": "Sticky save bar appears; warn on navigation away."
+    },
+    "saving": {
+      "label": "Saving",
+      "treatment": "Save control shows progress and blocks double-submit; inputs remain readable."
+    },
+    "saved": {
+      "label": "Saved",
+      "treatment": "Subtle confirmation (inline check or toast); no celebration."
+    },
+    "validation-error": {
+      "label": "Validation error",
+      "treatment": "Field-level message at the cause, summary on submit, focus moved to first invalid field."
+    },
+    "running": {
+      "label": "Running",
+      "treatment": "Live progress on the run; cancel available; timestamps tick."
+    },
+    "streaming": {
+      "label": "Streaming",
+      "treatment": "Content appends without scroll hijack; stop control available; completion announced once."
+    },
+    "waiting-approval": {
+      "label": "Waiting for approval",
+      "treatment": "Blocking affordance is the approval card; state visible from list and header."
+    },
+    "cancelled": {
+      "label": "Cancelled",
+      "treatment": "Visually distinct from error; partial output preserved and labeled; retry offered."
+    },
+    "rate-limited": {
+      "label": "Rate limited",
+      "treatment": "Explain the limit, when it resets and how to continue; never a bare failure."
+    },
+    "degraded": {
+      "label": "Degraded",
+      "treatment": "Amber status with scope and since-when; unaffected services stay visibly normal."
+    },
+    "all-read": {
+      "label": "Inbox zero",
+      "treatment": "Explicit 'You're all caught up' moment; distinct from filtered-empty."
+    },
+    "uploading": {
+      "label": "Uploading",
+      "treatment": "Per-file progress with cancel and retry; conflicts resolved by explicit choice."
+    },
+    "exporting": {
+      "label": "Export in progress",
+      "treatment": "Job progress with row count; completion provides download; failure explain + retry."
+    },
+    "paused": {
+      "label": "Paused",
+      "treatment": "Live feed paused clearly with data preserved and a Resume control."
+    },
+    "past-due": {
+      "label": "Past due",
+      "treatment": "Persistent banner with consequence, amount and fix path; do not hide behind settings."
+    },
+    "trialing": {
+      "label": "Trial",
+      "treatment": "Trial end date and what happens after; upgrade path prominent but not nagging."
+    },
+    "offline": {
+      "label": "Offline",
+      "treatment": "Show cached-data notice with last sync time; queue writes where feasible."
+    },
+    "wallet-disconnected": {
+      "label": "Wallet disconnected",
+      "treatment": "Explain how to connect; keep the surface readable with sample/empty balances, never a dead page."
+    },
+    "signature-required": {
+      "label": "Signature required",
+      "treatment": "Show exactly what will be signed and why; wallet prompt is the next step, not a spinner."
+    },
+    "confirming": {
+      "label": "Confirming",
+      "treatment": "Show confirmation progress with elapsed time; the transaction is not final until finalized."
+    },
+    "finalized": {
+      "label": "Finalized",
+      "treatment": "Confirmed and irreversible; offer explorer link and receipt details."
+    },
+    "dropped": {
+      "label": "Dropped",
+      "treatment": "Explain the drop (expired blockhash, fee too low) and offer re-submission with preserved inputs."
+    }
+  },
+  "patterns": [
+    {
+      "id": "activity-feed",
+      "title": "Activity feed",
+      "intent_signals": [
+        "activity",
+        "feed",
+        "recent updates",
+        "what changed",
+        "notifications history",
+        "timeline of events",
+        "audit trail preview"
+      ],
+      "archetype": "activity",
+      "context": "default-saas",
+      "density": "default",
+      "budget": {
+        "visual": 6,
+        "motion": 6
+      },
+      "layers": {
+        "header": {
+          "capabilities": [
+            "filterable"
+          ],
+          "required": false
+        },
+        "content": {
+          "capabilities": [
+            "activity-feed",
+            "timeline"
+          ],
+          "required": true
+        },
+        "feedback": {
+          "capabilities": [
+            "skeleton",
+            "empty-state"
+          ],
+          "required": true
+        }
+      },
+      "composition": {
+        "root": "ActivityFeed",
+        "children": [
+          {
+            "name": "ActivityItem",
+            "children": [
+              "ActorAvatar",
+              "VerbText",
+              "EntityLink",
+              "RelativeTime",
+              "MetadataChip"
+            ]
+          },
+          "DayGroupLabel",
+          "LoadMore"
+        ]
+      },
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "optimistic"
+      ],
+      "responsive": {
+        "1280": "full feed with inline metadata",
+        "768": "metadata wraps below",
+        "390": "compact rows, actions on tap"
+      },
+      "qa": [
+        "Grouped by day with sticky labels",
+        "Relative time + absolute on hover",
+        "New items animate in once, quietly"
+      ]
+    },
+    {
+      "id": "agent-console",
+      "title": "AI agent console",
+      "intent_signals": [
+        "ai agent",
+        "agent",
+        "assistant",
+        "llm",
+        "copilot",
+        "runs",
+        "prompts",
+        "tools",
+        "model",
+        "tokens",
+        "inference",
+        "chatbot"
+      ],
+      "archetype": "dashboard",
+      "context": "ai-product",
+      "density": "default",
+      "budget": {
+        "visual": 18,
+        "motion": 12
+      },
+      "layers": {
+        "shell": {
+          "capabilities": [
+            "sidebar",
+            "navigation"
+          ],
+          "required": true
+        },
+        "header": {
+          "capabilities": [
+            "status",
+            "badge",
+            "action"
+          ],
+          "required": true
+        },
+        "content": {
+          "capabilities": [
+            "agent-activity",
+            "tool-call",
+            "timeline",
+            "chat",
+            "streaming"
+          ],
+          "required": true
+        },
+        "secondary": {
+          "capabilities": [
+            "kpi",
+            "bar-chart",
+            "code-block"
+          ],
+          "required": true
+        },
+        "interaction": {
+          "capabilities": [
+            "approval",
+            "prompt-input"
+          ],
+          "required": true
+        },
+        "feedback": {
+          "capabilities": [
+            "loading",
+            "empty-state",
+            "toast"
+          ],
+          "required": true
+        }
+      },
+      "composition": {
+        "root": "AgentConsole",
+        "children": [
+          {
+            "name": "AgentHeader",
+            "children": [
+              "AgentName",
+              "RunStatusBadge",
+              "ModelChip",
+              "RunControls"
+            ]
+          },
+          {
+            "name": "UsageStrip",
+            "children": [
+              "TokenMetric",
+              "CostMetric",
+              "LatencyMetric",
+              "ErrorRateMetric"
+            ]
+          },
+          {
+            "name": "RunTimeline",
+            "children": [
+              "ReasoningStep",
+              "ToolCallCard",
+              "ToolResultDisclosure",
+              "ApprovalCard",
+              "StreamingResponse",
+              "TodoList"
+            ]
+          },
+          {
+            "name": "Composer",
+            "children": [
+              "PromptInput",
+              "ModelSelect",
+              "SendStopControls"
+            ]
+          }
+        ]
+      },
+      "states": [
+        "loading",
+        "empty",
+        "running",
+        "streaming",
+        "waiting-approval",
+        "error",
+        "cancelled",
+        "rate-limited"
+      ],
+      "responsive": {
+        "1280": "3-zone run list + trace + inspector",
+        "1024": "2-zone, inspector in tabs",
+        "768": "single column, logs behind tab",
+        "390": "chat-first, runs via sheet"
+      },
+      "qa": [
+        "Streaming never steals reader scroll",
+        "Approvals leave explicit residue",
+        "Cost/tokens tabular with budget line",
+        "Failed runs explain + offer retry, cancelled distinct from failed"
+      ]
+    },
+    {
+      "id": "analytics-overview",
+      "title": "Analytics overview",
+      "intent_signals": [
+        "analytics",
+        "reporting",
+        "growth",
+        "traffic",
+        "revenue analytics",
+        "conversion",
+        "cohort",
+        "retention",
+        "attribution",
+        "mrr",
+        "usage analytics",
+        "insights"
+      ],
+      "archetype": "analytics",
+      "context": "dense-enterprise",
+      "density": "compact",
+      "budget": {
+        "visual": 18,
+        "motion": 8
+      },
+      "layers": {
+        "shell": {
+          "capabilities": [
+            "sidebar",
+            "navigation"
+          ],
+          "required": true
+        },
+        "header": {
+          "capabilities": [
+            "date-range",
+            "action"
+          ],
+          "required": true
+        },
+        "content": {
+          "capabilities": [
+            "kpi",
+            "line-chart",
+            "bar-chart",
+            "chart"
+          ],
+          "required": true
+        },
+        "secondary": {
+          "capabilities": [
+            "data-table",
+            "sortable"
+          ],
+          "required": true
+        },
+        "feedback": {
+          "capabilities": [
+            "skeleton",
+            "empty-state",
+            "toast"
+          ],
+          "required": true
+        }
+      },
+      "composition": {
+        "root": "AnalyticsPage",
+        "children": [
+          "DateRangePicker",
+          "ComparisonToggle",
+          "KpiRow",
+          {
+            "name": "ChartGrid",
+            "children": [
+              "TrendChart",
+              "BreakdownChart",
+              "Legend",
+              "ChartTooltip"
+            ]
+          },
+          {
+            "name": "BreakdownTable",
+            "children": [
+              "SegmentCell",
+              "ValueCell",
+              "ShareBar",
+              "DeltaCell"
+            ]
+          }
+        ]
+      },
+      "states": [
+        "loading",
+        "empty",
+        "no-results",
+        "error",
+        "partial",
+        "stale"
+      ],
+      "responsive": {
+        "1280": "KPI 4-up; 2/3 + 1/3 chart grid",
+        "1024": "charts stacked",
+        "768": "KPI 2-up; charts 240px tall",
+        "390": "KPI 2-up compact; charts full width"
+      },
+      "qa": [
+        "Every chart answers a question",
+        "Date range scopes everything and is in the URL",
+        "Empty period renders axis frame + explanation",
+        "No pie with >4 slices"
+      ]
+    },
+    {
+      "id": "audit-log",
+      "title": "Audit log",
+      "intent_signals": [
+        "audit",
+        "who did what",
+        "compliance",
+        "security log",
+        "admin actions",
+        "history of changes"
+      ],
+      "archetype": "list",
+      "context": "dense-enterprise",
+      "density": "compact",
+      "budget": {
+        "visual": 6,
+        "motion": 4
+      },
+      "layers": {
+        "shell": {
+          "capabilities": [
+            "sidebar",
+            "navigation"
+          ],
+          "required": true
+        },
+        "toolbar": {
+          "capabilities": [
+            "filterable",
+            "date-range",
+            "search"
+          ],
+          "required": true
+        },
+        "content": {
+          "capabilities": [
+            "data-table",
+            "sortable",
+            "pagination",
+            "virtualized-table"
+          ],
+          "required": true
+        },
+        "interaction": {
+          "capabilities": [
+            "drawer",
+            "code-block",
+            "diff"
+          ],
+          "required": false
+        },
+        "feedback": {
+          "capabilities": [
+            "empty-state",
+            "skeleton",
+            "toast"
+          ],
+          "required": true
+        }
+      },
+      "composition": {
+        "root": "AuditTable",
+        "children": [
+          "ActorCell",
+          "ActionBadge",
+          "TargetLink",
+          "IpCell",
+          "TimestampCell",
+          "MetadataDrawer",
+          "ExportButton"
+        ]
+      },
+      "states": [
+        "loading",
+        "empty",
+        "no-results",
+        "error",
+        "permission"
+      ],
+      "responsive": {
+        "1280": "full table + metadata drawer",
+        "1024": "drop IP, keep actor/action/target/time",
+        "768": "scroll priority columns",
+        "390": "event rows with expand metadata"
+      },
+      "qa": [
+        "Append-only UI, export available",
+        "Absolute timestamps with relative on hover",
+        "Metadata rendered as structured key/values",
+        "No editing affordances"
+      ]
+    },
+    {
+      "id": "billing",
+      "title": "Billing & invoices",
+      "intent_signals": [
+        "billing",
+        "invoices",
+        "subscription",
+        "plans",
+        "payments",
+        "usage",
+        "seats",
+        "renewal",
+        "upgrade"
+      ],
+      "archetype": "billing",
+      "context": "default-saas",
+      "density": "default",
+      "budget": {
+        "visual": 10,
+        "motion": 6
+      },
+      "layers": {
+        "shell": {
+          "capabilities": [
+            "sidebar",
+            "navigation"
+          ],
+          "required": true
+        },
+        "header": {
+          "capabilities": [
+            "action"
+          ],
+          "required": true
+        },
+        "content": {
+          "capabilities": [
+            "kpi",
+            "progress",
+            "data-table"
+          ],
+          "required": true
+        },
+        "secondary": {
+          "capabilities": [
+            "container",
+            "badge",
+            "action"
+          ],
+          "required": true
+        },
+        "feedback": {
+          "capabilities": [
+            "toast",
+            "empty-state",
+            "skeleton"
+          ],
+          "required": true
+        }
+      },
+      "composition": {
+        "root": "BillingPage",
+        "children": [
+          "PlanCard",
+          "SeatUsageMeter",
+          "RenewalFacts",
+          "PaymentMethodCard",
+          {
+            "name": "InvoiceTable",
+            "children": [
+              "DateCell",
+              "AmountCell",
+              "StatusBadge",
+              "InvoiceDownload"
+            ]
+          },
+          "UpgradeActions"
+        ]
+      },
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "permission",
+        "past-due"
+      ],
+      "responsive": {
+        "1280": "plan + usage side by side; invoices full table",
+        "768": "cards stack",
+        "390": "cards stacked, invoice rows as list"
+      },
+      "qa": [
+        "Proration preview before seat changes",
+        "Invoice status uses semantic badges",
+        "Download works for every row",
+        "Past-due banner explains next step"
+      ]
+    },
+    {
+      "id": "blockchain-explorer",
+      "title": "Blockchain explorer",
+      "domain": "web3",
+      "intent_signals": [
+        "explorer",
+        "block explorer",
+        "scan",
+        "address lookup",
+        "transaction lookup",
+        "blockchain search"
+      ],
+      "archetype": "search",
+      "context": "default-saas",
+      "density": "compact",
+      "budget": {
+        "visual": 14,
+        "motion": 8
+      },
+      "layers": {
+        "shell": {
+          "capabilities": [
+            "navigation",
+            "topbar"
+          ],
+          "required": true
+        },
+        "header": {
+          "capabilities": [
+            "global-search",
+            "status",
+            "action"
+          ],
+          "required": true
+        },
+        "content": {
+          "capabilities": [
+            "transaction-history",
+            "data-table",
+            "address-display"
+          ],
+          "required": true
+        },
+        "secondary": {
+          "capabilities": [
+            "token-card",
+            "nft-card",
+            "qr-code"
+          ],
+          "required": false
+        },
+        "interaction": {
+          "capabilities": [
+            "token-command",
+            "drawer",
+            "signature-status"
+          ],
+          "required": false
+        },
+        "feedback": {
+          "capabilities": [
+            "loading",
+            "empty-state",
+            "toast"
+          ],
+          "required": true
+        }
+      },
+      "composition": {
+        "root": "BlockchainExplorer",
+        "children": [
+          {
+            "name": "SearchHeader",
+            "children": [
+              "Omnibox",
+              "RecentLookups",
+              "NetworkSelect"
+            ]
+          },
+          {
+            "name": "ResultTabs",
+            "children": [
+              "OverviewTab",
+              "TransactionsTab",
+              "TokensTab",
+              "NftsTab"
+            ]
+          },
+          {
+            "name": "AccountPanel",
+            "children": [
+              "AddressDisplay",
+              "BalanceDisplay",
+              "ReceiveQR"
+            ]
+          },
+          {
+            "name": "TxnTable",
+            "children": [
+              "SignatureCell",
+              "DirectionCell",
+              "AmountCell",
+              "StatusBadge"
+            ]
+          }
+        ]
+      },
+      "states": [
+        "loading",
+        "empty",
+        "no-results",
+        "error",
+        "partial",
+        "stale"
+      ],
+      "responsive": {
+        "1280": "search header + tabbed results + inspector",
+        "1024": "inspector collapses into the tab body",
+        "768": "tabs scroll; table priority columns",
+        "390": "omnibox first; results stacked; copy actions prominent"
+      },
+      "qa": [
+        "Invalid or unknown identifiers get a clear no-results state, not an error",
+        "Address and signature cells are copyable and monospace",
+        "Balance and token metadata stay consistent across tabs",
+        "Search is keyboard-first with a visible focus path"
+      ]
+    },
+    {
+      "id": "command-interface",
+      "title": "Command interface (\u2318K)",
+      "intent_signals": [
+        "command palette",
+        "global search palette",
+        "quick actions",
+        "keyboard",
+        "cmd+k",
+        "spotlight"
+      ],
+      "archetype": "search",
+      "context": "default-saas",
+      "density": "compact",
+      "budget": {
+        "visual": 8,
+        "motion": 8
+      },
+      "layers": {
+        "content": {
+          "capabilities": [
+            "command-menu",
+            "keyboard-first",
+            "global-search"
+          ],
+          "required": true
+        },
+        "feedback": {
+          "capabilities": [
+            "empty-state",
+            "loading"
+          ],
+          "required": true
+        }
+      },
+      "composition": {
+        "root": "CommandDialog",
+        "children": [
+          "CommandInput",
+          "CommandGroup",
+          "CommandItem",
+          "CommandShortcut",
+          "CommandEmpty",
+          "CommandFooterHints"
+        ]
+      },
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "no-results"
+      ],
+      "responsive": {
+        "1280": "centered 560-640px",
+        "768": "full-width sheet",
+        "390": "full-screen sheet"
+      },
+      "qa": [
+        "Fully operable by keyboard",
+        "Recent items + actions + entity lookup",
+        "Esc closes and restores focus",
+        "Search never leaves the keyboard"
+      ]
+    },
+    {
+      "id": "entity-detail",
+      "title": "Entity detail (record view)",
+      "intent_signals": [
+        "detail page",
+        "record view",
+        "company profile",
+        "account page",
+        "customer profile",
+        "see which accounts need",
+        "open a company",
+        "full page",
+        "overview tab",
+        "activity tab"
+      ],
+      "archetype": "detail",
+      "context": "dense-enterprise",
+      "density": "compact",
+      "budget": {
+        "visual": 14,
+        "motion": 8
+      },
+      "layers": {
+        "shell": {
+          "capabilities": [
+            "sidebar",
+            "navigation"
+          ],
+          "required": true
+        },
+        "header": {
+          "capabilities": [
+            "breadcrumb",
+            "status",
+            "action"
+          ],
+          "required": true
+        },
+        "content": {
+          "capabilities": [
+            "tabs",
+            "activity-feed",
+            "data-table"
+          ],
+          "required": true
+        },
+        "secondary": {
+          "capabilities": [
+            "avatar",
+            "badge",
+            "progress"
+          ],
+          "required": true
+        },
+        "interaction": {
+          "capabilities": [
+            "drawer",
+            "dialog"
+          ],
+          "required": false
+        },
+        "feedback": {
+          "capabilities": [
+            "toast",
+            "skeleton",
+            "empty-state"
+          ],
+          "required": true
+        }
+      },
+      "composition": {
+        "root": "EntityHeader",
+        "children": [
+          "Breadcrumb",
+          {
+            "name": "Header",
+            "children": [
+              "EntityAvatar",
+              "EntityName",
+              "StatusBadge",
+              "KeyFacts",
+              "PrimaryActions",
+              "OverflowMenu"
+            ]
+          },
+          {
+            "name": "Tabs",
+            "children": [
+              "OverviewSection",
+              "ActivityTimeline",
+              "RelatedRecordsTable",
+              "FilesList",
+              "NotesComposer"
+            ]
+          },
+          {
+            "name": "MetadataRail",
+            "children": [
+              "OwnerChip",
+              "StagePicker",
+              "DateFacts",
+              "TagList"
+            ]
+          }
+        ]
+      },
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "permission",
+        "optimistic"
+      ],
+      "responsive": {
+        "1280": "2-col main + 300px rail",
+        "1024": "rail below main",
+        "768": "tabs scrollable, sections stacked",
+        "390": "single column, sticky action bar"
+      },
+      "qa": [
+        "Breadcrumb + aria-current",
+        "One primary action",
+        "Rail collapses not disappears",
+        "Unsaved-edit warning on navigate away"
+      ]
+    },
+    {
+      "id": "entity-list",
+      "title": "Entity list (records table)",
+      "intent_signals": [
+        "crm",
+        "sales",
+        "companies",
+        "accounts",
+        "contacts",
+        "customers",
+        "records",
+        "directory",
+        "members list",
+        "manage companies",
+        "manage accounts",
+        "inventory",
+        "leads"
+      ],
+      "archetype": "list",
+      "context": "dense-enterprise",
+      "density": "compact",
+      "budget": {
+        "visual": 20,
+        "motion": 10
+      },
+      "layers": {
+        "shell": {
+          "capabilities": [
+            "sidebar",
+            "navigation",
+            "topbar"
+          ],
+          "required": true
+        },
+        "header": {
+          "capabilities": [
+            "action"
+          ],
+          "required": true
+        },
+        "toolbar": {
+          "capabilities": [
+            "search",
+            "filterable",
+            "saved-views",
+            "sortable"
+          ],
+          "required": true
+        },
+        "content": {
+          "capabilities": [
+            "data-table",
+            "selectable",
+            "bulk-actions",
+            "pagination",
+            "sticky-header"
+          ],
+          "required": true
+        },
+        "interaction": {
+          "capabilities": [
+            "drawer",
+            "status",
+            "activity-feed"
+          ],
+          "required": true
+        },
+        "feedback": {
+          "capabilities": [
+            "toast",
+            "empty-state",
+            "skeleton"
+          ],
+          "required": true
+        }
+      },
+      "composition": {
+        "root": "DataTable",
+        "children": [
+          {
+            "name": "Toolbar",
+            "children": [
+              "Search",
+              "FilterBar",
+              "SavedViews",
+              "SortMenu",
+              "ColumnVisibility"
+            ]
+          },
+          {
+            "name": "Table",
+            "children": [
+              "RowCheckbox",
+              "EntityCell",
+              "OwnerCell",
+              "StatusBadge",
+              "CurrencyCell",
+              "ProbabilityCell",
+              "RelativeDateCell",
+              "RowActions"
+            ]
+          },
+          "BulkActions",
+          "Pagination"
+        ]
+      },
+      "states": [
+        "loading",
+        "empty",
+        "no-results",
+        "error",
+        "permission",
+        "refreshing",
+        "optimistic"
+      ],
+      "responsive": {
+        "1280": "full columns",
+        "1024": "drop P3 columns",
+        "768": "priority columns + horizontal scroll",
+        "390": "stacked row cards + filter sheet"
+      },
+      "qa": [
+        "Numbers right-aligned tabular",
+        "Row hover + focus reveal actions",
+        "Bulk bar aggregates the selection metric",
+        "No-results distinct from empty"
+      ]
+    },
+    {
+      "id": "file-manager",
+      "title": "File manager",
+      "intent_signals": [
+        "files",
+        "documents",
+        "assets",
+        "upload",
+        "folders",
+        "file browser",
+        "storage",
+        "attachments"
+      ],
+      "archetype": "workspace",
+      "context": "default-saas",
+      "density": "default",
+      "budget": {
+        "visual": 10,
+        "motion": 6
+      },
+      "layers": {
+        "shell": {
+          "capabilities": [
+            "sidebar",
+            "navigation"
+          ],
+          "required": true
+        },
+        "header": {
+          "capabilities": [
+            "breadcrumb",
+            "action"
+          ],
+          "required": true
+        },
+        "toolbar": {
+          "capabilities": [
+            "search",
+            "segmented-control",
+            "sortable"
+          ],
+          "required": true
+        },
+        "content": {
+          "capabilities": [
+            "data-table",
+            "file-upload",
+            "selectable"
+          ],
+          "required": true
+        },
+        "interaction": {
+          "capabilities": [
+            "drawer",
+            "dialog",
+            "approval"
+          ],
+          "required": true
+        },
+        "feedback": {
+          "capabilities": [
+            "progress",
+            "toast",
+            "empty-state",
+            "skeleton"
+          ],
+          "required": true
+        }
+      },
+      "composition": {
+        "root": "FileManager",
+        "children": [
+          "BreadcrumbPath",
+          "ViewToggle",
+          {
+            "name": "FileGrid",
+            "children": [
+              "FileTile",
+              "FileThumbnail",
+              "FileMeta",
+              "TileMenu"
+            ]
+          },
+          {
+            "name": "FileTable",
+            "children": [
+              "NameCell",
+              "OwnerCell",
+              "SizeCell",
+              "ModifiedCell",
+              "RowActions"
+            ]
+          },
+          "UploadDropzone",
+          "UploadQueue",
+          "PreviewDrawer"
+        ]
+      },
+      "states": [
+        "loading",
+        "empty",
+        "no-results",
+        "error",
+        "uploading",
+        "permission"
+      ],
+      "responsive": {
+        "1280": "grid or table with preview drawer",
+        "768": "2-col grid",
+        "390": "list rows + upload button"
+      },
+      "qa": [
+        "Keyboard path to every action",
+        "Upload progress + retry + cancel",
+        "Empty folder guides first upload",
+        "Destructive delete confirmed with name"
+      ]
+    },
+    {
+      "id": "filterable-table",
+      "title": "Filterable table (analytical list)",
+      "intent_signals": [
+        "filter",
+        "faceted",
+        "advanced search",
+        "report table",
+        "explore data",
+        "segment",
+        "query builder",
+        "saved filters"
+      ],
+      "archetype": "list",
+      "context": "dense-enterprise",
+      "density": "compact",
+      "budget": {
+        "visual": 16,
+        "motion": 8
+      },
+      "layers": {
+        "shell": {
+          "capabilities": [
+            "sidebar",
+            "navigation"
+          ],
+          "required": true
+        },
+        "header": {
+          "capabilities": [
+            "action"
+          ],
+          "required": true
+        },
+        "toolbar": {
+          "capabilities": [
+            "search",
+            "filterable",
+            "date-range",
+            "saved-views",
+            "sortable"
+          ],
+          "required": true
+        },
+        "content": {
+          "capabilities": [
+            "data-table",
+            "selectable",
+            "bulk-actions",
+            "pagination"
+          ],
+          "required": true
+        },
+        "feedback": {
+          "capabilities": [
+            "toast",
+            "empty-state",
+            "skeleton"
+          ],
+          "required": true
+        }
+      },
+      "composition": {
+        "root": "DataTable",
+        "children": [
+          "FilterPanel",
+          "FilterChips",
+          "ResultCount",
+          {
+            "name": "Table",
+            "children": [
+              "RowCheckbox",
+              "EntityCell",
+              "NumericCells",
+              "StatusBadge"
+            ]
+          },
+          "BulkActions",
+          "Pagination"
+        ]
+      },
+      "states": [
+        "loading",
+        "empty",
+        "no-results",
+        "error",
+        "refreshing",
+        "optimistic"
+      ],
+      "responsive": {
+        "1280": "filters inline + chips",
+        "1024": "filters in popover",
+        "768": "filter sheet",
+        "390": "filter sheet + row cards"
+      },
+      "qa": [
+        "URL-synced filter state",
+        "Active filter count always visible",
+        "Clear all affordance",
+        "Result count announced via aria-live"
+      ]
+    },
+    {
+      "id": "kanban",
+      "title": "Kanban board",
+      "intent_signals": [
+        "kanban",
+        "board view",
+        "drag and drop",
+        "columns",
+        "tickets",
+        "tasks",
+        "sprint board",
+        "issues"
+      ],
+      "archetype": "kanban",
+      "context": "dense-enterprise",
+      "density": "compact",
+      "budget": {
+        "visual": 16,
+        "motion": 10
+      },
+      "layers": {
+        "shell": {
+          "capabilities": [
+            "sidebar",
+            "navigation"
+          ],
+          "required": true
+        },
+        "header": {
+          "capabilities": [
+            "segmented-control",
+            "action"
+          ],
+          "required": true
+        },
+        "toolbar": {
+          "capabilities": [
+            "search",
+            "filterable",
+            "saved-views"
+          ],
+          "required": false
+        },
+        "content": {
+          "capabilities": [
+            "kanban",
+            "drag-and-drop",
+            "sticky-header"
+          ],
+          "required": true
+        },
+        "interaction": {
+          "capabilities": [
+            "drawer",
+            "status"
+          ],
+          "required": true
+        },
+        "feedback": {
+          "capabilities": [
+            "toast",
+            "empty-state",
+            "skeleton"
+          ],
+          "required": true
+        }
+      },
+      "composition": {
+        "root": "Board",
+        "children": [
+          {
+            "name": "Column",
+            "children": [
+              "ColumnHeader",
+              "ColumnSummary",
+              "Card",
+              "ColumnAdd"
+            ]
+          },
+          {
+            "name": "Card",
+            "children": [
+              "CardTitle",
+              "AssigneeAvatar",
+              "LabelChips",
+              "DueDate",
+              "CardMenu"
+            ]
+          }
+        ]
+      },
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "optimistic",
+        "disabled"
+      ],
+      "responsive": {
+        "1280": "4-5 columns + scroll",
+        "1024": "3 columns + scroll",
+        "768": "stage tabs + single-column list + Move-to menu",
+        "390": "list per stage, no horizontal board"
+      },
+      "qa": [
+        "Move possible without pointer drag",
+        "Optimistic move rolls back on failure",
+        "WIP-limit and stale-card signals are restrained",
+        "Column totals update during optimistic moves"
+      ]
+    },
+    {
+      "id": "kpi-grid",
+      "title": "KPI grid (metric summary)",
+      "intent_signals": [
+        "kpi",
+        "metrics",
+        "scorecard",
+        "summary numbers",
+        "headline numbers",
+        "performance snapshot"
+      ],
+      "archetype": "dashboard",
+      "context": "dense-enterprise",
+      "density": "compact",
+      "budget": {
+        "visual": 8,
+        "motion": 4
+      },
+      "layers": {
+        "header": {
+          "capabilities": [
+            "date-range",
+            "action"
+          ],
+          "required": false
+        },
+        "content": {
+          "capabilities": [
+            "kpi",
+            "metric-card",
+            "metric-delta"
+          ],
+          "required": true
+        },
+        "feedback": {
+          "capabilities": [
+            "skeleton",
+            "empty-state"
+          ],
+          "required": true
+        }
+      },
+      "composition": {
+        "root": "KpiRow",
+        "children": [
+          {
+            "name": "MetricCard",
+            "children": [
+              "MetricLabel",
+              "MetricValue",
+              "DeltaBadge",
+              "ComparisonPeriod",
+              "Sparkline"
+            ]
+          }
+        ]
+      },
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "partial"
+      ],
+      "responsive": {
+        "1280": "4-5 up",
+        "1024": "3 up",
+        "768": "2 up",
+        "390": "2-up compact or list"
+      },
+      "qa": [
+        "Comparison period stated on every delta",
+        "Flat deltas muted, not success-colored",
+        "Tabular numerals"
+      ]
+    },
+    {
+      "id": "logs",
+      "title": "Log explorer",
+      "intent_signals": [
+        "logs",
+        "log viewer",
+        "events",
+        "traces",
+        "debug",
+        "stream",
+        "filter logs",
+        "search logs"
+      ],
+      "archetype": "monitoring",
+      "context": "dense-enterprise",
+      "density": "compact",
+      "budget": {
+        "visual": 8,
+        "motion": 8
+      },
+      "layers": {
+        "header": {
+          "capabilities": [
+            "search",
+            "date-range",
+            "status"
+          ],
+          "required": true
+        },
+        "toolbar": {
+          "capabilities": [
+            "filterable",
+            "segmented-control"
+          ],
+          "required": true
+        },
+        "content": {
+          "capabilities": [
+            "data-table",
+            "virtualized-table",
+            "scroll-area"
+          ],
+          "required": true
+        },
+        "interaction": {
+          "capabilities": [
+            "drawer",
+            "code-block"
+          ],
+          "required": true
+        },
+        "feedback": {
+          "capabilities": [
+            "loading",
+            "empty-state",
+            "banner"
+          ],
+          "required": true
+        }
+      },
+      "composition": {
+        "root": "LogExplorer",
+        "children": [
+          "QueryBar",
+          "LevelFacets",
+          "ServiceFacets",
+          {
+            "name": "LogStream",
+            "children": [
+              "LevelBadge",
+              "TimestampColumn",
+              "ServiceTag",
+              "MessageLine",
+              "TraceLink"
+            ]
+          },
+          "LiveTailToggle",
+          "LogDetailDrawer"
+        ]
+      },
+      "states": [
+        "loading",
+        "empty",
+        "no-results",
+        "error",
+        "streaming",
+        "paused"
+      ],
+      "responsive": {
+        "1280": "facets + stream + detail drawer",
+        "1024": "facets popover",
+        "768": "stream only + filter sheet",
+        "390": "compact rows, tap to expand"
+      },
+      "qa": [
+        "Monospace, tabular, line-stable",
+        "Follow-tail pauses on manual scroll",
+        "Match highlighting without color-only meaning",
+        "Copy line/permalink affordances"
+      ]
+    },
+    {
+      "id": "monitoring",
+      "title": "Monitoring / status wall",
+      "intent_signals": [
+        "monitoring",
+        "status",
+        "uptime",
+        "health",
+        "incidents",
+        "services",
+        "infrastructure",
+        "on-call",
+        "alerts",
+        "slo",
+        "latency",
+        "errors"
+      ],
+      "archetype": "monitoring",
+      "context": "dense-enterprise",
+      "density": "compact",
+      "budget": {
+        "visual": 14,
+        "motion": 8
+      },
+      "layers": {
+        "shell": {
+          "capabilities": [
+            "sidebar",
+            "navigation"
+          ],
+          "required": true
+        },
+        "header": {
+          "capabilities": [
+            "status",
+            "action"
+          ],
+          "required": true
+        },
+        "toolbar": {
+          "capabilities": [
+            "filterable",
+            "date-range",
+            "search"
+          ],
+          "required": true
+        },
+        "content": {
+          "capabilities": [
+            "data-table",
+            "status",
+            "chart"
+          ],
+          "required": true
+        },
+        "secondary": {
+          "capabilities": [
+            "activity-feed",
+            "banner"
+          ],
+          "required": true
+        },
+        "feedback": {
+          "capabilities": [
+            "skeleton",
+            "empty-state",
+            "alert"
+          ],
+          "required": true
+        }
+      },
+      "composition": {
+        "root": "MonitoringPage",
+        "children": [
+          "StatusSummaryStrip",
+          "IncidentBanner",
+          "ServiceHealthTable",
+          "MetricsChart",
+          {
+            "name": "ServiceRow",
+            "children": [
+              "ServiceName",
+              "StatusBadge",
+              "SeverityBadge",
+              "LatencyCell",
+              "LastEventCell",
+              "AckButton"
+            ]
+          },
+          "ActivityLog"
+        ]
+      },
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "degraded",
+        "partial",
+        "refreshing",
+        "disabled"
+      ],
+      "responsive": {
+        "1280": "summary + table + right rail",
+        "1024": "rail below",
+        "768": "priority columns + scroll",
+        "390": "service cards with status first"
+      },
+      "qa": [
+        "All-clear is a real state with explicit copy",
+        "Live updates never blank or steal scroll",
+        "Status readable in grayscale",
+        "Auto-refresh can be paused"
+      ]
+    },
+    {
+      "id": "notification-center",
+      "title": "Notification center",
+      "intent_signals": [
+        "notifications",
+        "inbox",
+        "alerts center",
+        "mentions",
+        "updates",
+        "notification preferences"
+      ],
+      "archetype": "activity",
+      "context": "default-saas",
+      "density": "default",
+      "budget": {
+        "visual": 6,
+        "motion": 6
+      },
+      "layers": {
+        "header": {
+          "capabilities": [
+            "tabs",
+            "action"
+          ],
+          "required": true
+        },
+        "content": {
+          "capabilities": [
+            "activity-feed",
+            "notification"
+          ],
+          "required": true
+        },
+        "feedback": {
+          "capabilities": [
+            "empty-state",
+            "skeleton",
+            "toast"
+          ],
+          "required": true
+        }
+      },
+      "composition": {
+        "root": "NotificationCenter",
+        "children": [
+          "FilterTabs",
+          "MarkAllRead",
+          {
+            "name": "NotificationRow",
+            "children": [
+              "ActorAvatar",
+              "NotificationText",
+              "TypeIcon",
+              "UnreadDot",
+              "RelativeTime",
+              "RowActions"
+            ]
+          },
+          "LoadMore",
+          "EmptyInbox"
+        ]
+      },
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "all-read"
+      ],
+      "responsive": {
+        "1280": "panel or page with grouped rows",
+        "768": "single column",
+        "390": "dense rows, swipe actions"
+      },
+      "qa": [
+        "Unread count consistent with rows",
+        "Mark-all-read reversible or confirmed",
+        "Grouped by day",
+        "Preferences link per type"
+      ]
+    },
+    {
+      "id": "pipeline",
+      "title": "Sales pipeline",
+      "intent_signals": [
+        "pipeline",
+        "deal stages",
+        "sales process",
+        "forecast",
+        "opportunities",
+        "weighted value",
+        "close date"
+      ],
+      "archetype": "pipeline",
+      "context": "dense-enterprise",
+      "density": "compact",
+      "budget": {
+        "visual": 16,
+        "motion": 10
+      },
+      "layers": {
+        "shell": {
+          "capabilities": [
+            "sidebar",
+            "navigation"
+          ],
+          "required": true
+        },
+        "header": {
+          "capabilities": [
+            "segmented-control",
+            "saved-views",
+            "action"
+          ],
+          "required": true
+        },
+        "content": {
+          "capabilities": [
+            "kanban",
+            "drag-and-drop",
+            "sticky-header"
+          ],
+          "required": true
+        },
+        "secondary": {
+          "capabilities": [
+            "kpi",
+            "metric-delta"
+          ],
+          "required": true
+        },
+        "interaction": {
+          "capabilities": [
+            "drawer",
+            "activity-feed"
+          ],
+          "required": true
+        },
+        "feedback": {
+          "capabilities": [
+            "toast",
+            "empty-state",
+            "skeleton"
+          ],
+          "required": true
+        }
+      },
+      "composition": {
+        "root": "PipelineBoard",
+        "children": [
+          "StageSummaryStrip",
+          {
+            "name": "StageColumn",
+            "children": [
+              "StageHeader",
+              "WeightedTotal",
+              "DealCard"
+            ]
+          },
+          {
+            "name": "DealCard",
+            "children": [
+              "CompanyCell",
+              "DealValue",
+              "ProbabilityBar",
+              "OwnerAvatar",
+              "StaleIndicator"
+            ]
+          }
+        ]
+      },
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "optimistic",
+        "disabled"
+      ],
+      "responsive": {
+        "1280": "columns with per-stage totals",
+        "768": "stage tabs + list",
+        "390": "list-only with stage picker"
+      },
+      "qa": [
+        "Stage defaults update probability and log activity",
+        "Weighted total convention named on screen",
+        "Stale deals flagged with age, not alarm color"
+      ]
+    },
+    {
+      "id": "portfolio-overview",
+      "title": "Portfolio overview",
+      "domain": "web3",
+      "intent_signals": [
+        "portfolio",
+        "holdings",
+        "crypto portfolio",
+        "allocation",
+        "positions",
+        "wallet dashboard",
+        "balance"
+      ],
+      "archetype": "analytics",
+      "context": "default-saas",
+      "density": "compact",
+      "budget": {
+        "visual": 22,
+        "motion": 10
+      },
+      "layers": {
+        "shell": {
+          "capabilities": [
+            "sidebar",
+            "navigation"
+          ],
+          "required": true
+        },
+        "header": {
+          "capabilities": [
+            "balance-display",
+            "action",
+            "status"
+          ],
+          "required": true
+        },
+        "content": {
+          "capabilities": [
+            "portfolio",
+            "allocation",
+            "price-chart",
+            "kpi"
+          ],
+          "required": true
+        },
+        "secondary": {
+          "capabilities": [
+            "data-table",
+            "sortable",
+            "transaction-history"
+          ],
+          "required": false
+        },
+        "interaction": {
+          "capabilities": [
+            "activity-feed",
+            "drawer"
+          ],
+          "required": false
+        },
+        "feedback": {
+          "capabilities": [
+            "loading",
+            "empty-state",
+            "toast"
+          ],
+          "required": true
+        }
+      },
+      "composition": {
+        "root": "PortfolioOverview",
+        "children": [
+          {
+            "name": "BalanceHeader",
+            "children": [
+              "BalanceDisplay",
+              "ChangeBadge",
+              "ActionButtons"
+            ]
+          },
+          {
+            "name": "AllocationPanel",
+            "children": [
+              "AllocationChart",
+              "Legend",
+              "AssetList"
+            ]
+          },
+          {
+            "name": "ValueChart",
+            "children": [
+              "PriceChart",
+              "IntervalTabs",
+              "Tooltip"
+            ]
+          },
+          {
+            "name": "PositionsTable",
+            "children": [
+              "PositionCells",
+              "TrendBadge",
+              "RowActions"
+            ]
+          },
+          "ActivityFeed"
+        ]
+      },
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "stale",
+        "refreshing",
+        "partial"
+      ],
+      "responsive": {
+        "1280": "allocation + value chart side by side; positions full width",
+        "1024": "allocation above chart; positions below",
+        "768": "chart full width; table priority columns (asset, value, change)",
+        "390": "balance header first; allocation condensed; positions as rows with value first"
+      },
+      "qa": [
+        "Portfolio value equals the sum of position values",
+        "Allocation shares sum to ~100%",
+        "Change badges use text + icon, never color alone",
+        "No animated counters on every value"
+      ]
+    },
+    {
+      "id": "project-board",
+      "title": "Project management",
+      "intent_signals": [
+        "project management",
+        "projects",
+        "tasks",
+        "issues",
+        "sprints",
+        "backlog",
+        "assignees",
+        "due dates",
+        "roadmap"
+      ],
+      "archetype": "kanban",
+      "context": "dense-enterprise",
+      "density": "compact",
+      "budget": {
+        "visual": 16,
+        "motion": 10
+      },
+      "layers": {
+        "shell": {
+          "capabilities": [
+            "sidebar",
+            "navigation"
+          ],
+          "required": true
+        },
+        "header": {
+          "capabilities": [
+            "segmented-control",
+            "action"
+          ],
+          "required": true
+        },
+        "toolbar": {
+          "capabilities": [
+            "search",
+            "filterable",
+            "saved-views",
+            "sortable"
+          ],
+          "required": true
+        },
+        "content": {
+          "capabilities": [
+            "kanban",
+            "data-table",
+            "drag-and-drop"
+          ],
+          "required": true
+        },
+        "interaction": {
+          "capabilities": [
+            "drawer",
+            "prompt-input",
+            "file-upload"
+          ],
+          "required": true
+        },
+        "feedback": {
+          "capabilities": [
+            "toast",
+            "empty-state",
+            "skeleton"
+          ],
+          "required": true
+        }
+      },
+      "composition": {
+        "root": "ProjectBoard",
+        "children": [
+          "ViewSwitcher",
+          "SprintFilter",
+          {
+            "name": "Board",
+            "children": [
+              "Column",
+              "TaskCard",
+              "QuickAdd"
+            ]
+          },
+          {
+            "name": "TaskList",
+            "children": [
+              "TaskRow",
+              "StatusCell",
+              "AssigneeCell",
+              "PriorityCell",
+              "DueCell"
+            ]
+          },
+          "TaskDrawer",
+          "ActivityPanel"
+        ]
+      },
+      "states": [
+        "loading",
+        "empty",
+        "no-results",
+        "error",
+        "optimistic",
+        "permission"
+      ],
+      "responsive": {
+        "1280": "board + list toggle",
+        "1024": "3 columns + scroll",
+        "768": "list view priority",
+        "390": "list rows + status menu"
+      },
+      "qa": [
+        "Board and list are the same data",
+        "Task detail edits preserve list position",
+        "Overdue uses text + icon",
+        "Optimistic reorder/move rolls back visibly"
+      ]
+    },
+    {
+      "id": "search",
+      "title": "Search results",
+      "intent_signals": [
+        "search results",
+        "find",
+        "lookup",
+        "query",
+        "search page",
+        "search everything"
+      ],
+      "archetype": "search",
+      "context": "default-saas",
+      "density": "default",
+      "budget": {
+        "visual": 10,
+        "motion": 6
+      },
+      "layers": {
+        "header": {
+          "capabilities": [
+            "search",
+            "command-menu"
+          ],
+          "required": true
+        },
+        "toolbar": {
+          "capabilities": [
+            "filterable",
+            "saved-views"
+          ],
+          "required": true
+        },
+        "content": {
+          "capabilities": [
+            "data-table",
+            "empty-state"
+          ],
+          "required": true
+        },
+        "feedback": {
+          "capabilities": [
+            "skeleton",
+            "empty-state"
+          ],
+          "required": true
+        }
+      },
+      "composition": {
+        "root": "SearchPage",
+        "children": [
+          "SearchBar",
+          "FacetSidebar",
+          "ResultTabs",
+          {
+            "name": "ResultTypeGroup",
+            "children": [
+              "ResultRow",
+              "ResultSnippet",
+              "ResultBadge",
+              "EntityThumbnail"
+            ]
+          },
+          "ResultPagination"
+        ]
+      },
+      "states": [
+        "default",
+        "loading",
+        "no-results",
+        "error"
+      ],
+      "responsive": {
+        "1280": "facets left + results",
+        "1024": "facets popover",
+        "768": "single column",
+        "390": "full-screen search with recent queries"
+      },
+      "qa": [
+        "Query in URL and input",
+        "Highlight matched text",
+        "Empty search shows recents/suggestions not a blank page",
+        "Keyboard through all results"
+      ]
+    },
+    {
+      "id": "settings",
+      "title": "Settings",
+      "intent_signals": [
+        "settings",
+        "preferences",
+        "configuration",
+        "profile",
+        "workspace settings",
+        "account settings",
+        "security settings",
+        "integrations",
+        "api keys"
+      ],
+      "archetype": "settings",
+      "context": "default-saas",
+      "density": "comfortable",
+      "budget": {
+        "visual": 6,
+        "motion": 4
+      },
+      "layers": {
+        "shell": {
+          "capabilities": [
+            "sidebar",
+            "navigation"
+          ],
+          "required": true
+        },
+        "header": {
+          "capabilities": [
+            "tabs",
+            "navigation"
+          ],
+          "required": true
+        },
+        "content": {
+          "capabilities": [
+            "form",
+            "input",
+            "select",
+            "switch",
+            "form-validation"
+          ],
+          "required": true
+        },
+        "secondary": {
+          "capabilities": [
+            "alert",
+            "dialog",
+            "approval"
+          ],
+          "required": false
+        },
+        "feedback": {
+          "capabilities": [
+            "toast",
+            "skeleton",
+            "alert"
+          ],
+          "required": true
+        }
+      },
+      "composition": {
+        "root": "SettingsPage",
+        "children": [
+          "SectionNav",
+          {
+            "name": "SettingsSection",
+            "children": [
+              "SectionTitle",
+              "SectionDescription",
+              "FieldGroup",
+              "HelperText",
+              "FieldError"
+            ]
+          },
+          "SaveBar",
+          "DangerZone"
+        ]
+      },
+      "states": [
+        "loading",
+        "empty",
+        "clean",
+        "dirty",
+        "saving",
+        "saved",
+        "error",
+        "validation-error",
+        "permission"
+      ],
+      "responsive": {
+        "1280": "side nav + 640-720px column",
+        "1024": "tabs above content",
+        "768": "single column + sticky save",
+        "390": "accordion sections, 40px targets"
+      },
+      "qa": [
+        "Exactly one save pattern app-wide",
+        "Toggle effects stated inline",
+        "Errors at the field with focus move",
+        "Read-only variants with reasons"
+      ]
+    },
+    {
+      "id": "swap-interface",
+      "title": "Swap interface",
+      "domain": "trading",
+      "intent_signals": [
+        "swap",
+        "swap screen",
+        "swap interface",
+        "exchange tokens",
+        "convert token",
+        "dex"
+      ],
+      "archetype": "workspace",
+      "context": "default-saas",
+      "density": "default",
+      "budget": {
+        "visual": 16,
+        "motion": 10
+      },
+      "layers": {
+        "shell": {
+          "capabilities": [
+            "navigation",
+            "topbar"
+          ],
+          "required": true
+        },
+        "header": {
+          "capabilities": [
+            "status",
+            "action"
+          ],
+          "required": true
+        },
+        "content": {
+          "capabilities": [
+            "swap",
+            "token-input",
+            "route-summary"
+          ],
+          "required": true
+        },
+        "secondary": {
+          "capabilities": [
+            "price-chart",
+            "transaction-history"
+          ],
+          "required": false
+        },
+        "interaction": {
+          "capabilities": [
+            "slippage",
+            "priority-fee",
+            "transaction-toast",
+            "tabs"
+          ],
+          "required": false
+        },
+        "feedback": {
+          "capabilities": [
+            "loading",
+            "empty-state",
+            "toast"
+          ],
+          "required": true
+        }
+      },
+      "composition": {
+        "root": "SwapInterface",
+        "children": [
+          {
+            "name": "SwapPanel",
+            "children": [
+              "TokenInput",
+              "TokenPair",
+              "FlipButton",
+              "RouteSummary",
+              "SwapAction"
+            ]
+          },
+          {
+            "name": "SettingsPanel",
+            "children": [
+              "SlippageControl",
+              "PriorityFee",
+              "RoutePreference"
+            ]
+          },
+          {
+            "name": "MarketContext",
+            "children": [
+              "PriceChart",
+              "PriceTicker"
+            ]
+          },
+          "TxnHistory"
+        ]
+      },
+      "states": [
+        "loading",
+        "signature-required",
+        "confirming",
+        "error",
+        "empty",
+        "rate-limited"
+      ],
+      "responsive": {
+        "1280": "swap panel + settings rail + market context",
+        "1024": "market context below the swap panel",
+        "768": "swap panel first; settings in a collapsible",
+        "390": "swap panel only; settings and history behind tabs"
+      },
+      "qa": [
+        "Exact output amount with price impact disclosed before confirm",
+        "Slippage and priority fee are visible, not buried, when they change the quote",
+        "Signature-required and confirming states are distinct; never a spinner alone",
+        "Failed swap explains the reason and preserves the entered amounts"
+      ]
+    },
+    {
+      "id": "timeline",
+      "title": "Timeline (vertical history)",
+      "intent_signals": [
+        "timeline",
+        "history",
+        "changelog",
+        "journey",
+        "milestones",
+        "status history",
+        "stage history"
+      ],
+      "archetype": "timeline",
+      "context": "default-saas",
+      "density": "default",
+      "budget": {
+        "visual": 8,
+        "motion": 8
+      },
+      "layers": {
+        "content": {
+          "capabilities": [
+            "timeline",
+            "activity-feed"
+          ],
+          "required": true
+        },
+        "feedback": {
+          "capabilities": [
+            "skeleton",
+            "empty-state"
+          ],
+          "required": true
+        }
+      },
+      "composition": {
+        "root": "Timeline",
+        "children": [
+          {
+            "name": "TimelineItem",
+            "children": [
+              "MarkerIcon",
+              "EventTitle",
+              "EventDescription",
+              "Timestamp",
+              "ActorChip"
+            ]
+          }
+        ]
+      },
+      "states": [
+        "loading",
+        "empty",
+        "error"
+      ],
+      "responsive": {
+        "1280": "connector line + generous spacing",
+        "768": "compact spacing",
+        "390": "single column, timestamps inline"
+      },
+      "qa": [
+        "Chronology clear (newest first or labeled)",
+        "Markers distinguish event types",
+        "Decorative connectors aria-hidden"
+      ]
+    },
+    {
+      "id": "token-overview",
+      "title": "Token overview",
+      "domain": "web3",
+      "intent_signals": [
+        "token",
+        "token page",
+        "token detail",
+        "asset page",
+        "token dashboard",
+        "token price"
+      ],
+      "archetype": "detail",
+      "context": "default-saas",
+      "density": "compact",
+      "budget": {
+        "visual": 18,
+        "motion": 8
+      },
+      "layers": {
+        "shell": {
+          "capabilities": [
+            "navigation",
+            "topbar"
+          ],
+          "required": true
+        },
+        "header": {
+          "capabilities": [
+            "token-card",
+            "crypto-price",
+            "action"
+          ],
+          "required": true
+        },
+        "content": {
+          "capabilities": [
+            "price-chart",
+            "kpi",
+            "trend"
+          ],
+          "required": true
+        },
+        "secondary": {
+          "capabilities": [
+            "data-table",
+            "sortable",
+            "activity-feed"
+          ],
+          "required": false
+        },
+        "interaction": {
+          "capabilities": [
+            "token-input",
+            "transaction-toast",
+            "tabs"
+          ],
+          "required": false
+        },
+        "feedback": {
+          "capabilities": [
+            "loading",
+            "empty-state",
+            "toast"
+          ],
+          "required": true
+        }
+      },
+      "composition": {
+        "root": "TokenOverview",
+        "children": [
+          {
+            "name": "TokenHeader",
+            "children": [
+              "TokenIcon",
+              "PriceDisplay",
+              "ChangeBadge",
+              "BuySellActions"
+            ]
+          },
+          {
+            "name": "PricePanel",
+            "children": [
+              "PriceChart",
+              "IntervalTabs",
+              "VolumeBars"
+            ]
+          },
+          {
+            "name": "StatsBand",
+            "children": [
+              "MarketCap",
+              "Volume",
+              "Holders",
+              "Supply"
+            ]
+          },
+          {
+            "name": "HoldersTable",
+            "children": [
+              "AddressDisplay",
+              "BalanceCell",
+              "ShareBar"
+            ]
+          },
+          "TxnTable"
+        ]
+      },
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "stale",
+        "partial",
+        "refreshing"
+      ],
+      "responsive": {
+        "1280": "chart + stats + holders + txns",
+        "1024": "stats wrap to two rows",
+        "768": "chart full width, holders priority columns",
+        "390": "price header sticky, stats as compact list, txns condensed"
+      },
+      "qa": [
+        "Price precision respects asset conventions (stablecoins 2-4 dp)",
+        "Chart interval change refetches; empty period renders an axis frame",
+        "Market cap equals price x circulating supply",
+        "No price chart on an asset that has no market data - show an explanation instead"
+      ]
+    },
+    {
+      "id": "trading-terminal",
+      "title": "Trading terminal",
+      "domain": "trading",
+      "intent_signals": [
+        "trading terminal",
+        "trading dashboard",
+        "order book",
+        "leverage",
+        "futures",
+        "perps",
+        "candlestick"
+      ],
+      "archetype": "dashboard",
+      "context": "default-saas",
+      "density": "compact",
+      "budget": {
+        "visual": 20,
+        "motion": 12
+      },
+      "layers": {
+        "shell": {
+          "capabilities": [
+            "sidebar",
+            "navigation"
+          ],
+          "required": true
+        },
+        "header": {
+          "capabilities": [
+            "crypto-price",
+            "status",
+            "select"
+          ],
+          "required": true
+        },
+        "toolbar": {
+          "capabilities": [
+            "tabs",
+            "filterable"
+          ],
+          "required": false
+        },
+        "content": {
+          "capabilities": [
+            "price-chart",
+            "order-book",
+            "trade-action",
+            "order-form"
+          ],
+          "required": true
+        },
+        "secondary": {
+          "capabilities": [
+            "data-table",
+            "sortable",
+            "portfolio"
+          ],
+          "required": false
+        },
+        "interaction": {
+          "capabilities": [
+            "leverage",
+            "slider",
+            "action"
+          ],
+          "required": false
+        },
+        "feedback": {
+          "capabilities": [
+            "skeleton",
+            "empty-state",
+            "toast"
+          ],
+          "required": true
+        }
+      },
+      "composition": {
+        "root": "TradingTerminal",
+        "children": [
+          {
+            "name": "MarketHeader",
+            "children": [
+              "AssetPair",
+              "PriceDisplay",
+              "ChangeBadge",
+              "IntervalSelect"
+            ]
+          },
+          {
+            "name": "ChartPanel",
+            "children": [
+              "PriceChart",
+              "Indicators",
+              "CrosshairTooltip"
+            ]
+          },
+          {
+            "name": "OrderBookPanel",
+            "children": [
+              "Asks",
+              "Spread",
+              "Bids",
+              "DepthBar"
+            ]
+          },
+          {
+            "name": "OrderTicket",
+            "children": [
+              "SideToggle",
+              "OrderForm",
+              "LeverageSlider",
+              "TradeButtons"
+            ]
+          },
+          {
+            "name": "PositionsPanel",
+            "children": [
+              "PositionsTable",
+              "PnlCells",
+              "CloseActions"
+            ]
+          }
+        ]
+      },
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "partial",
+        "stale",
+        "confirming"
+      ],
+      "responsive": {
+        "1280": "chart + book + ticket three-zone; positions below chart",
+        "1024": "book collapses under the chart; ticket stays right",
+        "768": "chart + ticket only; book and positions behind tabs",
+        "390": "ticket-first; chart condensed; book hidden"
+      },
+      "qa": [
+        "Order prices, sizes and totals align right with tabular numerals",
+        "Leverage changes recompute margin and liquidation estimates",
+        "Book rows update in place without layout shift",
+        "One primary action per ticket (Buy or Sell context), never two loud buttons"
+      ]
+    },
+    {
+      "id": "transaction-monitor",
+      "title": "Transaction monitor",
+      "domain": "web3",
+      "intent_signals": [
+        "transactions",
+        "transaction monitor",
+        "transaction history",
+        "tx",
+        "confirmations",
+        "signature"
+      ],
+      "archetype": "monitoring",
+      "context": "default-saas",
+      "density": "compact",
+      "budget": {
+        "visual": 14,
+        "motion": 8
+      },
+      "layers": {
+        "shell": {
+          "capabilities": [
+            "sidebar",
+            "navigation"
+          ],
+          "required": true
+        },
+        "header": {
+          "capabilities": [
+            "status",
+            "action"
+          ],
+          "required": true
+        },
+        "toolbar": {
+          "capabilities": [
+            "search",
+            "filterable"
+          ],
+          "required": true
+        },
+        "content": {
+          "capabilities": [
+            "transaction-history",
+            "transaction-status",
+            "data-table",
+            "signature-status"
+          ],
+          "required": true
+        },
+        "secondary": {
+          "capabilities": [
+            "timeline",
+            "activity-feed"
+          ],
+          "required": false
+        },
+        "interaction": {
+          "capabilities": [
+            "drawer",
+            "transaction-toast"
+          ],
+          "required": false
+        },
+        "feedback": {
+          "capabilities": [
+            "loading",
+            "empty-state",
+            "toast"
+          ],
+          "required": true
+        }
+      },
+      "composition": {
+        "root": "TransactionMonitor",
+        "children": [
+          {
+            "name": "MonitorHeader",
+            "children": [
+              "NetworkStatus",
+              "PendingCount",
+              "AutoRefreshToggle"
+            ]
+          },
+          {
+            "name": "Toolbar",
+            "children": [
+              "Search",
+              "StatusFilter",
+              "DateRange"
+            ]
+          },
+          {
+            "name": "TxnTable",
+            "children": [
+              "SignatureCell",
+              "TypeCell",
+              "AmountCell",
+              "StatusBadge",
+              "FeeCell",
+              "TimeCell"
+            ]
+          },
+          {
+            "name": "ReceiptPanel",
+            "children": [
+              "TxnStatus",
+              "Confirmations",
+              "SignatureDisplay",
+              "FeeBreakdown"
+            ]
+          }
+        ]
+      },
+      "states": [
+        "loading",
+        "empty",
+        "no-results",
+        "error",
+        "confirming",
+        "dropped",
+        "finalized"
+      ],
+      "responsive": {
+        "1280": "table + receipt inspector",
+        "1024": "receipt as a drawer",
+        "768": "priority columns (status, type, amount, time)",
+        "390": "rows condensed with status first; receipt full screen"
+      },
+      "qa": [
+        "Pending, confirming, dropped and finalized are visually distinct states with text",
+        "Signature is monospace, truncated, copyable, with the full value available",
+        "Fee and amount precision match the asset; failed txns show the failure reason",
+        "Auto-refresh never steals scroll or resets filters"
+      ]
+    },
+    {
+      "id": "user-management",
+      "title": "User & role management",
+      "intent_signals": [
+        "users",
+        "members",
+        "roles",
+        "permissions",
+        "teams",
+        "invites",
+        "access",
+        "admin panel"
+      ],
+      "archetype": "workspace",
+      "context": "dense-enterprise",
+      "density": "compact",
+      "budget": {
+        "visual": 10,
+        "motion": 6
+      },
+      "layers": {
+        "shell": {
+          "capabilities": [
+            "sidebar",
+            "navigation"
+          ],
+          "required": true
+        },
+        "header": {
+          "capabilities": [
+            "action"
+          ],
+          "required": true
+        },
+        "toolbar": {
+          "capabilities": [
+            "search",
+            "filterable",
+            "saved-views"
+          ],
+          "required": true
+        },
+        "content": {
+          "capabilities": [
+            "data-table",
+            "selectable",
+            "bulk-actions",
+            "pagination"
+          ],
+          "required": true
+        },
+        "interaction": {
+          "capabilities": [
+            "dialog",
+            "select",
+            "approval"
+          ],
+          "required": true
+        },
+        "feedback": {
+          "capabilities": [
+            "toast",
+            "empty-state",
+            "skeleton"
+          ],
+          "required": true
+        }
+      },
+      "composition": {
+        "root": "UserManagement",
+        "children": [
+          "InviteButton",
+          "InviteDialog",
+          {
+            "name": "MembersTable",
+            "children": [
+              "MemberCell",
+              "RoleSelect",
+              "StatusBadge",
+              "LastActiveCell",
+              "RowMenu"
+            ]
+          },
+          "BulkRoleBar",
+          "PendingInvitesPanel",
+          "RoleEditor",
+          "PermissionMatrix"
+        ]
+      },
+      "states": [
+        "loading",
+        "empty",
+        "no-results",
+        "error",
+        "permission"
+      ],
+      "responsive": {
+        "1280": "full table + role editor panel",
+        "1024": "drop last-active",
+        "768": "member cards",
+        "390": "cards + role menu"
+      },
+      "qa": [
+        "Bulk role change confirmed with target list",
+        "Permission matrix previews effective access",
+        "Invites show expiry + resend",
+        "Read-only state for non-admins"
+      ]
+    },
+    {
+      "id": "wallet-dashboard",
+      "title": "Wallet dashboard",
+      "domain": "web3",
+      "intent_signals": [
+        "wallet",
+        "wallet dashboard",
+        "connect wallet",
+        "wallet overview",
+        "account dashboard",
+        "balances"
+      ],
+      "archetype": "workspace",
+      "context": "default-saas",
+      "density": "compact",
+      "budget": {
+        "visual": 20,
+        "motion": 10
+      },
+      "layers": {
+        "shell": {
+          "capabilities": [
+            "sidebar",
+            "navigation"
+          ],
+          "required": true
+        },
+        "header": {
+          "capabilities": [
+            "wallet-card",
+            "wallet-connect",
+            "status"
+          ],
+          "required": true
+        },
+        "content": {
+          "capabilities": [
+            "balance-display",
+            "token-card",
+            "blockchain-activity"
+          ],
+          "required": true
+        },
+        "secondary": {
+          "capabilities": [
+            "transaction-history",
+            "qr-code"
+          ],
+          "required": false
+        },
+        "interaction": {
+          "capabilities": [
+            "wallet-switcher",
+            "transaction-toast",
+            "drawer"
+          ],
+          "required": false
+        },
+        "feedback": {
+          "capabilities": [
+            "loading",
+            "empty-state",
+            "toast"
+          ],
+          "required": true
+        }
+      },
+      "composition": {
+        "root": "WalletDashboard",
+        "children": [
+          {
+            "name": "WalletHeader",
+            "children": [
+              "WalletCard",
+              "ConnectButton",
+              "NetworkStatus"
+            ]
+          },
+          {
+            "name": "BalanceBand",
+            "children": [
+              "BalanceDisplay",
+              "ChangeBadge",
+              "QuickActions"
+            ]
+          },
+          {
+            "name": "TokenList",
+            "children": [
+              "TokenCard",
+              "TokenIconGroup",
+              "BalanceDisplay"
+            ]
+          },
+          {
+            "name": "ActivityPanel",
+            "children": [
+              "TxnTable",
+              "ActivityFeed",
+              "ReceiveQR"
+            ]
+          }
+        ]
+      },
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "wallet-disconnected",
+        "refreshing",
+        "partial"
+      ],
+      "responsive": {
+        "1280": "wallet card + balance band + token list + activity",
+        "1024": "activity moves below the token list",
+        "768": "balances first, token list priority columns",
+        "390": "wallet card and balances first; actions sticky; activity condensed"
+      },
+      "qa": [
+        "Addresses truncated with copy affordance and full value on hover",
+        "Disconnected wallet state explains how to connect",
+        "Token amounts respect mint decimals; USD values derive from price x amount",
+        "Network status is text + icon, not a colored dot only"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "description": "Anti-generic engine 2.0. Detects the visual signatures of AI-generated dashboards. Detection alone is never the fix: recover by restructuring composition, hierarchy and data representation - never by adding decoration.",
+  "hard_rules": [
+    "Do not default every dashboard to a 4-card KPI row + large chart + table.",
+    "Equal visual weight everywhere means no hierarchy: the page must have one dominant element.",
+    "Decoration is not recovery. If an anti-generic rule triggers, change composition, hierarchy or data treatment."
+  ],
+  "issues": [
+    {"id": "KPI_ROW_DEFAULT", "label": "Unjustified 4-card KPI row", "signals": ["exactly four equal metric cards", "no dominant primary metric", "metrics with different units forced into one row"], "severity": "high", "recovery": ["promote the primary metric into the main surface", "reduce the rest to a compact strip or inline metrics", "or drop the row and let the work surface own the page"]},
+    {"id": "REPEATED_CARD_ANATOMY", "label": "Repeated identical card anatomy", "signals": ["more than 2 cards sharing title + value + delta structure", "cards repeated across page regions"], "severity": "high", "recovery": ["merge into a grouped surface with a shared header", "vary treatment: one hero metric + supporting strip", "replace one card with an inline metric"]},
+    {"id": "CARD_SOUP", "label": "Dashboard built entirely from cards", "signals": ["every region wrapped in a card", "nested cards", "cards with a single line of content"], "severity": "high", "recovery": ["remove boundaries that carry no meaning", "use dividers and section titles", "let tables/charts sit on the page surface"]},
+    {"id": "EQUAL_WEIGHT", "label": "Everything equally prominent", "signals": ["same font weight/size for titles and metrics", "no dominant element per region", "every section with identical padding and emphasis"], "severity": "high", "recovery": ["assign visual_weight per region", "promote the primary insight, demote metadata", "use weight + color + spacing, not size alone"]},
+    {"id": "GRADIENT_ABUSE", "label": "Decorative gradients", "signals": ["gradient backgrounds on data surfaces", "rainbow chart series", "glow effects around metrics"], "severity": "medium", "recovery": ["flat surfaces + one accent", "token-based chart palette", "remove glow"]},
+    {"id": "GIANT_RADIUS", "label": "Oversized radii", "signals": ["radius > 16 on containers", "pill-shaped cards"], "severity": "medium", "recovery": ["6 control / 10 card / 14 overlay ladder"]},
+    {"id": "ICON_SQUARE_SPAM", "label": "Icon-in-square repeated", "signals": ["every card/list item led by a rounded icon tile", "identical icon chips everywhere"], "severity": "medium", "recovery": ["use icons only where they aid scanning", "vary or remove the icon treatment"]},
+    {"id": "CENTERED_EVERYTHING", "label": "Everything centered", "signals": ["centered headings, metrics, tables", "symmetric card text"], "severity": "medium", "recovery": ["left-align content; right-align numbers", "reserve centering for empty states"]},
+    {"id": "UNIFORM_TYPE_WEIGHT", "label": "One type weight", "signals": ["body and titles share weight", "semibold applied broadly"], "severity": "medium", "recovery": ["role-based type scale with weight contrast", "avoid excessive semibold/bold"]},
+    {"id": "MEANINGLESS_TINY_CHARTS", "label": "Decorative micro-charts", "signals": ["sparklines with no reference or scale", "charts smaller than 120px that answer nothing"], "severity": "medium", "recovery": ["delete the chart or replace with the number", "if kept, add a comparison baseline"]},
+    {"id": "RANDOM_BADGES", "label": "Random colored badges", "signals": ["badge hues without semantic mapping", "more than 5 status hues on screen"], "severity": "medium", "recovery": ["map colors to states only", "neutral default; text + icon with color"]},
+    {"id": "OVERSIZED_TITLE", "label": "Oversized page title / empty header", "signals": ["title above 24px in an app surface", "header band with one line and lots of air"], "severity": "medium", "recovery": ["20/28 page title", "collapse the header into the toolbar"]},
+    {"id": "FAKE_DATA", "label": "Fake or placeholder data", "signals": ["lorem ipsum", "User 1 / Company A / Acme", "random uncorrelated numbers", "all-green statuses"], "severity": "high", "recovery": ["seeded correlated data (seed_data.py)", "plausible names, dates and units", "mix of statuses including failures"]},
+    {"id": "DECORATIVE_MOTION", "label": "Motion without function", "signals": ["ambient animation in the product", "animation on every number", "hover effects with no state meaning"], "severity": "medium", "recovery": ["state transitions only", "at most one animated metric accent per page"]},
+    {"id": "CARD_IN_CARD", "label": "Card inside a card", "signals": ["nested bordered containers", "panels inside panels"], "severity": "medium", "recovery": ["flatten; divider + section title"]},
+    {"id": "HUGE_ROWS", "label": "Oversized table rows", "signals": ["row heights > 52 in dense products", "single-value rows with large padding"], "severity": "medium", "recovery": ["40-44px rows in compact products", "reduce padding to the density tier"]},
+    {"id": "GLASS_EVERYWHERE", "label": "Unnecessary glassmorphism", "signals": ["backdrop blur on data surfaces", "translucent panels behind text"], "severity": "medium", "recovery": ["opaque surfaces; glass only for overlays or one deliberate hero moment", "verify contrast"]},
+    {"id": "UNIFORM_GRID", "label": "Overly uniform grid", "signals": ["everything in one repeated column/row size", "no primary surface spanning wider"], "severity": "low", "recovery": ["asymmetric spans for the primary surface", "vary region density"]},
+    {"id": "SECTION_CONTAINER_SPAM", "label": "Excessive section containers", "signals": ["every subsection boxed", "containers with a single control"], "severity": "medium", "recovery": ["group by question, not by widget", "remove the boundary and space the group"]},
+    {"id": "TWENTYFIRST_COMPONENT_COLLAGE", "label": "Marketplace component collage", "signals": ["more than three live-provider components on one surface", "multiple authors with visibly foreign styles", "marketplace styles remain unnormalized"], "severity": "high", "recovery": ["reduce external components to the few that materially improve the screen", "normalize styling until library origins are invisible", "replace low-value externals with project primitives"]},
+    {"id": "TWENTYFIRST_PRIMITIVE_REPLACEMENT", "label": "Marketplace replaces stable project primitives", "signals": ["provider candidate provides button/input/dialog/table capabilities", "project primitive already covers the capability"], "severity": "high", "recovery": ["reuse the project or foundation primitive", "only adopt an external primitive when it fixes a real functional gap"]},
+    {"id": "TWENTYFIRST_DEPENDENCY_SPIKE", "label": "Marketplace dependency spike", "signals": ["one surface adds two or more major runtime packages", "heavy runtime used for a trivial visual effect"], "severity": "high", "recovery": ["prefer lighter candidates", "replace heavy runtime effects with CSS", "drop low-value external components"]},
+    {"id": "TWENTYFIRST_STYLE_DRIFT", "label": "Marketplace style drift", "signals": ["external component keeps foreign radius, gradient, font, shadow or motion", "component visibly breaks product coherence"], "severity": "medium", "recovery": ["normalize tokens, radius, typography, motion and focus states", "remove the component if normalization is not economical"]},
+    {"id": "TWENTYFIRST_SEARCH_SPAM", "label": "Marketplace search spam", "signals": ["duplicate or repeated queries", "aesthetic-only queries", "repeated retrieval of similar code"], "severity": "medium", "recovery": ["plan two to six capability queries once", "stop searching when the shortlist is sufficient"]},
+    {"id": "WATERMELON_REFERENCE_CLONE", "label": "Composition reference cloned", "signals": ["layout reproduced literally from a dashboard/showcase reference", "reference branding or content surfacing", "no abstraction step recorded"], "severity": "high", "recovery": ["extract abstract grammar (regions, ratios, hierarchy, rhythm)", "rebuild with project components and tokens"]},
+    {"id": "WATERMELON_BLOCK_COLLAGE", "label": "Block collage", "signals": ["multiple unrelated blocks assembled in one page", "no information-story ordering", "mixed visual languages without normalization"], "severity": "high", "recovery": ["order sections by the information story", "drop blocks that answer nothing", "normalize surfaces, spacing and hierarchy"]},
+    {"id": "WATERMELON_TEMPLATE_OVERWRITE", "label": "Template overwrite", "signals": ["template installed or imposed on a mature application", "project shell replaced by template architecture"], "severity": "high", "recovery": ["keep the template as an architecture reference", "reuse at most one section adapted to project tokens"]},
+    {"id": "WATERMELON_ANIMATION_SPAM", "label": "Watermelon animation spam", "signals": ["multiple animated components exceeding the motion budget", "animation added for surface interest", "no reduced-motion handling"], "severity": "medium", "recovery": ["cut to the motion budget", "keep at most one animated accent per surface", "prefer the calm option"]},
+    {"id": "WATERMELON_REFERENCE_AS_COMPONENT", "label": "Reference scored as component", "signals": ["dashboard/showcase/template passed through component scoring", "screen reference treated as install candidate"], "severity": "high", "recovery": ["route by kind and scope", "reclassify the entry as a reference before any scoring"]},
+    {"id": "WATERMELON_PROVIDER_SPAM", "label": "Watermelon query spam", "signals": ["duplicate or repeated API/MCP queries", "re-retrieval of the same entry", "queries exceeding the four-query budget"], "severity": "medium", "recovery": ["plan queries once by scope", "serve cache", "stop when the shortlist is sufficient"]}
+  ],
+  "recovery_playbook": [
+    "Identify the single question the page must answer first.",
+    "Let the region that answers it dominate area + contrast.",
+    "Merge or delete regions that answer nothing.",
+    "Vary density by region (nav/toolbar/table high, metrics medium, empty states low).",
+    "Replace repeated card anatomy with one strong surface + supporting strip.",
+    "Only then adjust typography, spacing and color."
+  ],
+  "kpi_row_justification": {
+    "justified_when": [
+      "3-5 comparable metrics drive the same decision",
+      "metrics share a unit family or comparison period",
+      "one metric is visually primary (larger, or promoted into the main surface)",
+      "the row is not the entire page - a work surface owns the screen"
+    ],
+    "not_justified_when": [
+      "metrics answer different questions",
+      "the page's real job is a table, terminal or timeline",
+      "cards were chosen because 'dashboards have KPI cards'"
+    ]
+  }
+}

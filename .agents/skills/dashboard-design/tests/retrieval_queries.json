@@ -1,0 +1,24 @@
+{
+  "description": "Semantic retrieval regression queries (Phase 18). Each query runs through component_selector with the next-shadcn-app fixture; expectations assert canonical capabilities, candidate presence or graceful compose guidance, and that every surfaced candidate explains itself.",
+  "queries": [
+    {"id": "global-search", "query": "global search", "context": "default-saas", "expect_capability": "global-search"},
+    {"id": "company-list", "query": "company list", "context": "dense-enterprise", "expect_capability": "data-table", "expect_reuse": true},
+    {"id": "financial-kpi", "query": "financial KPI card", "context": "dense-enterprise", "expect_capability": "kpi", "expect_reuse": true},
+    {"id": "activity-feed", "query": "activity feed", "context": "default-saas", "expect_capability": "activity-feed"},
+    {"id": "animated-tabs", "query": "animated tabs", "context": "default-saas", "expect_capability": "tabs"},
+    {"id": "pipeline-visualization", "query": "pipeline visualization", "context": "dense-enterprise", "expect_action": "compose", "expect_capability": "kanban"},
+    {"id": "kanban-board", "query": "kanban board", "context": "dense-enterprise", "expect_action": "compose", "expect_capability": "kanban"},
+    {"id": "entity-drawer", "query": "entity detail drawer", "context": "dense-enterprise", "expect_capability": "drawer"},
+    {"id": "bulk-actions", "query": "bulk actions", "context": "dense-enterprise", "expect_capability": "bulk-actions", "expect_reuse": true},
+    {"id": "saved-views", "query": "saved views", "context": "dense-enterprise", "expect_capability": "saved-views", "expect_reuse": true},
+    {"id": "date-range", "query": "date range filter", "context": "dense-enterprise", "expect_capability": "date-range"},
+    {"id": "ai-execution-timeline", "query": "AI execution timeline", "context": "ai-product", "expect_capability": "timeline"},
+    {"id": "rare-ui-animated-counter", "query": "animated counter", "context": "default-saas", "expect_capability": "animated-number"},
+    {"id": "rare-ui-notification-bell", "query": "notification indicator", "context": "default-saas", "expect_capability": "notification"},
+    {"id": "rare-ui-grid-reveal", "query": "image generation loading", "context": "ai-product", "expect_capability": "progressive-reveal"},
+    {"id": "rare-ui-github-activity", "query": "developer activity", "context": "default-saas", "expect_capability": "contribution-history"},
+    {"id": "rare-ui-task-list", "query": "task checklist", "context": "default-saas", "expect_capability": "task-list"},
+    {"id": "rare-ui-step-player", "query": "workflow steps", "context": "default-saas", "expect_capability": "sequence"},
+    {"id": "rare-ui-delete-button", "query": "inline delete confirmation", "context": "dense-enterprise", "expect_capability": "destructive-action"}
+  ]
+}

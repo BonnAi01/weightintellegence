@@ -1,0 +1,4686 @@
+{
+  "library": "beui",
+  "updated": "2026-09-19",
+  "generator": "manual-curation@1",
+  "items": [
+    {
+      "id": "beui/table",
+      "name": "table",
+      "title": "Virtualized Table",
+      "library": "beui",
+      "category": "motion",
+      "purpose": "Virtualized data table smooth at 10k+ rows with sortable headers, row selection, column resize/reorder and sticky header.",
+      "capabilities": [
+        "data-table",
+        "virtualized-table",
+        "sortable",
+        "selectable",
+        "column-resize",
+        "column-reorder",
+        "sticky-header"
+      ],
+      "best_for": [
+        "large datasets needing virtualization",
+        "ops/monitoring tables",
+        "AI run/event tables"
+      ],
+      "avoid_for": [
+        "replacing an existing project table abstraction",
+        "simple small tables"
+      ],
+      "visual_intensity": 0,
+      "motion_intensity": 1,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Reduced-motion-safe minimal motion; verify row focus and selection keyboard paths in the composed page.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @beui/table",
+      "source": "https://beui.dev/components/motion/table",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/tabs",
+      "name": "tabs",
+      "title": "Tabs",
+      "library": "beui",
+      "category": "motion",
+      "purpose": "Pill, segment or underline tabs with a spring layout indicator.",
+      "capabilities": [
+        "tabs",
+        "segmented-control",
+        "animation"
+      ],
+      "best_for": [
+        "modern SaaS detail views",
+        "view switching where motion fits the brand"
+      ],
+      "avoid_for": [
+        "dense enterprise surfaces with a motion budget of 0-1 (shadcn tabs)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Preserve tablist/tab semantics and arrow-key navigation from the source.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @beui/tabs",
+      "source": "https://beui.dev/components/motion/tabs",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/animated-sidebar",
+      "name": "animated-sidebar",
+      "title": "Animated Sidebar",
+      "library": "beui",
+      "category": "motion",
+      "purpose": "Application sidebar with morphing nested navigation that folds into an icon rail on desktop and a focus-managed sheet on mobile.",
+      "capabilities": [
+        "sidebar",
+        "navigation"
+      ],
+      "best_for": [
+        "modern app shells",
+        "products wanting nav motion without losing structure"
+      ],
+      "avoid_for": [
+        "strictly restrained enterprise shells"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Focus-managed mobile sheet; keep aria-current and nav landmarks.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "install": "npx shadcn@latest add @beui/animated-sidebar",
+      "source": "https://beui.dev/components/motion/animated-sidebar",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/command-palette",
+      "name": "command-palette",
+      "title": "Command Palette",
+      "library": "beui",
+      "category": "blocks",
+      "purpose": "\u2318K palette with fuzzy filter, spring-animated active row and glass surface.",
+      "capabilities": [
+        "command-menu",
+        "keyboard-first",
+        "global-search"
+      ],
+      "best_for": [
+        "app-wide navigation and actions",
+        "entity lookup"
+      ],
+      "avoid_for": [
+        "projects already using shadcn command (project-first)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Keyboard-first by design; verify aria-activedescendant and focus trap in source.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "install": "npx shadcn@latest add @beui/command-palette",
+      "source": "https://beui.dev/components/blocks/command-palette",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/drawer",
+      "name": "drawer",
+      "title": "Drawer",
+      "library": "beui",
+      "category": "motion",
+      "purpose": "Side panel sliding from left or right with spring, backdrop blur, body scroll lock and Esc-to-close.",
+      "capabilities": [
+        "drawer",
+        "sheet"
+      ],
+      "best_for": [
+        "entity detail with context",
+        "filters on mobile",
+        "edit flows"
+      ],
+      "avoid_for": [
+        "multi-step complex workflows (page)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Esc close + scroll lock documented; confirm focus restore in composed usage.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @beui/drawer",
+      "source": "https://beui.dev/components/motion/drawer",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/animated-toast-stack",
+      "name": "animated-toast-stack",
+      "title": "Animated Toast Stack",
+      "library": "beui",
+      "category": "motion",
+      "purpose": "Stacked toasts with status morphs, swipe dismissal, actions and layout-aware motion.",
+      "capabilities": [
+        "toast",
+        "notification"
+      ],
+      "best_for": [
+        "products wanting richer toast choreography than sonner"
+      ],
+      "avoid_for": [
+        "projects already using sonner (do not run two toast systems)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Ensure live-region announcements and swipe is not the only dismiss path.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @beui/animated-toast-stack",
+      "source": "https://beui.dev/components/motion/animated-toast-stack",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/animated-badge",
+      "name": "animated-badge",
+      "title": "Animated Badge",
+      "library": "beui",
+      "category": "motion",
+      "purpose": "Status badge with animated state icons, pulse feedback and compact size variants.",
+      "capabilities": [
+        "badge",
+        "status"
+      ],
+      "best_for": [
+        "live statuses (deploying, syncing, running)",
+        "AI agent states"
+      ],
+      "avoid_for": [
+        "static labels",
+        "dozens per screen (motion noise)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "State must be conveyed by text/icon, not motion alone.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @beui/animated-badge",
+      "source": "https://beui.dev/components/motion/animated-badge",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/number",
+      "name": "number",
+      "title": "Number Animation",
+      "library": "beui",
+      "category": "motion",
+      "purpose": "Animated number primitives: count-up values, rolling tickers, fixed-slot digit swaps.",
+      "capabilities": [
+        "number-animation",
+        "kpi",
+        "metric-delta"
+      ],
+      "best_for": [
+        "KPI cards with live updates",
+        "revenue tickers",
+        "usage counters"
+      ],
+      "avoid_for": [
+        "tables (numbers should be still while scanning)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Tabular numerals; ensure screen readers get the final value, not every tick.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @beui/number",
+      "source": "https://beui.dev/components/motion/number",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/morphing-search",
+      "name": "morphing-search",
+      "title": "Morphing Search",
+      "library": "beui",
+      "category": "blocks",
+      "purpose": "Search field or compact icon that morphs into a glass results surface, openable by click or keyboard shortcut.",
+      "capabilities": [
+        "search",
+        "global-search",
+        "keyboard-first"
+      ],
+      "best_for": [
+        "header search on modern SaaS",
+        "in-page command-ish search"
+      ],
+      "avoid_for": [
+        "table toolbar search (keep it simple and fast)"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Verify focus flow between collapsed and expanded states; Esc to close.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @beui/morphing-search",
+      "source": "https://beui.dev/components/blocks/morphing-search",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/expandable-tabs",
+      "name": "expandable-tabs",
+      "title": "Expandable Tabs",
+      "library": "beui",
+      "category": "blocks",
+      "purpose": "Icon tab bar where the active tab expands into a labelled pill with a morphing panel.",
+      "capabilities": [
+        "tabs",
+        "segmented-control",
+        "navigation"
+      ],
+      "best_for": [
+        "compact view switchers",
+        "mobile-first nav"
+      ],
+      "avoid_for": [
+        "many-tab detail pages (underline tabs read better)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Labels hidden when inactive: ensure accessible names exist on every tab.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "install": "npx shadcn@latest add @beui/expandable-tabs",
+      "source": "https://beui.dev/components/blocks/expandable-tabs",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/infinite-masonry",
+      "name": "infinite-masonry",
+      "title": "Infinite Masonry",
+      "library": "beui",
+      "category": "blocks",
+      "purpose": "Responsive virtualized masonry that measures variable-height cards and loads more on approach.",
+      "capabilities": [
+        "scroll-area",
+        "loading"
+      ],
+      "best_for": [
+        "media/content galleries",
+        "asset libraries"
+      ],
+      "avoid_for": [
+        "record tables",
+        "anything needing stable row scanning"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Infinite scroll needs a 'Load more' fallback for keyboard/AT users.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @beui/infinite-masonry",
+      "source": "https://beui.dev/components/blocks/infinite-masonry",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/bouncy-accordion",
+      "name": "bouncy-accordion",
+      "title": "Bouncy Accordion",
+      "library": "beui",
+      "category": "motion",
+      "purpose": "Single-open accordion with weighted spring and icon rows.",
+      "capabilities": [
+        "accordion"
+      ],
+      "best_for": [
+        "FAQ sections",
+        "settings groups with motion polish"
+      ],
+      "avoid_for": [
+        "dense settings pages (plain sections scan faster)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Reduced-motion-safe per docs; keep button semantics and aria-expanded.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @beui/bouncy-accordion",
+      "source": "https://beui.dev/components/motion/bouncy-accordion",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/adaptive-stepper",
+      "name": "adaptive-stepper",
+      "title": "Adaptive Stepper",
+      "library": "beui",
+      "category": "motion",
+      "purpose": "Numeric stepper whose fixed footprint adapts at min/max while the value rolls between steps.",
+      "capabilities": [
+        "stepper",
+        "form"
+      ],
+      "best_for": [
+        "quantity/seat pickers",
+        "compact numeric editing"
+      ],
+      "avoid_for": [
+        "free numeric input (use input)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Ensure +/- are real buttons with labels and the value is announced.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @beui/adaptive-stepper",
+      "source": "https://beui.dev/components/motion/adaptive-stepper",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/switch",
+      "name": "switch",
+      "title": "Switch",
+      "library": "beui",
+      "category": "motion",
+      "purpose": "Toggle with spring-driven thumb and press feedback.",
+      "capabilities": [
+        "switch",
+        "form"
+      ],
+      "best_for": [
+        "settings pages in motion-friendly products"
+      ],
+      "avoid_for": [
+        "projects already using shadcn switch"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "role=switch semantics from source; label describes the setting.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @beui/switch",
+      "source": "https://beui.dev/components/motion/switch",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/input",
+      "name": "input",
+      "title": "Input",
+      "library": "beui",
+      "category": "motion",
+      "purpose": "Text input with label, icons, stable error row, error shake and success check draw.",
+      "capabilities": [
+        "input",
+        "form",
+        "form-validation"
+      ],
+      "best_for": [
+        "forms where validation feedback should feel crafted"
+      ],
+      "avoid_for": [
+        "table toolbar search"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Error row must be linked via aria-describedby; shake is visual only.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @beui/input",
+      "source": "https://beui.dev/components/motion/input",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/select",
+      "name": "select",
+      "title": "Select",
+      "library": "beui",
+      "category": "motion",
+      "purpose": "Composable select whose panel unfolds from the trigger; morph variant grows trigger into panel.",
+      "capabilities": [
+        "select",
+        "form"
+      ],
+      "best_for": [
+        "modern form selects",
+        "filter controls in expressive products"
+      ],
+      "avoid_for": [
+        "noisy replacement of a working native/shadcn select"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Verify listbox keyboard behavior; animation must not block typeahead.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @beui/select",
+      "source": "https://beui.dev/components/motion/select",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/combobox",
+      "name": "combobox",
+      "title": "Combobox",
+      "library": "beui",
+      "category": "motion",
+      "purpose": "Searchable combobox with morphing portal, grouped filtering and full keyboard navigation.",
+      "capabilities": [
+        "combobox",
+        "select",
+        "search",
+        "form"
+      ],
+      "best_for": [
+        "owner/assignee pickers",
+        "tag selectors"
+      ],
+      "avoid_for": [
+        "projects already using shadcn combobox"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Documented keyboard navigation; verify aria-activedescendant behavior.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @beui/combobox",
+      "source": "https://beui.dev/components/motion/combobox",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/file-tree",
+      "name": "file-tree",
+      "title": "File Tree",
+      "library": "beui",
+      "category": "motion",
+      "purpose": "Composable file/folder primitives with springing branches, gliding selection and keyboard navigation.",
+      "capabilities": [
+        "tree",
+        "file-tree",
+        "navigation"
+      ],
+      "best_for": [
+        "IDE-like tools",
+        "document workspaces",
+        "agent file changes"
+      ],
+      "avoid_for": [
+        "ordinary nav menus"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "compact"
+      ],
+      "responsive": true,
+      "accessibility": "Complete keyboard navigation documented (treeitem pattern).",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "install": "npx shadcn@latest add @beui/file-tree",
+      "source": "https://beui.dev/components/motion/file-tree",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/message-scroller",
+      "name": "message-scroller",
+      "title": "Message Scroller",
+      "library": "beui",
+      "category": "agents",
+      "purpose": "Reader-aware conversation viewport that follows streamed output at the live edge and releases control when the reader scrolls away.",
+      "capabilities": [
+        "chat",
+        "message",
+        "streaming",
+        "scroll-area"
+      ],
+      "best_for": [
+        "AI chat surfaces",
+        "agent transcript panels"
+      ],
+      "avoid_for": [
+        "comment threads (static lists)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Reader-aware scroll is a11y-conscious; keep live-region announcements calm.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @beui/message-scroller",
+      "source": "https://beui.dev/components/agents/message-scroller",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/prompt-input",
+      "name": "prompt-input",
+      "title": "Prompt Input",
+      "library": "beui",
+      "category": "agents",
+      "purpose": "Auto-growing agent composer with prompt actions, model selection, keyboard submission and animated send/stop states.",
+      "capabilities": [
+        "prompt-input",
+        "chat",
+        "form"
+      ],
+      "best_for": [
+        "AI product composers",
+        "agent instructions"
+      ],
+      "avoid_for": [
+        "comment boxes (use textarea)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Keyboard submission documented; ensure Enter/Shift+Enter behavior and aria-labels.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "install": "npx shadcn@latest add @beui/prompt-input",
+      "source": "https://beui.dev/components/agents/prompt-input",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/agent-activity",
+      "name": "agent-activity",
+      "title": "Agent Activity",
+      "library": "beui",
+      "category": "agents",
+      "purpose": "Adaptive activity stream for reasoning, searches, tool calls, structured execution traces or a chronological mix.",
+      "capabilities": [
+        "agent-activity",
+        "tool-call",
+        "timeline",
+        "activity-feed"
+      ],
+      "best_for": [
+        "agent run views",
+        "AI monitoring dashboards",
+        "execution traces"
+      ],
+      "avoid_for": [
+        "human activity feeds (passive markup is lighter)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Ensure streaming additions are announced politely and not focus-stealing.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @beui/agent-activity",
+      "source": "https://beui.dev/components/agents/agent-activity",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/tool-result",
+      "name": "tool-result",
+      "title": "Tool Result",
+      "library": "beui",
+      "category": "agents",
+      "purpose": "Execution disclosure for terminal output and request responses that collapses into a compact completed state.",
+      "capabilities": [
+        "tool-call",
+        "code-block",
+        "terminal",
+        "logging"
+      ],
+      "best_for": [
+        "agent tool call results",
+        "debug panels in AI tools"
+      ],
+      "avoid_for": [
+        "generic log viewers (virtualized table better)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Disclosure control must be a button; content readable when expanded.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @beui/tool-result",
+      "source": "https://beui.dev/components/agents/tool-result",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/approval-card",
+      "name": "approval-card",
+      "title": "Approval Card",
+      "library": "beui",
+      "category": "agents",
+      "purpose": "Human-in-the-loop decision surface for approvals, multi-choice questions, custom responses and multi-step review.",
+      "capabilities": [
+        "approval",
+        "checklist",
+        "action"
+      ],
+      "best_for": [
+        "agent permission requests",
+        "review queues in AI products"
+      ],
+      "avoid_for": [
+        "generic confirm dialogs"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Decision state must be explicit after choosing; no color-only outcomes.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @beui/approval-card",
+      "source": "https://beui.dev/components/agents/approval-card",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/file-diff",
+      "name": "file-diff",
+      "title": "File Diff",
+      "library": "beui",
+      "category": "agents",
+      "purpose": "Syntax-highlighted file change disclosure with progressive rows, line numbers, live counts and completion collapse.",
+      "capabilities": [
+        "diff",
+        "code-block"
+      ],
+      "best_for": [
+        "code review in AI agents",
+        "change preview panels"
+      ],
+      "avoid_for": [
+        "marketing code showcases"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "compact"
+      ],
+      "responsive": true,
+      "accessibility": "Diff conveyed by +/\u2212 markers and line numbers, not color alone.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @beui/file-diff",
+      "source": "https://beui.dev/components/agents/file-diff",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/streaming-response",
+      "name": "streaming-response",
+      "title": "Streaming Response",
+      "library": "beui",
+      "category": "agents",
+      "purpose": "Stable response surface with completion actions, rendered content and expandable sources.",
+      "capabilities": [
+        "streaming",
+        "markdown",
+        "chat"
+      ],
+      "best_for": [
+        "LLM answer panels",
+        "AI report views"
+      ],
+      "avoid_for": [
+        "static document rendering"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Avoid layout shift while streaming; announce completion, not every token.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @beui/streaming-response",
+      "source": "https://beui.dev/components/agents/streaming-response",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/loading-states",
+      "name": "loading-states",
+      "title": "Agent Loading States",
+      "library": "beui",
+      "category": "agents",
+      "purpose": "Three loading patterns for AI UIs: shimmering status text, live agent progress and cycling reasoning phrases.",
+      "capabilities": [
+        "loading",
+        "skeleton",
+        "streaming"
+      ],
+      "best_for": [
+        "agent thinking states",
+        "long-running AI operations"
+      ],
+      "avoid_for": [
+        "generic page loads (use skeletons)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Announce status changes politely; never leave a silent spinner.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @beui/loading-states",
+      "source": "https://beui.dev/components/agents/loading-states",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/heat-calendar",
+      "name": "heat-calendar",
+      "title": "Heat Calendar",
+      "library": "beui",
+      "category": "charts",
+      "purpose": "Composable activity calendar with grid, legend, tooltip and controlled range selection for weekly intensities.",
+      "capabilities": [
+        "heatmap",
+        "calendar",
+        "chart"
+      ],
+      "best_for": [
+        "usage/activity intensity",
+        "contribution-style metrics"
+      ],
+      "avoid_for": [
+        "precise value lookup (table better)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 1,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Provide per-cell labels/tooltips and a summary; not color-only.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @beui/heat-calendar",
+      "source": "https://beui.dev/charts/heat-calendar",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/returns-calendar",
+      "name": "returns-calendar",
+      "title": "Returns Calendar",
+      "library": "beui",
+      "category": "charts",
+      "purpose": "Monthly returns calendar with grid and tooltip parts, controlled month/year selection and compounded totals.",
+      "capabilities": [
+        "calendar",
+        "chart",
+        "heatmap"
+      ],
+      "best_for": [
+        "finance/trading dashboards",
+        "period performance review"
+      ],
+      "avoid_for": [
+        "non-financial products"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 1,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Gains/losses need sign and value text, not just color.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @beui/returns-calendar",
+      "source": "https://beui.dev/charts/returns-calendar",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/price-target-fan",
+      "name": "price-target-fan",
+      "title": "Price Target Fan",
+      "library": "beui",
+      "category": "charts",
+      "purpose": "Composable price target chart with header, plot, axes, history, targets, now, cursor and tooltip parts; pointer or keyboard scrubbing.",
+      "capabilities": [
+        "chart",
+        "line-chart",
+        "kpi"
+      ],
+      "best_for": [
+        "investor-facing analytics",
+        "forecast vs actual views"
+      ],
+      "avoid_for": [
+        "generic time-series needs (recharts chart may be enough)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 1,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Keyboard scrubbing and a readable active readout documented.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @beui/price-target-fan",
+      "source": "https://beui.dev/charts/price-target-fan",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/theme-toggle",
+      "name": "theme-toggle",
+      "title": "Theme Toggle",
+      "library": "beui",
+      "category": "motion",
+      "purpose": "Theme toggle that repaints the page via the View Transition API (clip-path reveal or shutter).",
+      "capabilities": [
+        "theme-toggle"
+      ],
+      "best_for": [
+        "products with light+dark identities"
+      ],
+      "avoid_for": [
+        "apps where theme changes should be instant and silent"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Respect reduced motion: fall back to an instant switch.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @beui/theme-toggle",
+      "source": "https://beui.dev/components/motion/theme-toggle",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/marquee",
+      "name": "marquee",
+      "title": "Marquee",
+      "library": "beui",
+      "category": "motion",
+      "purpose": "Infinite horizontal or vertical scroll with pause-on-hover.",
+      "capabilities": [
+        "marquee",
+        "brand-logos"
+      ],
+      "best_for": [
+        "logo strips",
+        "ticker-style data in expressive products"
+      ],
+      "avoid_for": [
+        "data tables",
+        "anything users must read repeatedly"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Pause on hover/focus; content must remain accessible statically.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @beui/marquee",
+      "source": "https://beui.dev/components/motion/marquee",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/shader-background",
+      "name": "shader-background",
+      "title": "Shader Background",
+      "library": "beui",
+      "category": "motion",
+      "purpose": "Canvas shader backgrounds (mesh gradient, grain, warp, waves, voronoi, dot orbit) with a typed variant prop; reduced-motion freezes animated variants.",
+      "capabilities": [
+        "shader",
+        "background-effect",
+        "gradient"
+      ],
+      "best_for": [
+        "AI product heroes",
+        "auth screens",
+        "empty-state backdrops on persuasion surfaces"
+      ],
+      "avoid_for": [
+        "all dense data surfaces",
+        "routes with bundle constraints",
+        "directly behind text without contrast checks"
+      ],
+      "visual_intensity": 4,
+      "motion_intensity": 3,
+      "density": [
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Decorative canvas: aria-hidden, reduced-motion freezes variants; never place body text without a scrim.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @beui/shader-background",
+      "source": "https://beui.dev/components/motion/shader-background",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/multi-select",
+      "name": "multi-select",
+      "title": "Multi Select",
+      "library": "beui",
+      "category": "motion",
+      "purpose": "Composable multi-select with searchable options, removable animated tokens and a collision-aware morphing panel.",
+      "capabilities": [
+        "multi-select",
+        "select",
+        "combobox",
+        "form"
+      ],
+      "best_for": [
+        "tag/owner filters",
+        "bulk assignment fields"
+      ],
+      "avoid_for": [
+        "projects already using a shadcn combobox multi variant"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Verify listbox semantics and token removal via keyboard.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @beui/multi-select",
+      "source": "https://beui.dev/components/motion/multi-select",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/tilt-card",
+      "name": "tilt-card",
+      "title": "Tilt Card",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "3D perspective tilt on hover with cursor-tracked glare.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/tilt-card",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/button-metallic",
+      "name": "button-metallic",
+      "title": "Button Metallic Button",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "A neutral button surface framed by a pronounced chrome rim with a straight traveling reflection.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/button-metallic",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/button-base",
+      "name": "button-base",
+      "title": "Button Button",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Press scale, hover lift, variants and sizes.",
+      "capabilities": [
+        "action"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "spring-pressed button feel in motion-friendly products"
+      ],
+      "avoid_for": [
+        "projects already standardized on shadcn button"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "beui/button-stateful"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/button-base",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "beui/button-stateful",
+      "name": "button-stateful",
+      "title": "Button Stateful Button",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Idle \u2192 loading \u2192 success / error with blur-swap slots and morphing width.",
+      "capabilities": [
+        "action",
+        "loading"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "single async primary CTAs",
+        "submit buttons needing success feedback"
+      ],
+      "avoid_for": [
+        "toolbars and repeated actions"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/button"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/button-stateful",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "beui/button-magnetic",
+      "name": "button-magnetic",
+      "title": "Button Magnetic Button",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Button composed with the Magnetic wrapper for cursor-attracted pull.",
+      "capabilities": [
+        "action",
+        "cursor-effect"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "hero CTAs",
+        "single focal action on marketing/onboarding surfaces"
+      ],
+      "avoid_for": [
+        "dashboards",
+        "toolbars",
+        "touch flows"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "beui/button-base"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/button-magnetic",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "beui/expanding-arrow-button",
+      "name": "expanding-arrow-button",
+      "title": "Animated CTA Buttons Expanding Arrow Button",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "An accent tile that expands into a dotted-arrow trail on hover or focus.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/expanding-arrow-button",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/hold-action-button",
+      "name": "hold-action-button",
+      "title": "Animated CTA Buttons Hold Action Button",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Hold to complete with a vertical or horizontal liquid fill; release early to cancel.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/hold-action-button",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/slide-action-button",
+      "name": "slide-action-button",
+      "title": "Animated CTA Buttons Slide Action Button",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Drag the thumb to the end to confirm an action; release early to spring back.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/slide-action-button",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/expandable-control",
+      "name": "expandable-control",
+      "title": "Expandable Control",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Click-to-expand button and chip controls that reveal a label or trailing action through spring layout continuity.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/expandable-control",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/select-morph",
+      "name": "select-morph",
+      "title": "Select Morph Select",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Composable primitives (MorphSelect, MorphSelectTrigger, MorphSelectValue, MorphSelectContent, MorphSelectItem) where the trigger morphs into the panel via a shared layoutId \u2014 one continuous surface that grows open and shrinks back, never detaching.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/select-morph",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/checkbox",
+      "name": "checkbox",
+      "title": "Checkbox",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Form choice control with a draw-on checkmark, spring press feedback and indeterminate state support.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/checkbox",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/radio",
+      "name": "radio",
+      "title": "Radio Group",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Single-select choice control with a gliding layoutId indicator dot and spring press feedback.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/radio",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/bottom-sheet",
+      "name": "bottom-sheet",
+      "title": "Bottom Sheet",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Vaul-inspired draggable bottom sheet with snap points, inertia and glass surface.",
+      "capabilities": [
+        "sheet",
+        "drawer"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "mobile detail/actions",
+        "touch-first flows"
+      ],
+      "avoid_for": [
+        "desktop-only products"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "beui/drawer"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/bottom-sheet",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "beui/pull-to-refresh",
+      "name": "pull-to-refresh",
+      "title": "Pull to Refresh",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Native-feeling pull-to-refresh container with drag resistance, threshold feedback and async refresh handling.",
+      "capabilities": [
+        "loading",
+        "scroll-area"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "mobile feeds and inboxes"
+      ],
+      "avoid_for": [
+        "desktop tables"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "beui/infinite-masonry"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/pull-to-refresh",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "beui/shared-layout-bg",
+      "name": "shared-layout-bg",
+      "title": "Shared Layout Background",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "A pill that glides between hovered items via motion's shared layout, with blur enter/exit.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/shared-layout-bg",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/bounce-sidebar",
+      "name": "bounce-sidebar",
+      "title": "Bounce Sidebar",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "A vertical sidebar whose active dot jumps between destinations on a curved, spring-loaded path.",
+      "capabilities": [
+        "sidebar",
+        "navigation"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "playful product navigation"
+      ],
+      "avoid_for": [
+        "serious enterprise tools"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "beui/animated-sidebar"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/bounce-sidebar",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "beui/preview-rail",
+      "name": "preview-rail",
+      "title": "Preview Rail",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Codex app-inspired navigation rail with compact ticks that form a hover pyramid and reveal a floating destination preview.",
+      "capabilities": [
+        "navigation",
+        "sidebar"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "compact destination rails with hover previews",
+        "IDE-like navigation"
+      ],
+      "avoid_for": [
+        "first-level app navigation in simple products"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "beui/animated-sidebar"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/preview-rail",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "beui/dock",
+      "name": "dock",
+      "title": "Dock",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "macOS-style dock with grouped actions and a gliding active pill.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/dock",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/tooltip",
+      "name": "tooltip",
+      "title": "Tooltip",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Hover or focus tooltip with blur enter/exit and spring spawn.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/tooltip",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/context-menu",
+      "name": "context-menu",
+      "title": "Animated Context Menu",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Composable context-menu primitives with a pointer-origin clip morph, a gliding active row, checkbox and radio choices, keyboard navigation, typeahead, and long-press support.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/context-menu",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/popover",
+      "name": "popover",
+      "title": "Popover Gooey Popover",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Composable Popover, PopoverTrigger, PopoverContent; the panel oozes out of the trigger through an SVG goo filter with a liquid neck, crisp content fading in on top. Click or hover, controlled or uncontrolled.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/popover",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/popover-morph",
+      "name": "popover-morph",
+      "title": "Popover Morph Popover",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Composable MorphPopover, MorphPopoverTrigger, MorphPopoverContent; the panel is laid out full size but clipped to the corner nearest the trigger, then unclips as one piece \u2014 a single-surface morph with a drop-shadow that hugs the shape. Side/align aware, controlled or uncontrolled.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/popover-morph",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/morphing-modal",
+      "name": "morphing-modal",
+      "title": "Morphing Modal",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Family-app-style modal. A single panel that morphs its height as you navigate between inner views, with blur cross-fade on content.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/morphing-modal",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/center-morph-modal",
+      "name": "center-morph-modal",
+      "title": "Center Morph Modal",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "A composable modal whose full-size surface unfolds from its exact center toward every edge, then folds back the same way with an inset close control.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/center-morph-modal",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/text-scramble",
+      "name": "text-scramble",
+      "title": "Text Animation Text Scramble",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "A controlled character scramble that resolves changed text while keeping its final value accessible.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/text-scramble",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/chromatic-text-reveal",
+      "name": "chromatic-text-reveal",
+      "title": "Text Animation Dia Text Animation",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "A Dia-inspired text effect with a fixed sentence prefix and a cycling final word revealed by a colorful sweep.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/chromatic-text-reveal",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/text-reveal",
+      "name": "text-reveal",
+      "title": "Text Animation Text Reveal",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Word or character reveal with spring slide-up and blur.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/text-reveal",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/text-shimmer",
+      "name": "text-shimmer",
+      "title": "Text Animation Text Shimmer",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Gradient sweep across text for loading or emphasis.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/text-shimmer",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/text-cascade",
+      "name": "text-cascade",
+      "title": "Text Animation Text Cascade",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Letter-by-letter slot roll for standalone text \u2014 old letters drop away as new ones land, left to right.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/text-cascade",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/digit-swap",
+      "name": "digit-swap",
+      "title": "Number Animation Digit Swap",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Fixed-slot digits and mask glyphs that roll on change with controllable direction, stagger, replay, and suffix emphasis.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/digit-swap",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/number-ticker",
+      "name": "number-ticker",
+      "title": "Number Animation Number Ticker",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Slot-machine rolling digits with staggered entry.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/number-ticker",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/animated-number",
+      "name": "animated-number",
+      "title": "Number Animation Animated Number",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Spring-driven count-up triggered when in view.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/animated-number",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/action-swap-cascade",
+      "name": "action-swap-cascade",
+      "title": "Action Swap Cascade",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Letter-by-letter slot roll \u2014 the old label's letters drop away as the new ones land, left to right.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/action-swap-cascade",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/action-swap-blur",
+      "name": "action-swap-blur",
+      "title": "Action Swap Blur",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Copy-button style swap with blur, opacity and scale.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/action-swap-blur",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/action-swap-roll",
+      "name": "action-swap-roll",
+      "title": "Action Swap Roll",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "The next text or icon rolls in from below with blur.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/action-swap-roll",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/smooth-scroll",
+      "name": "smooth-scroll",
+      "title": "Scroll Animation Smooth Scroll",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Smooth-scroll provider over Lenis with a useSmoothScroll hook exposing scroll offset, progress and velocity. Reduced-motion safe.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "lenis",
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/smooth-scroll",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/scroll-progress",
+      "name": "scroll-progress",
+      "title": "Scroll Animation Scroll Progress",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Reading-progress indicator \u2014 fixed bar or circular ring \u2014 driven by scroll position via useSmoothScroll, with spring smoothing.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "lenis",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/scroll-progress",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/parallax",
+      "name": "parallax",
+      "title": "Scroll Animation Parallax",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Wrapper that drifts its children at a speed factor as they cross the viewport, on either axis. Reduced-motion safe.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/parallax",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/scroll-to",
+      "name": "scroll-to",
+      "title": "Scroll Animation Scroll To",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Button that smooth-scrolls to a target (offset, selector or element) via the active SmoothScroll provider; reduced-motion jumps instantly.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "lenis",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/scroll-to",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/scroll-reveal",
+      "name": "scroll-reveal",
+      "title": "Scroll Animation Scroll Reveal",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Reveals its children with a spring slide and blur as they enter the viewport, once or every time. Reduced-motion keeps a fade.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/scroll-reveal",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/range-slider-inline",
+      "name": "range-slider-inline",
+      "title": "Range Slider Inline Slider",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "An inset fill and inline label and value. Ten evenly spaced stops span the track; markers under text stay hidden but remain interactive, and the thumb parts around either label as it passes.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/range-slider-inline",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/range-slider",
+      "name": "range-slider",
+      "title": "Range Slider Range Slider",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Tick dots, and a vertical-bar thumb that bounces as it lands on each step.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/range-slider",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/range-slider-fluid",
+      "name": "range-slider-fluid",
+      "title": "Range Slider Fluid Slider",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "No thumb. The fill slides behind a rounded liquid cap, and the label flips color wherever the fill covers it.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/range-slider-fluid",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/range-slider-wave",
+      "name": "range-slider-wave",
+      "title": "Range Slider Wave Slider",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Equalizer bars peak around the handle and drop back once it passes, so the value moves down the track as a wave.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/range-slider-wave",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/range-slider-bubble",
+      "name": "range-slider-bubble",
+      "title": "Range Slider Bubble Slider",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Grab the thumb and a value bubble pops out of it. The bubble tilts and squashes with how fast you drag, then settles upright.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/range-slider-bubble",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/range-slider-ruler",
+      "name": "range-slider-ruler",
+      "title": "Range Slider Ruler Slider",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "The needle stays put and the scale scrolls under it. A flick keeps going and settles on the nearest tick. Fractional steps read at the step's own precision.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/range-slider-ruler",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/wheel-picker",
+      "name": "wheel-picker",
+      "title": "Wheel Picker",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "iOS-style picker wheel: a 3D drum on native momentum scroll that snaps to the nearest notch, with wheel, drag and keyboard control. Composes side by side for date and time pickers, reduced-motion safe.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/wheel-picker",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/table-editable",
+      "name": "table-editable",
+      "title": "Table Editable Table",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Edit cells inline and insert or delete rows and columns via border handles; the table re-renders from the updated data and column defs.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "@tanstack/react-virtual",
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/table-editable",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/table-async",
+      "name": "table-async",
+      "title": "Table Async Table",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Loads pages on demand \u2014 skeleton rows on first load, then infinite scroll via onEndReached as the virtualized list nears the bottom.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "@tanstack/react-virtual",
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/table-async",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/cylinder-carousel",
+      "name": "cylinder-carousel",
+      "title": "Cylinder Carousel",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "A carousel whose items line the inside of a cylinder, receding into the center and growing toward the edges. Drag, scroll or arrow-key to roll it, with a springy glide and snap. Reduced-motion drops the glide.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/cylinder-carousel",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/loader",
+      "name": "loader",
+      "title": "Loader",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Loading indicator with seventeen variants: spinner, dots, bars, dot-matrix, dither, morph, comet, scramble, metaballs, newton, helix, percent, and five terminal-style ascii spinners. Scales from one size prop, uses currentColor, and reduced-motion swaps every transform for a calm opacity pulse.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/loader",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/message-bubble",
+      "name": "message-bubble",
+      "title": "Message Bubble",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "A focused conversational surface with visual tones, independent alignment, grouped messages, expandable content, and interactive link or button support.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/message-bubble",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/message",
+      "name": "message",
+      "title": "Message",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Composable conversation primitives for message rows, grouped bubbles, avatars, metadata, live markers, and a mount-only trailing-edge pop-up for newly sent rows.",
+      "capabilities": [
+        "message",
+        "chat"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "conversation rows with grouping and metadata",
+        "agent transcript entries"
+      ],
+      "avoid_for": [
+        "non-conversational lists"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "beui/message-scroller",
+        "shadcn/avatar"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/message",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "data_shape": "{ role, content, timestamp, status, meta }",
+      "enriched": true
+    },
+    {
+      "id": "beui/todo-list",
+      "name": "todo-list",
+      "title": "Todo List",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "A collapsible agent task plan with morphing status marks, a completion count, compact metadata, and smooth list updates.",
+      "capabilities": [
+        "checklist",
+        "agent-activity"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "agent task plans",
+        "run step checklists"
+      ],
+      "avoid_for": [
+        "human todo apps needing full editing"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "beui/agent-activity",
+        "beui/chat-app"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/todo-list",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "data_shape": "{ items: [{id, label, status}] }",
+      "enriched": true
+    },
+    {
+      "id": "beui/code-block",
+      "name": "code-block",
+      "title": "Code Block",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "A syntax-highlighted code surface with stable streaming updates, line numbers, focused lines, smooth following, and copy feedback.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "shiki",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/code-block",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/image-generation",
+      "name": "image-generation",
+      "title": "Image Generation",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "A stable generated-image surface that moves from queued work through progressive refinement to a completed result without layout shift.",
+      "capabilities": [
+        "loading",
+        "streaming"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "generative media surfaces",
+        "queued image jobs"
+      ],
+      "avoid_for": [
+        "general loading states"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "beui/chat-app"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/image-generation",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "data_shape": "{ prompt, status, progress, url }",
+      "enriched": true
+    },
+    {
+      "id": "beui/tool-approval",
+      "name": "tool-approval",
+      "title": "Tool Approval",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "A human-in-the-loop permission card for reviewing tool details, allowing once, remembering access, or denying execution.",
+      "capabilities": [
+        "approval",
+        "tool-call",
+        "action"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "agent tool permission prompts",
+        "human-in-the-loop execution gates"
+      ],
+      "avoid_for": [
+        "generic confirmations"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "shiki",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "beui/agent-activity",
+        "beui/approval-card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/tool-approval",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "data_shape": "{ tool, args, risk, decision, remember }",
+      "enriched": true
+    },
+    {
+      "id": "beui/citations",
+      "name": "citations",
+      "title": "Citations",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Inline citation markers paired with a collapsible, progressively rendered reference collection for grounded agent responses.",
+      "capabilities": [
+        "markdown",
+        "chat"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "grounded AI responses with sources",
+        "research assistant outputs"
+      ],
+      "avoid_for": [
+        "plain content without sources"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "beui/streaming-response"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/citations",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "data_shape": "{ markers[], sources[] }",
+      "enriched": true
+    },
+    {
+      "id": "beui/reasoning-text",
+      "name": "reasoning-text",
+      "title": "Agent Loading States Reasoning Text",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Shimmering reasoning copy with an ASCII loader and cascade, phrase-swap, or per-letter scramble transitions.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/reasoning-text",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/thinking-shimmer",
+      "name": "thinking-shimmer",
+      "title": "Agent Loading States Thinking Shimmer",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "A quiet shimmer that keeps the agent's current status readable while work continues.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/thinking-shimmer",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/agent-progress",
+      "name": "agent-progress",
+      "title": "Agent Loading States Agent Progress",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "A compact activity glyph, action verb, and live tabular timer for longer-running agent work.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/agent-progress",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/ai-sidebar",
+      "name": "ai-sidebar",
+      "title": "AI Sidebar",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "A collapsible AI workspace sidebar for folders, projects, files, and bookmarks with keyboard navigation, optimistic moves, inline rename, and overflow-aware labels.",
+      "capabilities": [
+        "sidebar",
+        "navigation",
+        "file-tree"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "AI workspace shells",
+        "chat/agent navigation with projects and chats"
+      ],
+      "avoid_for": [
+        "restrained enterprise shells (use shadcn sidebar)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "beui/chat-app",
+        "beui/prompt-input"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/ai-sidebar",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "data_shape": "{ projects[], chats[], bookmarks[], activeId }",
+      "enriched": true
+    },
+    {
+      "id": "beui/chat-app",
+      "name": "chat-app",
+      "title": "Chat App",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "A complete agent conversation workspace composing navigation, messages, streaming, planning, approvals, tools, code, diffs, generated media, sources, and prompt input.",
+      "capabilities": [
+        "chat",
+        "message",
+        "streaming",
+        "prompt-input",
+        "agent-activity",
+        "approval",
+        "tool-call"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "complete agent conversation workspaces",
+        "AI product main surface"
+      ],
+      "avoid_for": [
+        "simple support chat (lighter composition is enough)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "shiki",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "beui/ai-sidebar",
+        "beui/message-scroller",
+        "beui/approval-card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/chat-app",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "data_shape": "{ messages[], runs[], plan, approvals[] }",
+      "enriched": true
+    },
+    {
+      "id": "beui/notification-stack",
+      "name": "notification-stack",
+      "title": "Notification Stack",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Compact notification cards that spring from a stacked summary into a readable list on hover, focus or tap.",
+      "capabilities": [
+        "notification",
+        "toast"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "compact notification summaries",
+        "app-level activity stacks"
+      ],
+      "avoid_for": [
+        "toast replacement (keep one toast system)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "beui/animated-toast-stack"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/notification-stack",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "beui/project-folder",
+      "name": "project-folder",
+      "title": "Project Folder",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "An interactive project folder that opens its file fan on hover or focus, expands into a focus-managed overlay, then retraces the complete path when closed.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/project-folder",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/card-folder",
+      "name": "card-folder",
+      "title": "Card Folder",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "A landscape card tucked into a stitched purse pocket that lifts forward as the purse compresses into its bottom seam, with controlled open and card-detail visibility plus a separate overflow action.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/card-folder",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/knockout-wheel",
+      "name": "knockout-wheel",
+      "title": "Fixtures Knockout Wheel",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "The tournament drawn radially. The champion holds the hub, each round is a ring further out, and the teams themselves form the rim. Nodes spring in ring by ring, and hovering one isolates that team while the rest recede. Teams show a flag, a logo or their initials, and a deeper draw grows another ring.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/knockout-wheel",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/knockout-bracket",
+      "name": "knockout-bracket",
+      "title": "Fixtures Knockout Bracket",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Pages one round at a time. The leftmost round stacks at a fixed rhythm, each later round centers between its two feeder matches, and cards, elbow connectors, headers and stage height animate into every new layout. A third place play-off sits below the tree under its own rule. Round names, team artwork, dates and result chips all come from the data you pass.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/knockout-bracket",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/availability-scheduler",
+      "name": "availability-scheduler",
+      "title": "Availability Scheduler",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Weekly availability editor where each day springs between available and unavailable, time ranges add and remove with blur-slide motion, times pick from a scrollable dropdown, and a copy menu clones hours to other days.",
+      "capabilities": [
+        "calendar",
+        "form"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "booking/availability editors",
+        "scheduling products"
+      ],
+      "avoid_for": [
+        "analytics calendars"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/calendar"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/availability-scheduler",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "data_shape": "{ week: [{day, ranges[]}] }",
+      "enriched": true
+    },
+    {
+      "id": "beui/swap",
+      "name": "swap",
+      "title": "Multi-chain Swap",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Cross-chain swap widget with chain + token selectors, morphing views, animated flip and quote.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/swap",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/dynamic-island",
+      "name": "dynamic-island",
+      "title": "Dynamic Island",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "iOS-style island pill that morphs between live activity views with bouncy shell resize and blur crossfades.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/dynamic-island",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/expandable-action-bar",
+      "name": "expandable-action-bar",
+      "title": "Expandable Action Bar",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Compact icon actions that expand into labeled controls on hover or focus with shared layout motion.",
+      "capabilities": [
+        "action",
+        "bulk-actions"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "compact action clusters that expand on hover/focus",
+        "editor toolbars"
+      ],
+      "avoid_for": [
+        "primary CTA placement"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/button"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/expandable-action-bar",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "beui/overflow-actions",
+      "name": "overflow-actions",
+      "title": "Overflow Actions",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Connected pill rail for primary actions that springs open to reveal extra controls.",
+      "capabilities": [
+        "action",
+        "dropdown-menu"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "primary + overflow action rails",
+        "record toolbars"
+      ],
+      "avoid_for": [
+        "destructive-first clusters"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/dropdown-menu"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/overflow-actions",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "beui/morphing-tabs",
+      "name": "morphing-tabs",
+      "title": "Morphing Tabs",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Reorderable tabs whose selected item grows into a white content surface, with the active shape gliding as tabs move and a shared morph between rooms.",
+      "capabilities": [
+        "tabs",
+        "segmented-control",
+        "drag-and-drop"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "expressive product surfaces where tabs are a centerpiece"
+      ],
+      "avoid_for": [
+        "dense enterprise detail pages (underline tabs)"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "beui/tabs"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/morphing-tabs",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "beui/swipeable-list",
+      "name": "swipeable-list",
+      "title": "Swipeable List",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Mobile-style list rows that swipe left or right to reveal contextual action buttons.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/swipeable-list",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/attachment-upload",
+      "name": "attachment-upload",
+      "title": "File Upload Attachment Upload",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "A mixed attachment workspace with a dropzone, staggered file and image rows, animated upload, success, failure, retry and removal feedback, shared-layout image previews, and an audio waveform.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/attachment-upload",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/file-upload",
+      "name": "file-upload",
+      "title": "File Upload Upload Queue",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "A drag-and-drop upload queue with progress rows, upload states, retry, and removal.",
+      "capabilities": [
+        "file-upload",
+        "progress"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "attachment workspaces",
+        "upload queues with retry"
+      ],
+      "avoid_for": [
+        "simple single-file inputs"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "beui/bottom-sheet"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/file-upload",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "data_shape": "{ files: [{name, size, status, progress}] }",
+      "enriched": true
+    },
+    {
+      "id": "beui/prediction-market-card",
+      "name": "prediction-market-card",
+      "title": "Prediction Market Market Cards",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Compact market listings with consistent outcome rows, animated odds CTAs, payout multipliers and bookmarks. Odds CTAs use green/red backgrounds and roll into Yes/No labels on hover or keyboard focus. Use Update odds to preview animated price changes.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/prediction-market-card",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/prediction-market",
+      "name": "prediction-market",
+      "title": "Prediction Market Trade Ticket",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Buy and sell outcomes with rolling amount entry, quick add chips and trade states.",
+      "capabilities": [
+        "container",
+        "kpi",
+        "action"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "financial markets products",
+        "outcome/probability listings"
+      ],
+      "avoid_for": [
+        "generic finance dashboards"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "beui/number"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/prediction-market",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "beui/wallet-card",
+      "name": "wallet-card",
+      "title": "Wallet Card",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Wallet overview card with an account switcher and search that morph open from their triggers, a cascading balance with a live change pill and privacy toggle, copy-address, and Send / Deposit / Swap / Buy actions.",
+      "capabilities": [
+        "container",
+        "kpi"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "fintech balance surfaces",
+        "crypto/finance overviews"
+      ],
+      "avoid_for": [
+        "enterprise billing pages"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "beui/number",
+        "beui/price-target-fan"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/wallet-card",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "data_shape": "{ balance, change, accounts[], actions[] }",
+      "enriched": true
+    },
+    {
+      "id": "beui/otp-input",
+      "name": "otp-input",
+      "title": "OTP Input",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "One-time-code input with a gliding focus ring, digits that roll in per slot, error shake and a success check draw.",
+      "capabilities": [
+        "input",
+        "form"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "verification codes",
+        "2FA flows"
+      ],
+      "avoid_for": [
+        "general numeric entry"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/field"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/otp-input",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "beui/signup-form",
+      "name": "signup-form",
+      "title": "Sign Up Form",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Composed sign-up form that flags a field only once it is left, then clears the moment it is fixed, with a length-weighted strength meter, password reveal and an animated submit lifecycle.",
+      "capabilities": [
+        "form",
+        "form-validation",
+        "input"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "auth screens with crafted validation",
+        "onboarding account creation"
+      ],
+      "avoid_for": [
+        "settings forms"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/field"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/signup-form",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "data_shape": "{ email, password, strength, status }",
+      "enriched": true
+    },
+    {
+      "id": "beui/bloom-menu",
+      "name": "bloom-menu",
+      "title": "Bloom Menu",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "A button that morphs open into a menu and blooms iris-out from the center, the grid revealing in every direction with radially staggered items.",
+      "capabilities": [
+        "dropdown-menu",
+        "action"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "expressive single-trigger menus",
+        "creative tools"
+      ],
+      "avoid_for": [
+        "enterprise contexts",
+        "repeated toolbar use"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/button"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/bloom-menu",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "beui/feedback-widget",
+      "name": "feedback-widget",
+      "title": "Feedback Widget",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Corner trigger that morphs open into a feedback popup with message entry and animated sending, success and retry states.",
+      "capabilities": [
+        "form",
+        "toast"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "in-product feedback capture",
+        "beta programs"
+      ],
+      "avoid_for": [
+        "support desk replacement"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/textarea"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/feedback-widget",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "beui/not-found-glitch",
+      "name": "not-found-glitch",
+      "title": "404 / Not Found Glitch",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Digits scramble through random glyphs before resolving, with a chromatic split on hover.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/not-found-glitch",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/not-found-magnetic",
+      "name": "not-found-magnetic",
+      "title": "404 / Not Found Magnetic",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "Each digit is cursor-attracted via the Magnetic wrapper and springs back on leave.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/not-found-magnetic",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/not-found-spotlight",
+      "name": "not-found-spotlight",
+      "title": "404 / Not Found Spotlight",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "A dark panel where a cursor-tracked spotlight reveals the bright code from a dim base.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/not-found-spotlight",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/not-found-stacked",
+      "name": "not-found-stacked",
+      "title": "404 / Not Found Stacked",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "A code card over a hidden stack that fans out with a spring on hover.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/not-found-stacked",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "beui/not-found-terminal",
+      "name": "not-found-terminal",
+      "title": "404 / Not Found Terminal",
+      "library": "beui",
+      "category": "unclassified",
+      "purpose": "A terminal window that types a failed cd command and a 404 status, with a blinking caret.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @beui/not-found-terminal",
+      "source": "https://beui.dev",
+      "registry": "@beui",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    }
+  ],
+  "last_refresh": {
+    "date": "2026-09-19",
+    "source": "https://beui.dev/registry.json",
+    "added": 89,
+    "refreshed": 0,
+    "deprecated": 0,
+    "manual_untouched": 31
+  }
+}

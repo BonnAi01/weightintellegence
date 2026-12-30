@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "description": "Abstract design patterns harvested from repeatedly-observed high-quality marketplace components. Store principles only - never copied markup, proprietary styling or brand-specific decoration. Fed by deliberate review, not by scraping.",
+  "harvest_rules": [
+    "A pattern enters only after it is observed repeatedly across authors.",
+    "It must generalize across products and remain accessible (keyboard, contrast, reduced motion).",
+    "Brand-specific or purely fashionable treatments are excluded.",
+    "Entries reference where they were observed; they never embed source."
+  ],
+  "patterns": []
+}

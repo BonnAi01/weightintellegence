@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "description": "Two gates: one for implementation candidates (registry-backed installation) and one for references (grammar extraction). Curated does not mean correct for every product.",
+  "statuses": ["VERIFIED_HIGH_CONFIDENCE", "GOOD_ADAPTATION_REQUIRED", "REFERENCE_ONLY", "REJECTED"],
+  "implementation_gate": {
+    "dimensions": {
+      "functional_fit": {"weight": 3.0, "question": "Does it supply the missing capability exactly?"},
+      "registry_reachability": {"weight": 3.0, "question": "Does the registry item respond 200 as a shadcn registry item?"},
+      "composition_fit": {"weight": 2.0, "question": "Does it fit the blueprint region and scope?"},
+      "visual_direction_fit": {"weight": 2.0, "question": "Does it match the screen's design grammar?"},
+      "density": {"weight": 1.5, "question": "Is its density right for this surface?"},
+      "responsive_suitability": {"weight": 1.5, "question": "Can it adapt to required viewports?"},
+      "accessibility_signals": {"weight": 2.0, "question": "Semantics, keyboard, focus, labels, reduced motion?"},
+      "dependency_cost": {"weight": 1.5, "question": "Runtime weight justified by value?"},
+      "token_compatibility": {"weight": 1.5, "question": "Tailwind/token friendly or hardcoded?"},
+      "motion_budget": {"weight": 1.0, "question": "Fits motion budget (animated-components especially)?"},
+      "collision_risk": {"weight": 2.0, "question": "Would it overwrite a project primitive?"}
+    },
+    "hard_rejections": [
+      "registry not reachable (installation impossible at verification time)",
+      "functional fit absent",
+      "visual language conflicts with the design grammar and cannot be normalized",
+      "dependency spike for a marginal effect",
+      "primitive collision that is not resolved",
+      "motion or visual intensity beyond budget without justification"
+    ]
+  },
+  "reference_gate": {
+    "dimensions": {
+      "structural_value": "Does it teach composition (regions, hierarchy, relationships) rather than surface style?",
+      "scope_match": "Dashboard/showcase for screens; blocks for sections; templates for applications.",
+      "transferability": "Can the grammar be applied without copying brand or content?",
+      "accessibility_value": "No anti-patterns being learned (tiny text, color-only meaning, unreadable density)."
+    },
+    "statuses": ["COMPOSITION_REFERENCE", "TEMPLATE_REFERENCE", "REFERENCE_ONLY", "REJECTED"],
+    "rules": [
+      "References are never scored as components and never installed as units.",
+      "Extract abstract grammar only: regions, ratios, hierarchy, rhythm, responsive transformation.",
+      "A reference that only offers surface styling is REJECTED for composition learning."
+    ]
+  },
+  "composition_critique_checks": [
+    "PRIMARY_SURFACE_EXISTS",
+    "FOCAL_POINT_CLEAR",
+    "SUPPORTING_REGION_PRESENT",
+    "VISUAL_WEIGHTS_DIFFER",
+    "METRICS_SEMANTICALLY_CONNECTED",
+    "CARD_RATIO_VARIETY_JUSTIFIED",
+    "SECTION_ORDER_LOGICAL",
+    "DETAILS_RECEDING",
+    "RESPONSIVE_TRANSFORMATION_DEFINED"
+  ],
+  "anti_patterns": {
+    "WATERMELON_REFERENCE_CLONE": "Composition copied literally instead of abstracted into grammar.",
+    "WATERMELON_BLOCK_COLLAGE": "Multiple unrelated blocks assembled without normalization or hierarchy.",
+    "WATERMELON_TEMPLATE_OVERWRITE": "Template imposed on a mature application.",
+    "WATERMELON_ANIMATION_SPAM": "Multiple animated components exceeding the motion budget.",
+    "WATERMELON_REFERENCE_AS_COMPONENT": "A screen/block reference scored as an implementation component.",
+    "WATERMELON_PROVIDER_SPAM": "Repeated unnecessary API/MCP queries or redundant retrieval."
+  },
+  "derive_metadata_policy": {
+    "note": "Grammar, density, region inference and capabilities derived from catalog descriptions are task-local unless deliberately curated into providers/watermelon/learned-patterns.json or curated.json.",
+    "fields": ["grammar", "density", "region_roles", "visual_weight_distribution", "responsive_transformation", "capabilities"]
+  }
+}

@@ -1,0 +1,173 @@
+/* Dashboard Design tokens — dark theme is the base; light via [data-theme="light"].
+   Adapt hue/value per product (see references/design-system.md), keep the structure. */
+
+:root {
+  /* Surfaces */
+  --background: #0B0B0C;
+  --surface: #111113;
+  --surface-elevated: #17171A;
+  --surface-hover: #1C1C1F;
+  --surface-active: #222226;
+  --surface-selected: color-mix(in srgb, var(--accent) 14%, var(--surface));
+
+  /* Borders */
+  --border: #26262B;
+  --border-strong: #35353C;
+  --border-subtle: #1B1B1F;
+
+  /* Text */
+  --text-primary: #ECECEF;
+  --text-secondary: #A3A3AC;
+  --text-muted: #82828C;
+  --text-disabled: #4A4A52;
+  --text-on-accent: #FFFFFF;
+
+  /* Accent */
+  --accent: #5E6AD2;
+  --accent-hover: #6D78DC;
+  --accent-active: #525CC0;
+  --accent-text: #7D87DF;
+  --accent-subtle: color-mix(in srgb, var(--accent) 14%, transparent);
+  --focus-ring: 0 0 0 2px var(--background), 0 0 0 4px color-mix(in srgb, var(--accent) 55%, transparent);
+
+  /* Status */
+  --success: #4CC38A;
+  --success-subtle: color-mix(in srgb, var(--success) 14%, transparent);
+  --success-text: #4CC38A;
+  --warning: #D4A72C;
+  --warning-subtle: color-mix(in srgb, var(--warning) 14%, transparent);
+  --warning-text: #D4A72C;
+  --danger: #E5484D;
+  --danger-subtle: color-mix(in srgb, var(--danger) 14%, transparent);
+  --danger-text: #E5484D;
+  --info: #4C8DFF;
+  --info-subtle: color-mix(in srgb, var(--info) 14%, transparent);
+  --info-text: #4C8DFF;
+
+  /* Charts */
+  --chart-1: var(--accent);
+  --chart-2: #4CC38A;
+  --chart-3: #D4A72C;
+  --chart-4: #E5484D;
+  --chart-5: #7C6FE0;
+  --chart-6: #4C8DFF;
+  --chart-grid: var(--border-subtle);
+
+  /* Typography */
+  --font-sans: Inter, "Geist", "IBM Plex Sans", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --text-title: 600 20px/28px var(--font-sans);
+  --text-section: 600 15px/22px var(--font-sans);
+  --text-card: 500 13px/18px var(--font-sans);
+  --text-metric: 600 26px/32px var(--font-sans);
+  --text-body: 400 13px/20px var(--font-sans);
+  --text-secondary: 400 12.5px/18px var(--font-sans);
+  --text-meta: 500 11.5px/16px var(--font-sans);
+  --tracking-title: -0.01em;
+  --tracking-overline: 0.04em;
+
+  /* Spacing */
+  --space-1: 2px;  --space-2: 4px;  --space-3: 6px;  --space-4: 8px;
+  --space-5: 10px; --space-6: 12px; --space-7: 16px; --space-8: 20px;
+  --space-9: 24px; --space-10: 32px; --space-11: 40px; --space-12: 48px; --space-13: 64px;
+
+  /* Radii */
+  --radius-control: 6px;
+  --radius-card: 10px;
+  --radius-overlay: 14px;
+  --radius-badge: 6px;
+  --radius-full: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.55);
+
+  /* Motion */
+  --duration-fast: 120ms;
+  --duration-base: 160ms;
+  --duration-slow: 220ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Depth */
+  --z-sticky: 10;
+  --z-sidebar: 20;
+  --z-dropdown: 30;
+  --z-drawer: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+
+  /* Density (default tier) */
+  --row-height: 44px;
+  --control-height: 32px;
+  --control-height-sm: 28px;
+  --control-height-lg: 36px;
+  --card-padding: 16px;
+  --page-padding: 24px;
+}
+
+[data-theme="light"] {
+  --background: #FAFAFA;
+  --surface: #FFFFFF;
+  --surface-elevated: #FFFFFF;
+  --surface-hover: #F4F4F5;
+  --surface-active: #EEEEF0;
+  --surface-selected: color-mix(in srgb, var(--accent) 10%, var(--surface));
+
+  --border: #E4E4E7;
+  --border-strong: #D4D4D8;
+  --border-subtle: #F0F0F2;
+
+  --text-primary: #18181B;
+  --text-secondary: #52525B;
+  --text-muted: #71717A;
+  --text-disabled: #B4B4BC;
+
+  --accent: #5458C7;
+  --accent-hover: #4A4EB8;
+  --accent-active: #4246A6;
+  --accent-text: #5458C7;
+  --focus-ring: 0 0 0 2px var(--surface), 0 0 0 4px color-mix(in srgb, var(--accent) 45%, transparent);
+
+  --success: #17803D;
+  --success-text: #17803D;
+  --warning: #B45309;
+  --warning-text: #B45309;
+  --danger: #DC2626;
+  --danger-text: #DC2626;
+  --info: #2563EB;
+  --info-text: #2563EB;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text-primary);
+  font: var(--text-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-control);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 80ms !important;
+    transition-property: opacity !important;
+  }
+}

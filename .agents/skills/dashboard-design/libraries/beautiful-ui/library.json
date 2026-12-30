@@ -1,0 +1,60 @@
+{
+  "slug": "beautiful-ui",
+  "name": "Beautiful UI",
+  "namespace": null,
+  "role": "design-taste-guidance",
+  "homepage": "https://www.beautifului.dev",
+  "repository": "https://github.com/Kainiko943/beautiful-ui",
+  "documentation": "https://www.beautifului.dev",
+  "registry": {
+    "type": "url-registry",
+    "item_url_template": "https://www.beautifului.dev/r/{name}.json",
+    "catalog_url": "https://www.beautifului.dev/r/registry.json",
+    "directory_listed": false,
+    "note": "Not in the official shadcn registry directory at verification time. Install by URL (npx shadcn@latest add https://www.beautifului.dev/r/<name>.json) or configure a local namespace. The registry also ships a `foundation` registry:style item."
+  },
+  "mcp": {
+    "supported": false,
+    "endpoint": null,
+    "tools": [],
+    "setup": null
+  },
+  "framework": ["react", "nextjs"],
+  "styling": ["tailwind-css"],
+  "peer_dependencies": ["tailwindcss"],
+  "license": "MIT (per project sources)",
+  "component_categories": ["ai-primitives", "chat", "agent-ux", "data", "workflow", "navigation"],
+  "visual_style": "Crafted, calm primitives for AI-native interfaces; emphasis on visual craft over effects",
+  "density": ["compact", "default"],
+  "motion_level": 2,
+  "accessibility": "Design-taste orientation includes state coverage and platform adaptation guidance; verify component-level a11y in source.",
+  "best_for": ["AI-native product surfaces: prompt bars, chat, streaming, thinking states, tool chips, approval and recommendation cards", "records/filter/diff tables for AI tools", "design-direction guidance for agents (visual direction, token reuse, state coverage, verification)"],
+  "avoid_for": ["replacing a full application foundation (shadcn is the foundation)", "effect-heavy marketing pages"],
+  "installation": {
+    "method": "url-registry",
+    "command": "npx shadcn@latest add https://www.beautifului.dev/r/<name>.json",
+    "notes": "Or add a namespace entry in components.json: \"@beautifului\": \"https://www.beautifului.dev/r/{name}.json\". Verify the item payload with `shadcn view <url>` before installing."
+  },
+  "retrieval": {
+    "method": "registry-url",
+    "search": "curl -s https://www.beautifului.dev/r/registry.json (list + titles)",
+    "view": "npx shadcn@latest view https://www.beautifului.dev/r/<name>.json",
+    "raw_source": null,
+    "docs": "https://www.beautifului.dev"
+  },
+  "refresh": {
+    "source": "registry-index",
+    "index_url": "https://www.beautifului.dev/r/registry.json",
+    "items_path": "items",
+    "item_name_field": "name",
+    "item_title_field": "title",
+    "item_description_field": null
+  },
+  "verified": {
+    "date": "2026-09-19",
+    "sources": [
+      "https://www.beautifului.dev/r/registry.json",
+      "https://github.com/Kainiko943/beautiful-ui"
+    ]
+  }
+}

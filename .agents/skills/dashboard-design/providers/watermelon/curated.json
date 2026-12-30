@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "description": "Deliberately reviewed high-value Watermelon references and implementation entries. Nothing enters automatically: entries require an inspected payload, a recorded license state, and composition notes. Keep this list small.",
+  "policy": {
+    "entry_requirements": ["entry payload inspected", "license state recorded (NOASSERTION when unverified)", "grammar or adaptation notes captured", "reviewer decision, never popularity"],
+    "reviewed_at": "2026-09-19",
+    "reviewer": "dashboard-design maintainers",
+    "max_entries": 20
+  },
+  "items": []
+}

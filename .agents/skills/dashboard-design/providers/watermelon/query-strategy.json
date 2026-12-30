@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "description": "Scope-aware query planning for Watermelon. Decide the scope first (screen? section? component?), then query only the kinds that scope needs. Never start a screen problem by searching component cards.",
+  "limits": {
+    "max_queries": 4,
+    "max_references_retrieved": 3,
+    "max_implementation_retrieved": 2,
+    "list_limit_default": 12,
+    "list_limit_max": 50,
+    "api_limit_clamped_by_server": true
+  },
+  "scope_kinds": {
+    "primitive": [],
+    "component": ["components", "animated-components"],
+    "section": ["blocks"],
+    "screen": ["dashboards", "showcases"],
+    "application": ["templates"],
+    "reference": ["dashboards", "showcases", "blocks"]
+  },
+  "domain_queries": {
+    "analytics": ["dense analytics dashboard"],
+    "financial": ["finance analytics dashboard"],
+    "ai": ["AI operations dashboard"],
+    "developer": ["developer dashboard"],
+    "crm": ["CRM dashboard layout"],
+    "project": ["project management dashboard"],
+    "admin": ["admin dashboard layout"],
+    "crypto": ["crypto dashboard layout"],
+    "ecommerce": ["commerce dashboard"],
+    "operations": ["monitoring dashboard"]
+  },
+  "section_queries": {
+    "metric-strip": ["metrics strip", "stat cards section"],
+    "chart": ["revenue chart section", "analytics chart panel"],
+    "table": ["data table block", "records table section"],
+    "activity": ["activity panel", "recent activity section"],
+    "sidebar": ["dashboard sidebar", "app navigation sidebar"],
+    "empty-state": ["empty state"],
+    "pricing": ["pricing block", "pricing section"],
+    "hero": ["hero section"],
+    "cta": ["call to action block"],
+    "footer": ["footer block"],
+    "features": ["feature section"],
+    "navigation": ["navbar", "top navigation"],
+    "settings": ["settings layout", "settings section"],
+    "command": ["command interface", "command palette"],
+    "onboarding": ["onboarding checklist", "getting started"]
+  },
+  "rules": [
+    "Resolve scope before planning queries: screen needs query dashboards/showcases first; a single missing interaction queries components/animated-components only.",
+    "Prefer MCP search/get_inspiration for design-goal discovery; prefer the REST API for deterministic listing and lookup.",
+    "Retrieve grammar from at most 3 references and implementation payloads for at most 2 shortlisted candidates per task.",
+    "Never query for primitives (button, input, dialog, select, table primitives) and never query for capabilities the project already satisfies.",
+    "Bare aesthetic terms (cool, beautiful, modern) are banned unless bound to functional intent such as 'premium analytics dashboard'.",
+    "compose_page output is advisory: verify each suggested block against its entry detail before adopting it."
+  ],
+  "bad_queries": ["cool", "beautiful", "modern", "awesome", "nice", "trendy"],
+  "good_examples": [
+    "dense analytics dashboard",
+    "financial metric section",
+    "AI operations dashboard",
+    "activity panel",
+    "dashboard sidebar",
+    "pricing block",
+    "command interface",
+    "settings layout",
+    "empty state",
+    "developer dashboard"
+  ]
+}

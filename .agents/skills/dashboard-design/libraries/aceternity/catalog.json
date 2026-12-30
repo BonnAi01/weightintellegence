@@ -1,0 +1,3994 @@
+{
+  "library": "aceternity",
+  "updated": "2026-09-19",
+  "generator": "manual-curation@1",
+  "items": [
+    {
+      "id": "aceternity/sidebar",
+      "name": "sidebar",
+      "title": "Sidebar",
+      "library": "aceternity",
+      "category": "navigation",
+      "purpose": "Expandable sidebar that expands on hover; mobile responsive with dark mode support.",
+      "capabilities": [
+        "sidebar",
+        "navigation"
+      ],
+      "best_for": [
+        "app shells where nav motion fits the brand"
+      ],
+      "avoid_for": [
+        "dense power-user tools (shadcn sidebar is more restrained)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Verify hover-expansion does not trap keyboard users; ensure aria-current on active items.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @aceternity/sidebar",
+      "source": "https://ui.aceternity.com/components/sidebar",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/timeline",
+      "name": "timeline",
+      "title": "Timeline",
+      "library": "aceternity",
+      "category": "utility",
+      "purpose": "Timeline with sticky header and a scroll beam that follows progress.",
+      "capabilities": [
+        "timeline",
+        "activity-feed"
+      ],
+      "best_for": [
+        "changelogs",
+        "onboarding story",
+        "low-density entity history"
+      ],
+      "avoid_for": [
+        "dense audit trails",
+        "table-adjacent activity panels"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Decorative beam must not be the only progress signal; provide text dates.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @aceternity/timeline",
+      "source": "https://ui.aceternity.com/components/timeline",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/animated-modal",
+      "name": "animated-modal",
+      "title": "Animated Modal",
+      "library": "aceternity",
+      "category": "overlays",
+      "purpose": "Compound modal with animated transitions and staged content reveal.",
+      "capabilities": [
+        "dialog"
+      ],
+      "best_for": [
+        "marketing CTAs",
+        "onboarding dialogs"
+      ],
+      "avoid_for": [
+        "destructive confirms",
+        "form-heavy workflows",
+        "any surface requiring strict focus management (use shadcn dialog)"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 4,
+      "density": [
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Audit focus trap/restore and Esc behavior before use; most teams should keep shadcn Dialog.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @aceternity/animated-modal",
+      "source": "https://ui.aceternity.com/components/animated-modal",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/file-upload",
+      "name": "file-upload",
+      "title": "File Upload",
+      "library": "aceternity",
+      "category": "utility",
+      "purpose": "File upload with background grid, drag-and-drop and micro-interactions.",
+      "capabilities": [
+        "file-upload",
+        "progress"
+      ],
+      "best_for": [
+        "import flows",
+        "media intake with brand polish"
+      ],
+      "avoid_for": [
+        "replacing a functional uploader that already works"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Ensure a real file input is reachable; drag-and-drop is never the only path.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @aceternity/file-upload",
+      "source": "https://ui.aceternity.com/components/file-upload",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/code-block",
+      "name": "code-block",
+      "title": "Code Block",
+      "library": "aceternity",
+      "category": "utility",
+      "purpose": "Configurable syntax-highlighted code block built on react-syntax-highlighter.",
+      "capabilities": [
+        "code-block"
+      ],
+      "best_for": [
+        "API keys/docs panels",
+        "developer-facing snippets",
+        "agent tool output"
+      ],
+      "avoid_for": [
+        "editable code (use an editor)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 0,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Preserve semantics for copy affordances; allow horizontal scroll without page overflow.",
+      "dependencies": [
+        "react-syntax-highlighter"
+      ],
+      "install": "npx shadcn@latest add @aceternity/code-block",
+      "source": "https://ui.aceternity.com/components/code-block",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/stateful-button",
+      "name": "stateful-button",
+      "title": "Stateful Button",
+      "library": "aceternity",
+      "category": "utility",
+      "purpose": "Button that shows loading on click and success when the action completes.",
+      "capabilities": [
+        "action",
+        "loading"
+      ],
+      "best_for": [
+        "single primary CTA with async result",
+        "onboarding/checkout moments"
+      ],
+      "avoid_for": [
+        "toolbars",
+        "repeated row actions"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Keep aria-busy and disabled-during-submit semantics; keep label accessible while animating.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @aceternity/stateful-button",
+      "source": "https://ui.aceternity.com/components/stateful-button",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/magnetic-button",
+      "name": "magnetic-button",
+      "title": "Magnetic Button",
+      "library": "aceternity",
+      "category": "utility",
+      "purpose": "Button that drifts toward the cursor and springs back on leave.",
+      "capabilities": [
+        "action",
+        "cursor-effect"
+      ],
+      "best_for": [
+        "hero CTAs",
+        "single high-emphasis action"
+      ],
+      "avoid_for": [
+        "dense toolbars",
+        "tables",
+        "touch-primary flows"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Pointer-only delight; must not shift layout or interfere with keyboard focus.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @aceternity/magnetic-button",
+      "source": "https://ui.aceternity.com/components/magnetic-button",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/spotlight",
+      "name": "spotlight",
+      "title": "Spotlight",
+      "library": "aceternity",
+      "category": "backgrounds",
+      "purpose": "Spotlight glow effect that draws attention to a specific page region.",
+      "capabilities": [
+        "spotlight",
+        "background-effect"
+      ],
+      "best_for": [
+        "hero/empty-state focal areas",
+        "onboarding welcome"
+      ],
+      "avoid_for": [
+        "behind data",
+        "behind forms",
+        "dark-on-dark low-contrast setups"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 2,
+      "density": [
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Decorative only: aria-hidden; keep text contrast against the glow \u22654.5:1.",
+      "dependencies": [],
+      "install": "npx shadcn@latest add @aceternity/spotlight",
+      "source": "https://ui.aceternity.com/components/spotlight",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/background-beams",
+      "name": "background-beams",
+      "title": "Background Beams",
+      "library": "aceternity",
+      "category": "backgrounds",
+      "purpose": "Animated SVG beams following paths; hero-section background.",
+      "capabilities": [
+        "background-effect"
+      ],
+      "best_for": [
+        "hero and auth screens",
+        "empty-state panels"
+      ],
+      "avoid_for": [
+        "any data surface",
+        "small panels where the effect clips awkwardly"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Decorative; must respect reduced-motion (freeze to static).",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @aceternity/background-beams",
+      "source": "https://ui.aceternity.com/components/background-beams",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/grid-and-dot-backgrounds",
+      "name": "grid-and-dot-backgrounds",
+      "title": "Grid and Dot Backgrounds",
+      "library": "aceternity",
+      "category": "backgrounds",
+      "purpose": "Static grid/dot pattern backgrounds for section separation.",
+      "capabilities": [
+        "background-effect"
+      ],
+      "best_for": [
+        "auth/onboarding backdrops",
+        "hero sections",
+        "empty states"
+      ],
+      "avoid_for": [
+        "behind dense tables (pattern noise)"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Keep pattern contrast low; never place small text directly on busy areas.",
+      "dependencies": [],
+      "install": "npx shadcn@latest add @aceternity/grid-and-dot-backgrounds",
+      "source": "https://ui.aceternity.com/components/grid-and-dot-backgrounds",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/dotted-glow-background",
+      "name": "dotted-glow-background",
+      "title": "Dotted Glow Background",
+      "library": "aceternity",
+      "category": "backgrounds",
+      "purpose": "Dotted pattern with opacity animation and glow accents.",
+      "capabilities": [
+        "background-effect",
+        "spotlight"
+      ],
+      "best_for": [
+        "hero panels",
+        "AI product headers"
+      ],
+      "avoid_for": [
+        "dense data surfaces",
+        "long-scroll forms"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Decorative; verify reduced-motion and contrast.",
+      "dependencies": [],
+      "install": "npx shadcn@latest add @aceternity/dotted-glow-background",
+      "source": "https://ui.aceternity.com/components/dotted-glow-background",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/aurora-background",
+      "name": "aurora-background",
+      "title": "Aurora Background",
+      "library": "aceternity",
+      "category": "backgrounds",
+      "purpose": "Subtle animated aurora gradient background.",
+      "capabilities": [
+        "background-effect",
+        "gradient"
+      ],
+      "best_for": [
+        "login/onboarding",
+        "high-level dashboards welcoming empty accounts"
+      ],
+      "avoid_for": [
+        "behind tables/charts",
+        "text-heavy surfaces"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Very low contrast by design; never place body text directly on the animated region.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @aceternity/aurora-background",
+      "source": "https://ui.aceternity.com/components/aurora-background",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/bento-grid",
+      "name": "bento-grid",
+      "title": "Bento Grid",
+      "library": "aceternity",
+      "category": "cards",
+      "purpose": "Skewed asymmetric grid layout for feature/marketing content.",
+      "capabilities": [
+        "container",
+        "layout"
+      ],
+      "best_for": [
+        "feature sections",
+        "empty-state suggestions",
+        "onboarding"
+      ],
+      "avoid_for": [
+        "KPI rows (use a plain grid)",
+        "data-dense pages"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Keep DOM order logical when visual order is skewed.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @aceternity/bento-grid",
+      "source": "https://ui.aceternity.com/components/bento-grid",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/3d-marquee",
+      "name": "3d-marquee",
+      "title": "3D Marquee",
+      "library": "aceternity",
+      "category": "backgrounds",
+      "purpose": "3D marquee effect with grid for testimonials and hero sections.",
+      "capabilities": [
+        "marquee",
+        "3d"
+      ],
+      "best_for": [
+        "testimonials",
+        "logo walls",
+        "hero showcases"
+      ],
+      "avoid_for": [
+        "in-product surfaces"
+      ],
+      "visual_intensity": 4,
+      "motion_intensity": 4,
+      "density": [
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Motion-heavy; freeze or hide under reduced motion.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @aceternity/3d-marquee",
+      "source": "https://ui.aceternity.com/components/3d-marquee",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/world-map",
+      "name": "world-map",
+      "title": "World Map",
+      "library": "aceternity",
+      "category": "utility",
+      "purpose": "World map with animated connection lines and dots.",
+      "capabilities": [
+        "world-map",
+        "map"
+      ],
+      "best_for": [
+        "coverage/usage maps",
+        "settings integrations",
+        "analytics geographies"
+      ],
+      "avoid_for": [
+        "replacing a real geo chart when accuracy matters"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Provide a textual summary of mapped data; map is not the only representation.",
+      "dependencies": [
+        "motion",
+        "dotted-map"
+      ],
+      "install": "npx shadcn@latest add @aceternity/world-map",
+      "source": "https://ui.aceternity.com/components/world-map",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/github-globe",
+      "name": "github-globe",
+      "title": "GitHub Globe",
+      "library": "aceternity",
+      "category": "utility",
+      "purpose": "Interactive 3D globe with arcs, as seen on GitHub's homepage.",
+      "capabilities": [
+        "3d",
+        "world-map"
+      ],
+      "best_for": [
+        "global usage visuals",
+        "landing pages"
+      ],
+      "avoid_for": [
+        "anything needing precise geography",
+        "bundle-sensitive routes"
+      ],
+      "visual_intensity": 4,
+      "motion_intensity": 4,
+      "density": [
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Canvas is decorative; supply an accessible data alternative.",
+      "dependencies": [
+        "three",
+        "cobe"
+      ],
+      "install": "npx shadcn@latest add @aceternity/github-globe",
+      "source": "https://ui.aceternity.com/components/github-globe",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/moving-border",
+      "name": "moving-border",
+      "title": "Moving Border",
+      "library": "aceternity",
+      "category": "utility",
+      "purpose": "Border that animates around a container/button to emphasize it.",
+      "capabilities": [
+        "gradient",
+        "action"
+      ],
+      "best_for": [
+        "single premium CTA",
+        "upgrade prompts"
+      ],
+      "avoid_for": [
+        "multiple elements per view",
+        "data surfaces"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Ensure the border is not the only affordance; keep focus styles stronger than animation.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @aceternity/moving-border",
+      "source": "https://ui.aceternity.com/components/moving-border",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/lamp-effect",
+      "name": "lamp-effect",
+      "title": "Lamp Section Header",
+      "library": "aceternity",
+      "category": "utility",
+      "purpose": "Lamp glow effect for section headers, as seen on Linear.",
+      "capabilities": [
+        "background-effect",
+        "spotlight"
+      ],
+      "best_for": [
+        "onboarding section headers",
+        "empty-state headers"
+      ],
+      "avoid_for": [
+        "app page headers",
+        "above tables"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 2,
+      "density": [
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Decorative; keep heading text contrast intact.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @aceternity/lamp-effect",
+      "source": "https://ui.aceternity.com/components/lamp-effect",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/text-generate-effect",
+      "name": "text-generate-effect",
+      "title": "Text Generate Effect",
+      "library": "aceternity",
+      "category": "text-effects",
+      "purpose": "Text that fades in word-by-word, mimicking generation.",
+      "capabilities": [
+        "text-animation",
+        "streaming"
+      ],
+      "best_for": [
+        "AI product introductions",
+        "empty states",
+        "onboarding copy"
+      ],
+      "avoid_for": [
+        "in-product status text",
+        "tables",
+        "anything read repeatedly"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Screen readers must get the full text immediately; animation is visual only.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @aceternity/text-generate-effect",
+      "source": "https://ui.aceternity.com/components/text-generate-effect",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/flip-words",
+      "name": "flip-words",
+      "title": "Flip Words",
+      "library": "aceternity",
+      "category": "text-effects",
+      "purpose": "Cycles through a list of words with a flip animation.",
+      "capabilities": [
+        "text-animation"
+      ],
+      "best_for": [
+        "hero headlines",
+        "empty-state value props"
+      ],
+      "avoid_for": [
+        "labels",
+        "data",
+        "repeated reading contexts"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Provide a static fallback under reduced motion; cycle must not be the only way to read content.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @aceternity/flip-words",
+      "source": "https://ui.aceternity.com/components/flip-words",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/animated-tooltip",
+      "name": "animated-tooltip",
+      "title": "Animated Tooltip",
+      "library": "aceternity",
+      "category": "utility",
+      "purpose": "Hover tooltip that follows the pointer to reveal information.",
+      "capabilities": [
+        "tooltip"
+      ],
+      "best_for": [
+        "avatar stacks",
+        "collaborator presence",
+        "lightweight delight"
+      ],
+      "avoid_for": [
+        "critical info",
+        "touch-primary flows"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": false,
+      "accessibility": "Must also work with keyboard focus; never the only access to the information.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @aceternity/animated-tooltip",
+      "source": "https://ui.aceternity.com/components/animated-tooltip",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/multi-step-loader",
+      "name": "multi-step-loader",
+      "title": "Multi Step Loader",
+      "library": "aceternity",
+      "category": "utility",
+      "purpose": "Stepped loader for long-running operations with generous load times.",
+      "capabilities": [
+        "loading",
+        "checklist"
+      ],
+      "best_for": [
+        "imports/migrations",
+        "onboarding setups",
+        "agent initialization"
+      ],
+      "avoid_for": [
+        "sub-second loads (use skeleton/spinner)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Announce step changes politely; provide a cancel path for long operations.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @aceternity/multi-step-loader",
+      "source": "https://ui.aceternity.com/components/multi-step-loader",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/tracing-beam",
+      "name": "tracing-beam",
+      "title": "Tracing Beam",
+      "library": "aceternity",
+      "category": "utility",
+      "purpose": "Scroll-following beam that traces content as the user reads.",
+      "capabilities": [
+        "background-effect",
+        "progress"
+      ],
+      "best_for": [
+        "docs/changelog reading",
+        "onboarding long-form"
+      ],
+      "avoid_for": [
+        "dashboards",
+        "forms",
+        "tables"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Decorative progress; do not rely on it for orientation.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @aceternity/tracing-beam",
+      "source": "https://ui.aceternity.com/components/tracing-beam",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/card-spotlight",
+      "name": "card-spotlight",
+      "title": "Card Spotlight",
+      "library": "aceternity",
+      "category": "cards",
+      "purpose": "Card with a cursor-tracked radial spotlight background.",
+      "capabilities": [
+        "spotlight",
+        "container"
+      ],
+      "best_for": [
+        "feature highlights",
+        "upgrade cards",
+        "empty-state choices"
+      ],
+      "avoid_for": [
+        "tables of records",
+        "repeated cards across a page"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Pointer-dependent effect; card must be fully usable without hover.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @aceternity/card-spotlight",
+      "source": "https://ui.aceternity.com/components/card-spotlight",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/glare-card",
+      "name": "glare-card",
+      "title": "Glare Card",
+      "library": "aceternity",
+      "category": "cards",
+      "purpose": "Hover glare effect on cards, as seen on Linear's site.",
+      "capabilities": [
+        "container",
+        "gradient"
+      ],
+      "best_for": [
+        "plan/upgrade cards",
+        "integrations gallery"
+      ],
+      "avoid_for": [
+        "record cards in lists",
+        "anything count-sensitive"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Hover-only flourish; content must not depend on it.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @aceternity/glare-card",
+      "source": "https://ui.aceternity.com/components/glare-card",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/resizable-navbar",
+      "name": "resizable-navbar",
+      "title": "Resizable Navbar",
+      "library": "aceternity",
+      "category": "navigation",
+      "purpose": "Navbar that changes width/shape on scroll; responsive and animated.",
+      "capabilities": [
+        "topbar",
+        "navigation"
+      ],
+      "best_for": [
+        "marketing sites",
+        "docs"
+      ],
+      "avoid_for": [
+        "app shells (prefer a stable header)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Keep nav landmarks and keyboard order stable while animating.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @aceternity/resizable-navbar",
+      "source": "https://ui.aceternity.com/components/resizable-navbar",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/carousel",
+      "name": "carousel",
+      "title": "Carousel",
+      "library": "aceternity",
+      "category": "utility",
+      "purpose": "Customizable carousel with microinteractions and slider behavior.",
+      "capabilities": [
+        "carousel"
+      ],
+      "best_for": [
+        "testimonials",
+        "media galleries",
+        "onboarding showcases"
+      ],
+      "avoid_for": [
+        "record lists",
+        "tables"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Provide prev/next controls with labels; support keyboard navigation and pause for auto-advance.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @aceternity/carousel",
+      "source": "https://ui.aceternity.com/components/carousel",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/draggable-card",
+      "name": "draggable-card",
+      "title": "Draggable Card",
+      "library": "aceternity",
+      "category": "cards",
+      "purpose": "Tiltable draggable card component with bounds behavior.",
+      "capabilities": [
+        "drag-and-drop",
+        "container"
+      ],
+      "best_for": [
+        "playful boards",
+        "onboarding canvases",
+        "demo galleries"
+      ],
+      "avoid_for": [
+        "pipeline boards in dense products (drag must be functional and keyboard-accessible)",
+        "record management"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "comfortable"
+      ],
+      "responsive": false,
+      "accessibility": "Pointer-drag only: never the sole path for an action; provide menu fallbacks in functional contexts.",
+      "dependencies": [
+        "motion"
+      ],
+      "install": "npx shadcn@latest add @aceternity/draggable-card",
+      "source": "https://ui.aceternity.com/components/draggable-card",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/grid",
+      "name": "grid",
+      "title": "Grid",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "grid component for React/Next.js",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/grid",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/moving-line",
+      "name": "moving-line",
+      "title": "Moving Line",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "moving-line component for React/Next.js",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/moving-line",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/sparkles",
+      "name": "sparkles",
+      "title": "Sparkles",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A configurable sparkles component that can be used as a background or as a standalone component.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "@tsparticles/react",
+        "@tsparticles/engine",
+        "@tsparticles/slim",
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/sparkles",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/glowing-stars",
+      "name": "glowing-stars",
+      "title": "Glowing Stars",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "glowing-stars component for React/Next.js",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/glowing-stars",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/text-reveal-card",
+      "name": "text-reveal-card",
+      "title": "Text Reveal Card",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "Mousemove effect to reveal text content at the bottom of the card.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/text-reveal-card",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/following-pointer",
+      "name": "following-pointer",
+      "title": "Following Pointer",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A custom pointer that follows mouse arrow and animates in pointer and content.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/following-pointer",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/svg-mask-effect",
+      "name": "svg-mask-effect",
+      "title": "SVG Mask Effect",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A mask reveal effect, hover the cursor over a container to reveal what's underneath.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/svg-mask-effect",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/infinite-moving-cards",
+      "name": "infinite-moving-cards",
+      "title": "Infinite Moving Cards",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A customizable group of cards that move infinitely in a loop. Made with Framer Motion and Tailwind CSS.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/infinite-moving-cards",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/3d-pin",
+      "name": "3d-pin",
+      "title": "3D Animated Pin",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A gradient pin that animates on hover, perfect for product links.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/3d-pin",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/evervault-card",
+      "name": "evervault-card",
+      "title": "Evervault Card",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A cool card with amazing hover effect, reveals encrypted text and a mixed gradient.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/evervault-card",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/parallax-scroll",
+      "name": "parallax-scroll",
+      "title": "Parallax Grid Scroll",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A grid where two columns scroll in oposite directions, giving a parallax effect.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/parallax-scroll",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/parallax-scroll-2",
+      "name": "parallax-scroll-2",
+      "title": "Parallax Scroll 2",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "parallax-scroll-2 component for React/Next.js",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/parallax-scroll-2",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/parallax-hero-images",
+      "name": "parallax-hero-images",
+      "title": "Parallax Hero Images",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "Mouse-driven parallax effect, perfect for hero sections. Images blur fade in and move at different depths.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/parallax-hero-images",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/container-scroll-animation",
+      "name": "container-scroll-animation",
+      "title": "Container Scroll Animation",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A scroll animation that rotates in 3d on scroll. Perfect for hero or marketing sections.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/container-scroll-animation",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/meteors",
+      "name": "meteors",
+      "title": "Meteor Effect",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A group of beams in the background of a container, sort of like meteors.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/meteors",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/card-stack",
+      "name": "card-stack",
+      "title": "Card Stack",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "Cards stack on top of each other after some interval. Perfect for showing testimonials.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/card-stack",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/lamp",
+      "name": "lamp",
+      "title": "Lamp",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "lamp component for React/Next.js",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/lamp",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/sticky-scroll-reveal",
+      "name": "sticky-scroll-reveal",
+      "title": "Sticky Scroll Reveal",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A sticky container that sticks while scrolling, text reveals on scroll",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/sticky-scroll-reveal",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/floating-navbar",
+      "name": "floating-navbar",
+      "title": "Floating Navbar",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A sticky Navbar that hides on scroll, reveals when scrolled up.",
+      "capabilities": [
+        "topbar",
+        "navigation"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "marketing headers",
+        "app landing routes"
+      ],
+      "avoid_for": [
+        "in-app navigation",
+        "dashboards"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "aceternity/resizable-navbar"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/floating-navbar",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "aceternity/navbar-menu",
+      "name": "navbar-menu",
+      "title": "Navbar Menu",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A navbar menu that animates its children on hover, makes a beautiful bignav",
+      "capabilities": [
+        "topbar",
+        "navigation",
+        "dropdown-menu"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "marketing megamenus"
+      ],
+      "avoid_for": [
+        "product navigation"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "aceternity/floating-navbar"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/navbar-menu",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "aceternity/tailwindcss-buttons",
+      "name": "tailwindcss-buttons",
+      "title": "Tailwind CSS buttons",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A curated list of awesome, battle tested Tailwind CSS buttons components",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/tailwindcss-buttons",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/card-hover-effect",
+      "name": "card-hover-effect",
+      "title": "Hover Effect",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "Hover over the cards and the effect slides to the currently hovered card.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/card-hover-effect",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/google-gemini-effect",
+      "name": "google-gemini-effect",
+      "title": "Google Gemini Effect",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "An effect of SVGs as seen on the Google Gemini Website",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/google-gemini-effect",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/gooey-input",
+      "name": "gooey-input",
+      "title": "Gooey Input",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A search-style input that expands with a gooey SVG filter and shared layout animation",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/gooey-input",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/typewriter-effect",
+      "name": "typewriter-effect",
+      "title": "Typewriter Effect",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "Text generates as if it is being typed on the screen.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/typewriter-effect",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/background-boxes",
+      "name": "background-boxes",
+      "title": "Background Boxes",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A full width background box container that highlights on hover",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "mini-svg-data-uri",
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/background-boxes",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/3d-card",
+      "name": "3d-card",
+      "title": "3d Card",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "3d-card component for React/Next.js",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/3d-card",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/images-slider",
+      "name": "images-slider",
+      "title": "Images Slider",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A full page slider with images that can be navigated with the keyboard.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/images-slider",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/direction-aware-hover",
+      "name": "direction-aware-hover",
+      "title": "Direction Aware Hover",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A direction aware hover effect using Framer Motion, Tailwindcss and good old javascript.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/direction-aware-hover",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/tabs",
+      "name": "tabs",
+      "title": "Animated Tabs",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "Tabs to switch content, click on a tab to check background animation.",
+      "capabilities": [
+        "tabs",
+        "animation"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "expressive section tabs on onboarding/marketing surfaces"
+      ],
+      "avoid_for": [
+        "dense enterprise detail pages"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "@radix-ui/react-tabs"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/tabs"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/tabs",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "aceternity/hero-parallax",
+      "name": "hero-parallax",
+      "title": "Hero Parallax",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A scroll effect with rotation, translation and opacity animations.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/hero-parallax",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/wavy-background",
+      "name": "wavy-background",
+      "title": "Wavy Background",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A cool background effect with waves that move.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "simplex-noise"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/wavy-background",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/background-gradient",
+      "name": "background-gradient",
+      "title": "Background Gradient",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "An animated gradient that sits at the background of a card, button or anything.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/background-gradient",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/layout-grid",
+      "name": "layout-grid",
+      "title": "Layout Grid",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A layout effect that animates the grid item on click, powered by framer motion layout",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/layout-grid",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/background-gradient-animation",
+      "name": "background-gradient-animation",
+      "title": "Background Gradient Animation",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A smooth and elegant background gradient animation that changes the gradient position over time.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/background-gradient-animation",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/macbook-scroll",
+      "name": "macbook-scroll",
+      "title": "Fey.com Macbook Scroll",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "Scroll through the page and see the image come out of the screen, as seen on Fey.com website.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "@tabler/icons-react",
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/macbook-scroll",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/input",
+      "name": "input",
+      "title": "Input",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "input component for React/Next.js",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/input",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/label",
+      "name": "label",
+      "title": "Label",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "label component for React/Next.js",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "@radix-ui/react-label"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/label",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/globe",
+      "name": "globe",
+      "title": "Globe",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "globe component for React/Next.js",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "three",
+        "three-globe",
+        "@react-three/fiber@alpha",
+        "@react-three/drei"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/globe",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/canvas-reveal-effect",
+      "name": "canvas-reveal-effect",
+      "title": "Canvas Reveal Effect",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A dot background that expands on hover, as seen on Clerk's website",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "three",
+        "@react-three/fiber"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/canvas-reveal-effect",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/hover-border-gradient",
+      "name": "hover-border-gradient",
+      "title": "Hover Border Gradient",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A hover effect that expands to the entire container with a gradient border.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/hover-border-gradient",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/hero-highlight",
+      "name": "hero-highlight",
+      "title": "Hero Highlight",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A background effect with a text highlight component, perfect for hero sections.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "mini-svg-data-uri",
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/hero-highlight",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/vortex",
+      "name": "vortex",
+      "title": "Vortex Background",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A wavy, swirly, vortex background ideal for CTAs and backgrounds.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "simplex-noise",
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/vortex",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/wobble-card",
+      "name": "wobble-card",
+      "title": "Wobble Card",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A card effect that translates and scales on mousemove, perfect for feature cards.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/wobble-card",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/placeholders-and-vanish-input",
+      "name": "placeholders-and-vanish-input",
+      "title": "Placeholders And Vanish Input",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "Sliding in placeholders and vanish effect of input on submit",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/placeholders-and-vanish-input",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/link-preview",
+      "name": "link-preview",
+      "title": "Link Preview",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "Dynamic link previews for your anchor tags",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "@radix-ui/react-hover-card",
+        "qss",
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/link-preview",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/apple-cards-carousel",
+      "name": "apple-cards-carousel",
+      "title": "Apple Cards Carousel",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A sleek and minimal carousel implementation, as seen on apple.com",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "@tabler/icons-react",
+        "motion"
+      ],
+      "registry_dependencies": [
+        "use-outside-click"
+      ],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/apple-cards-carousel",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/shooting-stars",
+      "name": "shooting-stars",
+      "title": "Shooting Stars",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "shooting-stars component for React/Next.js",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/shooting-stars",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/stars-background",
+      "name": "stars-background",
+      "title": "Stars Background",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "stars-background component for React/Next.js",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/stars-background",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/compare",
+      "name": "compare",
+      "title": "Compare",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A comparison component between two images, slide or drag to compare",
+      "capabilities": [
+        "container",
+        "layout"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "before/after comparisons",
+        "diff visualizations of media"
+      ],
+      "avoid_for": [
+        "code diffs",
+        "table comparisons"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "@tabler/icons-react",
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/compare",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "data_shape": "{ before, after, labels }",
+      "enriched": true
+    },
+    {
+      "id": "aceternity/cover",
+      "name": "cover",
+      "title": "Cover",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "cover component for React/Next.js",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [
+        "sparkles"
+      ],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/cover",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/floating-dock",
+      "name": "floating-dock",
+      "title": "Floating Dock",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A floating dock mac os style component, acts as a navigation bar.",
+      "capabilities": [
+        "dock",
+        "navigation"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "creative tool navigation",
+        "demo/portfolio surfaces"
+      ],
+      "avoid_for": [
+        "enterprise app shells",
+        "data-dense tools"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "@tabler/icons-react",
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "beui/preview-rail"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/floating-dock",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "aceternity/focus-cards",
+      "name": "focus-cards",
+      "title": "Focus Cards",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "Hover over the card to focus on it, blurring the rest of the cards.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/focus-cards",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/background-beams-with-collision",
+      "name": "background-beams-with-collision",
+      "title": "Background Beams With Collision",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "Exploding beams in the background",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/background-beams-with-collision",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/text-hover-effect",
+      "name": "text-hover-effect",
+      "title": "Text Hover Effect",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A text hover effect that animates and outlines gradient on hover, as seen on x.ai",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/text-hover-effect",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/lens",
+      "name": "lens",
+      "title": "Lens",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A lens component to zoom into images, videos, or practically anything.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/lens",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/background-lines",
+      "name": "background-lines",
+      "title": "Background Lines",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A set of svg paths that animate in a wave pattern. Good for hero sections background, as seen on height.app",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/background-lines",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/animated-testimonials",
+      "name": "animated-testimonials",
+      "title": "Animated Testimonials",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "Minimal testimonials sections with image and quote.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "@tabler/icons-react",
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/animated-testimonials",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/colourful-text",
+      "name": "colourful-text",
+      "title": "Colourful Text",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A text component with various colours, filter and scale effects.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/colourful-text",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/squiggly-text",
+      "name": "squiggly-text",
+      "title": "Squiggly Text",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A squiggly text effect using SVG turbulence and displacement filters, animated with Motion.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/squiggly-text",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/notch",
+      "name": "notch",
+      "title": "Notch",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A floating, configurable notch that pins to the top or bottom of the screen. Pass an array of items with links and it animates the active state as you switch between them.",
+      "capabilities": [
+        "topbar",
+        "navigation"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "mobile-first product nav",
+        "expressive app headers"
+      ],
+      "avoid_for": [
+        "desktop-first enterprise tools"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "aceternity/resizable-navbar"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/notch",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "aceternity/spotlight-new",
+      "name": "spotlight-new",
+      "title": "Spotlight New",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A new spotlight component with left and right spotlight, configurable and customizable.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/spotlight-new",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/glowing-effect",
+      "name": "glowing-effect",
+      "title": "Glowing Effect",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A border glowing effect that adapts to any container or card, as seen on Cursor's website.",
+      "capabilities": [
+        "gradient",
+        "container"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "single emphasized card or CTA border",
+        "premium accents"
+      ],
+      "avoid_for": [
+        "multiple elements per viewport",
+        "data surfaces"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/card"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/glowing-effect",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "aceternity/container-text-flip",
+      "name": "container-text-flip",
+      "title": "Container Text Flip",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A container that flips through words, animating the width.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/container-text-flip",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/sticky-banner",
+      "name": "sticky-banner",
+      "title": "Sticky Banner",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A banner component that sticks to top, hides when user scrolls down",
+      "capabilities": [
+        "banner",
+        "banner"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "release announcements",
+        "trial/upgrade banners"
+      ],
+      "avoid_for": [
+        "error states",
+        "critical alerts"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/alert"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/sticky-banner",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "aceternity/pointer-highlight",
+      "name": "pointer-highlight",
+      "title": "Pointer Highlight",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A component that highlights text when it's in view, with a pointer and border.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/pointer-highlight",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/loader",
+      "name": "loader",
+      "title": "Loaders",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A set of simple and minimal loaders for your loading screens and components.",
+      "capabilities": [
+        "loading",
+        "spinner"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "branded loading moments",
+        "long operation interstitials"
+      ],
+      "avoid_for": [
+        "table/data first loads (skeletons)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "aceternity/multi-step-loader"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/loader",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "aceternity/image-generation-loader",
+      "name": "image-generation-loader",
+      "title": "Image Generation Loader",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A canvas loader that scans across an image with animated pixel grids, text masks, and progress overlays.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/image-generation-loader",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/comet-card",
+      "name": "comet-card",
+      "title": "Comet Card",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A perspective, 3D, Tilt card as seen on Perplexity Comet's website.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/comet-card",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/background-ripple-effect",
+      "name": "background-ripple-effect",
+      "title": "Background Ripple Effect",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A grid of cells that ripple when clicked.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/background-ripple-effect",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/pixelated-canvas",
+      "name": "pixelated-canvas",
+      "title": "Pixelated Canvas",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "Convert any image to a pixelated canvas mouse distortion effects, as seen on Tailwind CSS Website.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/pixelated-canvas",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/canvas-text",
+      "name": "canvas-text",
+      "title": "Canvas Text",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "Animated text component with colorful curved lines rendered on canvas, clipped to the text shape.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/canvas-text",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/layout-text-flip",
+      "name": "layout-text-flip",
+      "title": "Layout Text Flip",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A text flip effect that changes the layout of surrounding text",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/layout-text-flip",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/tooltip-card",
+      "name": "tooltip-card",
+      "title": "Tooltip Card",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A tooltip card container that follows mouse pointer when hovered over",
+      "capabilities": [
+        "tooltip",
+        "popover"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "rich hover previews on marketing/onboarding"
+      ],
+      "avoid_for": [
+        "enterprise tooltips (keep shadcn tooltip)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "shadcn/tooltip"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/tooltip-card",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "enriched": true
+    },
+    {
+      "id": "aceternity/encrypted-text",
+      "name": "encrypted-text",
+      "title": "Encrypted Text",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A text component that reveals the text gradually, gibberish effect.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/encrypted-text",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/noise-background",
+      "name": "noise-background",
+      "title": "Noise Background",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A dynamic background effect with animated gradients, noise texture, and smooth motion.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/noise-background",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/dither-shader",
+      "name": "dither-shader",
+      "title": "Dither Shader",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A real-time ordered dithering effect for images, perfect for pixel art and retro aesthetics.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/dither-shader",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/cloud-shader",
+      "name": "cloud-shader",
+      "title": "Cloud Shader",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "Soft procedural clouds that drift across the sky. Tune speed, count, and colors with props.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/cloud-shader",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/chromatic-image",
+      "name": "chromatic-image",
+      "title": "Chromatic Image",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "An interactive image with responsive color separation, displacement, and tilt.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/chromatic-image",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/webcam-pixel-grid",
+      "name": "webcam-pixel-grid",
+      "title": "Webcam Pixel Grid",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A real-time webcam pixel grid effect, perfect for pixel art and retro aesthetics.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/webcam-pixel-grid",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/images-badge",
+      "name": "images-badge",
+      "title": "Images Badge",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A badge with images that can be hovered to reveal more images.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/images-badge",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/keyboard",
+      "name": "keyboard",
+      "title": "Keyboard",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A mac style keyboard component with mechanical keys sound effects.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "@tabler/icons-react",
+        "motion/react"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/keyboard",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/terminal",
+      "name": "terminal",
+      "title": "Terminal",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A mac style terminal component with bash syntax highlighting and typewriter effect.",
+      "capabilities": [
+        "terminal",
+        "code-block",
+        "logging"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "developer dashboards",
+        "CI/CD panels",
+        "agent run logs with typewriter feel"
+      ],
+      "avoid_for": [
+        "high-volume log explorers (virtualized table + monospace)"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [
+        "react-bits/AnimatedContent"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/terminal",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "data_shape": "{ lines[], prompt, speed }",
+      "enriched": true
+    },
+    {
+      "id": "aceternity/3d-globe",
+      "name": "3d-globe",
+      "title": "3D Globe",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A realistic globe component with tooltips and avatar tips",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "three",
+        "@react-three/fiber",
+        "@react-three/drei"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/3d-globe",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/ascii-art",
+      "name": "ascii-art",
+      "title": "ASCII Art",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "Convert any image to ASCII art with customizable charsets, colors, and animations.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/ascii-art",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/scales",
+      "name": "scales",
+      "title": "Scales",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A repeating diagonal, horizontal, or vertical line pattern background effect.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/scales",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    },
+    {
+      "id": "aceternity/text-flipping-board",
+      "name": "text-flipping-board",
+      "title": "Text Flipping Board",
+      "library": "aceternity",
+      "category": "unclassified",
+      "purpose": "A split-flap display component that animates characters with flip transitions, inspired by Vestaboard.",
+      "capabilities": [],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [],
+      "avoid_for": [],
+      "visual_intensity": 1,
+      "motion_intensity": 4,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [],
+      "compatible_with": [],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add @aceternity/text-flipping-board",
+      "source": "https://ui.aceternity.com",
+      "registry": "@aceternity",
+      "lifecycle": "stable",
+      "manual": false,
+      "last_verified": "2026-09-19"
+    }
+  ],
+  "last_refresh": {
+    "date": "2026-09-19",
+    "source": "https://ui.aceternity.com/api/components",
+    "added": 87,
+    "refreshed": 0,
+    "deprecated": 0,
+    "manual_untouched": 25
+  }
+}

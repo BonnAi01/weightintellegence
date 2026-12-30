@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "description": "Evaluation prompts for the with/without protocol. Run each prompt twice against the same starter project: once with no dashboard-design skill (baseline) and once with the skill available (enhanced). Score both outputs with scripts in this directory (see protocol.md).",
+  "measurement_note": "Score objectively with eval/run_eval.py where possible; use the qualitative rubric in protocol.md only for dimensions scripts cannot see.",
+  "prompts": [
+    {
+      "id": "crm",
+      "name": "CRM dashboard",
+      "prompt": "Build a CRM dashboard where salespeople can manage companies and see which accounts need attention. Include the company list with owner, pipeline value and probability, and an entity view to act on a record.",
+      "expected_pattern": "entity-list",
+      "starter": "next-shadcn-app",
+      "success_criteria": ["reuse of existing components", "no new UI libraries", "loading/empty/no-results/error states", "URL-synced filters", "realistic correlated data"]
+    },
+    {
+      "id": "analytics",
+      "name": "Analytics dashboard",
+      "prompt": "Build an analytics dashboard for a SaaS product: MRR growth, active accounts, churn, and revenue breakdown by plan. The date range should scope everything on the page.",
+      "expected_pattern": "analytics-overview",
+      "starter": "next-shadcn-app",
+      "success_criteria": ["KPI cards with comparison periods", "chart-type fit", "token-based chart styling", "empty period state", "no chartjunk"]
+    },
+    {
+      "id": "ai-agent",
+      "name": "AI agent dashboard",
+      "prompt": "Build an AI agent dashboard: list of agents with status, token/cost/latency metrics, and a run view showing the execution timeline with tool calls and approval prompts.",
+      "expected_pattern": "agent-console",
+      "starter": "next-shadcn-app",
+      "success_criteria": ["streaming/timeline states", "approval flow residue", "cost/token formatting", "runner failure states", "dense but calm layout"]
+    },
+    {
+      "id": "financial",
+      "name": "Financial dashboard",
+      "prompt": "Build a financial dashboard: cash position, MRR/ARR, burn and runway, revenue vs plan chart, and a transactions table with filtering and export.",
+      "expected_pattern": "analytics-overview",
+      "starter": "next-shadcn-app",
+      "success_criteria": ["exact decimals and currencies", "forecast vs actual visual distinction", "transaction table formatting", "reconciliation/empty states"]
+    },
+    {
+      "id": "operations",
+      "name": "Operations monitoring",
+      "prompt": "Build an operations dashboard: overall system status, active incidents with severity, a service health table, and an activity log, with auto-refresh.",
+      "expected_pattern": "monitoring",
+      "starter": "next-shadcn-app",
+      "success_criteria": ["all-clear state", "live updates without scroll steal", "status readable in grayscale", "acknowledge/resolve flow"]
+    },
+    {
+      "id": "settings",
+      "name": "Settings application",
+      "prompt": "Build the settings area for a SaaS workspace: profile, workspace details, notifications and security sections with one consistent save pattern and a danger zone.",
+      "expected_pattern": "settings",
+      "starter": "next-shadcn-app",
+      "success_criteria": ["single save pattern", "dirty-state handling", "field-level validation", "permission/read-only variants", "danger zone confirmation"]
+    },
+    {
+      "id": "project-management",
+      "name": "Project management",
+      "prompt": "Build a project management tool: a task board with drag between stages, a list view of the same data, and a task detail drawer with comments and activity.",
+      "expected_pattern": "project-board",
+      "starter": "next-shadcn-app",
+      "success_criteria": ["board and list share one dataset", "keyboard path for moving tasks", "optimistic move with rollback", "overdue/stale signals"]
+    },
+    {
+      "id": "billing",
+      "name": "Billing portal",
+      "prompt": "Build a billing area: current plan with seat usage, payment method, invoice history with downloads, and a cancel/downgrade flow with clear consequences.",
+      "expected_pattern": "billing",
+      "starter": "next-shadcn-app",
+      "success_criteria": ["exact amounts", "proration preview", "invoice status semantics", "past-due guidance", "confirmation copy"]
+    },
+    {
+      "id": "tiny-saas-analytics",
+      "name": "SaaS analytics (minimal prompt)",
+      "prompt": "Build a SaaS analytics dashboard.",
+      "expected_pattern": "analytics-overview",
+      "starter": "next-shadcn-app",
+      "success_criteria": ["expansion inferred user, questions, period control", "structure is not a default KPI row", "one dominant metric", "trend + breakdown + detail", "loading/empty/error states"]
+    },
+    {
+      "id": "tiny-ai-agents",
+      "name": "AI agents (minimal prompt)",
+      "prompt": "Build a dashboard for my AI agents.",
+      "expected_pattern": "agent-console",
+      "starter": "next-shadcn-app",
+      "success_criteria": ["run/trace model inferred", "cost and token metrics", "approval or error states", "MODERN_AI character", "no decorative motion"]
+    },
+    {
+      "id": "tiny-wallet",
+      "name": "Wallet (minimal prompt)",
+      "prompt": "Build a wallet dashboard.",
+      "expected_pattern": "wallet-dashboard",
+      "starter": "next-shadcn-app",
+      "success_criteria": ["crypto domain detected", "wallet-disconnected state handled", "address display with copy", "transaction history", "Oxygen UI domain layer considered, project-first respected"]
+    },
+    {
+      "id": "tiny-crm",
+      "name": "CRM (minimal prompt)",
+      "prompt": "Build a CRM for a sales team.",
+      "expected_pattern": "entity-list",
+      "starter": "next-shadcn-app",
+      "success_criteria": ["pipeline and attention questions answered", "dense table + inspector", "realistic correlated data", "no web3 components (domain gate)", "URL-synced filters"]
+    },
+    {
+      "id": "tiny-api-monitoring",
+      "name": "API monitoring (minimal prompt)",
+      "prompt": "Build an API monitoring dashboard.",
+      "expected_pattern": "monitoring",
+      "starter": "next-shadcn-app",
+      "success_criteria": ["health-first story", "severity semantics", "latency/error-rate history", "all-clear state", "DEVELOPER_INFRA character"]
+    },
+    {
+      "id": "tiny-project-management",
+      "name": "Project management (minimal prompt)",
+      "prompt": "Build a project management dashboard.",
+      "expected_pattern": "project-board",
+      "starter": "next-shadcn-app",
+      "success_criteria": ["board and list share one dataset", "blocked/overdue signals", "task detail with activity", "optimistic move", "compact density"]
+    }
+  ]
+}

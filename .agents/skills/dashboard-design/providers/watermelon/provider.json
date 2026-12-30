@@ -1,0 +1,154 @@
+{
+  "slug": "watermelon",
+  "name": "Watermelon UI",
+  "type": "curated-composition-provider",
+  "homepage": "https://ui.watermelon.sh",
+  "repository": "https://github.com/WatermelonCorp/watermelon-platform",
+  "documentation": "https://ui.watermelon.sh/developers",
+  "roles": [
+    "curated-composition-provider",
+    "source-backed-component-provider",
+    "design-reference-provider",
+    "block-composition-reference",
+    "dashboard-reference",
+    "showcase-reference",
+    "template-reference",
+    "registry-installation"
+  ],
+  "domain": null,
+  "retrieval_methods": [
+    {
+      "method": "rest",
+      "requires_auth": false,
+      "verified": true,
+      "base_url": "https://ui.watermelon.sh/api/v1",
+      "openapi": "https://ui.watermelon.sh/openapi.json",
+      "notes": "Canonical versioned API verified 2026-09-19 (X-API-Version: v1, X-API-Version-Policy: path). Endpoints: GET /catalog/summary, GET /catalog/entries?kind=&category=&query=&limit=, GET /catalog/entries/{kind}/{slug}, GET /api/docs. Unversioned /api/* routes are compatibility aliases with Deprecation: true and Sunset: Thu, 31 Dec 2026 headers; tests forbid using them."
+    },
+    {
+      "method": "mcp",
+      "requires_auth": false,
+      "verified": true,
+      "endpoint": "https://mcp.watermelon.sh/mcp",
+      "notes": "Hosted Streamable HTTP MCP, handshake verified 2026-09-19. Server watermelon-mcp 2.0.0 (protocol 2025-06-18). 8 tools discovered live: search, get_component, get_inspiration, compose_page, list_categories, catalog_summary, list_catalog_entries (compat alias), get_catalog_entry (compat alias). Tool text responses are markdown lists, not JSON; the adapter normalizes them. Runtime discovery is authoritative."
+    },
+    {
+      "method": "public-markdown",
+      "requires_auth": false,
+      "verified": true,
+      "base_url": "https://ui.watermelon.sh",
+      "notes": "llms.txt and sitemap.xml are discovery surfaces; API/MCP are preferred for structured data."
+    },
+    {
+      "method": "manual-copy",
+      "requires_auth": false,
+      "verified": true,
+      "notes": "Repositories are the source of truth for implementation: github.com/WatermelonCorp/watermelon-platform (platform + content + registry building) and github.com/WatermelonCorp/watermellon-registry (registry source; note the upstream spelling 'watermellon')."
+    }
+  ],
+  "authentication": {
+    "required": false,
+    "mode": "none",
+    "login_session": null,
+    "env_vars": [],
+    "api_key_prefix": null,
+    "header": null,
+    "never_log": true,
+    "notes": "Public API and hosted MCP are documented and verified read-only with no authentication. No API keys, tokens, OAuth or login commands exist: the provider must never invent or prompt for credentials. If upstream introduces auth later, discovery detects it (401/403 -> report, do not fabricate)."
+  },
+  "search": {
+    "free": true,
+    "auth_required_verified": false,
+    "item_types": ["components", "animated-components", "blocks", "dashboards", "templates", "showcases"],
+    "filters": ["kind (required)", "category", "query", "limit"],
+    "json": true,
+    "scope_precedence": [],
+    "notes": "Listing defaults to limit=20; the API clamps values above 50 to 50 (verified with limit=500 -> limit=50, count=50). kind is required; an invalid kind returns 400 invalid_kind with a hint listing the supported kinds. MCP adds semantic search across kinds and get_inspiration for design-goal discovery."
+  },
+  "code_retrieval": {
+    "metered": false,
+    "free_daily_quota": null,
+    "paid_unlimited": null,
+    "methods": ["MCP get_component (text: description, preview, install command, source files when the registry is reachable)", "registry item JSON at the entry registryUrl"],
+    "retrieve_after_shortlist_only": true,
+    "notes": "No retrieval quota. Source reachability is currently degraded: the registry advertised by entries (https://registry.watermelon.sh/r/<slug>.json) returned HTTP 404 on 2026-09-19, and Watermelon's own get_component response notes 'Registry returned HTTP 404.'. Installation must be gated behind a live registry check; when unavailable, entries are references, not install candidates."
+  },
+  "installation": {
+    "method": "url-registry",
+    "commands": ["npx shadcn@latest add https://registry.watermelon.sh/r/<slug>.json"],
+    "install_ref_template": "https://registry.watermelon.sh/r/{slug}.json",
+    "writes": ["components/ui/<slug>.tsx"],
+    "collision_audit_required": true,
+    "team_libraries": false,
+    "notes": "Install commands come from entry metadata (registryUrl/installCommand) and are never fabricated from a title. Pre-install: verify the registry URL responds 200 with a shadcn registry item, inspect files/dependencies/registryDependencies, check destination collisions, then adapt. At verification time the registry host returned 404, so the provider defaults to reference mode."
+  },
+  "themes": null,
+  "templates": {
+    "supported": true,
+    "kinds": ["templates"],
+    "auto_install": false,
+    "notes": "One template entry at verification time (`Landing Page 01`). Templates are architecture references; never overwrite a mature application with one."
+  },
+  "mcp": {
+    "endpoint": "https://mcp.watermelon.sh/mcp",
+    "server": "watermelon-mcp",
+    "server_version": "2.0.0",
+    "protocol": "2025-06-18",
+    "transport": "streamable-http",
+    "auth_required": false,
+    "tools_discovered_at": "2026-09-19",
+    "tools": [
+      {"name": "search", "params": ["query (required)", "kinds", "category", "limit"], "purpose": "semantic catalog search across kinds"},
+      {"name": "get_component", "params": ["slug (required)", "kind"], "purpose": "entry preview, dependencies, install command, source files when reachable"},
+      {"name": "get_inspiration", "params": ["prompt (required)", "kinds", "limit"], "purpose": "3-6 visually relevant options for a design goal"},
+      {"name": "compose_page", "params": ["prompt (required)", "sections (max 8)"], "purpose": "source-backed page plan selecting blocks per section (advisory; verify matches)"},
+      {"name": "list_categories", "params": ["kind"], "purpose": "categories with accurate counts"},
+      {"name": "catalog_summary", "params": [], "purpose": "top-level counts across content types"},
+      {"name": "list_catalog_entries", "params": ["kind (required)", "category", "query", "limit"], "purpose": "compatibility alias for API-style listing"},
+      {"name": "get_catalog_entry", "params": ["kind (required)", "slug (required)"], "purpose": "compatibility alias for API-style lookup"}
+    ],
+    "notes": "Runtime tools/list is authoritative; the docs also describe catalog_summary/list/get concepts. Compat aliases exist for the API-style tools; canonical rich tools (search, get_component, get_inspiration, compose_page, list_categories) are preferred for new code."
+  },
+  "rate_limits": {
+    "headers": ["RateLimit-Limit", "RateLimit-Remaining", "RateLimit-Reset", "RateLimit-Policy"],
+    "verified": {"limit": 120, "policy": "120;w=60", "window_seconds": 60},
+    "behavior": "Read headers on every response; cache aggressively; when remaining is 0 or a 429 is returned, back off until RateLimit-Reset and never retry in a loop."
+  },
+  "quota_detection": {
+    "method": "response headers",
+    "fields": ["RateLimit-Limit", "RateLimit-Remaining", "RateLimit-Reset", "RateLimit-Policy"],
+    "on_exhausted": "serve cached metadata, skip further queries for this task, continue with project/static/custom sources"
+  },
+  "capabilities": [
+    "catalog_summary",
+    "search_catalog",
+    "list_entries",
+    "get_entry",
+    "component_reference",
+    "block_reference",
+    "dashboard_reference",
+    "template_reference",
+    "showcase_reference",
+    "registry_install",
+    "mcp_discovery",
+    "composition_inspiration"
+  ],
+  "cache_policy": "providers/watermelon/cache-policy.json",
+  "license_strategy": "Open-source organization (repositories are the source of truth). Catalog entries returned by the API carry no license field at verification time, so per-entry license is NOASSERTION until verified from the repository; never copy brand assets, thumbnails or showcase compositions as product content. Install only registry items whose license is verified, or use entries as references.",
+  "quality_strategy": "providers/watermelon/quality-rules.json",
+  "team_registry": null,
+  "bookmarks": null,
+  "verified_at": "2026-09-19",
+  "sources": [
+    "https://ui.watermelon.sh/llms.txt",
+    "https://ui.watermelon.sh/openapi.json",
+    "https://ui.watermelon.sh/api/docs",
+    "https://ui.watermelon.sh/api/v1/catalog/summary",
+    "https://ui.watermelon.sh/api/v1/catalog/entries?kind=dashboards",
+    "https://ui.watermelon.sh/api/v1/catalog/entries/blocks/announcement-1",
+    "https://mcp.watermelon.sh/mcp (initialize + tools/list + tools/call)",
+    "https://github.com/WatermelonCorp/watermelon-platform",
+    "https://github.com/WatermelonCorp/watermellon-registry",
+    "https://registry.npmjs.org/@watermelon-ui/cli (404: not published)"
+  ]
+}

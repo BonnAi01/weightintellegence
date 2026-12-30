@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+:root {
+  --background: oklch(0.99 0 0);
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-hover: #f4f4f5;
+  --surface-active: #eeeef0;
+  --border: #e4e4e7;
+  --border-subtle: #f0f0f2;
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --accent: #5458c7;
+  --accent-text: #5458c7;
+  --success: #17803d;
+  --warning: #b45309;
+  --danger: #dc2626;
+  --info: #2563eb;
+  --radius-control: 6px;
+  --radius-card: 10px;
+  --radius-overlay: 14px;
+  --row-height: 44px;
+  --control-height: 32px;
+  --chart-1: var(--accent);
+  --chart-2: #4cc38a;
+  --chart-3: #d4a72c;
+}
+
+.dark {
+  --background: #0b0b0c;
+  --surface: #111113;
+  --surface-elevated: #17171a;
+  --surface-hover: #1c1c1f;
+  --surface-active: #222226;
+  --border: #26262b;
+  --border-subtle: #1b1b1f;
+  --text-primary: #ececef;
+  --text-secondary: #a3a3ac;
+  --text-muted: #82828c;
+  --accent: #5e6ad2;
+  --accent-text: #7d87df;
+  --success: #4cc38a;
+  --warning: #d4a72c;
+  --danger: #e5484d;
+  --info: #4c8dff;
+}

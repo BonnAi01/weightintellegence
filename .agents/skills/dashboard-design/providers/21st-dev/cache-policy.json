@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "description": "Cache policy for the 21st.dev provider. The marketplace changes continuously: cache discovery metadata briefly, never mirror the catalog, never persist source code outside deliberate installation.",
+  "cache_root": ".provider-cache/21st-dev",
+  "classes": {
+    "search_results": {"ttl_seconds": 1800, "persistence": "short-lived", "stores": ["query", "ids", "slugs", "authors", "names", "descriptions", "tags", "preview_urls", "fetched_at"]},
+    "item_metadata": {"ttl_seconds": 86400, "persistence": "medium-lived", "stores": ["provider_item_id", "author", "slug", "name", "description", "license", "dependencies", "registry_dependencies", "preview_url", "install_ref", "fetched_at"]},
+    "public_markdown": {"ttl_seconds": 21600, "persistence": "short-lived", "stores": ["category", "entries", "fetched_at"]},
+    "component_source": {"ttl_seconds": 0, "persistence": "task-local", "stores": [], "note": "Source is never cached by the provider; it lands in the project only through deliberate installation or adaptation."},
+    "curated": {"ttl_seconds": null, "persistence": "persistent", "stores": ["human-reviewed entries"], "note": "providers/21st-dev/curated.json is edited deliberately, never auto-populated."},
+    "usage": {"ttl_seconds": 300, "persistence": "short-lived", "stores": ["plan", "requests_remaining", "ai_generation_enabled", "fetched_at"]}
+  },
+  "rules": [
+    "Cache keys include the provider slug and query/scope so team and public results never mix.",
+    "Expired entries are pruned on read; never serve stale search results silently — include fetched_at.",
+    "Never cache credential material or private item source.",
+    "If the cache root is not writable, degrade to no-cache mode and continue.",
+    "Offline mode: cached discovery metadata may be used for orientation, but results must be labeled as cached and unverified."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "description": "Cache policy for the Watermelon provider. The catalog is small and curated (850 entries) and rate-limited to 120 requests/minute, so metadata caching can be more aggressive than a large marketplace; source/registry payloads are still verified live before installation.",
+  "cache_root": ".provider-cache/watermelon",
+  "classes": {
+    "catalog_summary": {"ttl_seconds": 86400, "persistence": "medium-lived", "stores": ["counts", "totalEntries", "api_version", "fetched_at"]},
+    "entries_listing": {"ttl_seconds": 3600, "persistence": "short-lived", "stores": ["kind", "category", "query", "limit", "entries", "count", "fetched_at", "api_version"]},
+    "entry_detail": {"ttl_seconds": 86400, "persistence": "medium-lived", "stores": ["kind", "slug", "title", "description", "category", "previewUrl", "registryUrl", "installCommand", "dependencies", "fetched_at"]},
+    "mcp_tools": {"ttl_seconds": 86400, "persistence": "medium-lived", "stores": ["server", "version", "tool names + schemas", "fetched_at"]},
+    "mcp_results": {"ttl_seconds": 3600, "persistence": "short-lived", "stores": ["tool", "arguments", "normalized result", "fetched_at"]},
+    "registry_check": {"ttl_seconds": 3600, "persistence": "short-lived", "stores": ["url", "status", "available", "checked_at"]},
+    "grammar": {"ttl_seconds": null, "persistence": "persistent when reviewed", "stores": ["abstract grammar", "source refs"], "note": "Persist only reviewed abstractions in learned-patterns.json; task-local grammars stay in memory."},
+    "curated": {"ttl_seconds": null, "persistence": "persistent", "stores": ["deliberately reviewed references"], "note": "providers/watermelon/curated.json is never auto-populated."}
+  },
+  "rules": [
+    "Always record api_version and fetched_at with cached payloads; never serve a cached payload without them.",
+    "Honor RateLimit-* headers: when RateLimit-Remaining reaches 0, serve cache until RateLimit-Reset instead of issuing requests.",
+    "Cache keys include kind, category, query, limit and api version so results never mix.",
+    "Registry checks are short-lived and must precede any installation command.",
+    "If the cache root is not writable, degrade to no-cache and continue.",
+    "Never cache credential material (none exists) or mirror the whole catalog: cache only what the current task requested."
+  ]
+}

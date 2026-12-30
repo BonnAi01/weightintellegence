@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "dashboard-design/recipe.schema.json",
+  "title": "Composition Recipe Build Plan",
+  "description": "The ```json block inside recipes/*.md. Human-readable anatomy lives in prose above the block; this is the machine-readable half consumed by scripts/composition_engine.py.",
+  "type": "object",
+  "required": ["recipe", "archetype", "density", "intensity_budget", "requires", "states", "responsive", "qa"],
+  "additionalProperties": false,
+  "properties": {
+    "recipe": {"type": "string"},
+    "pattern": {"type": ["string", "null"], "description": "Pattern id from engine/patterns.json that this recipe instantiates"},
+    "domain": {"type": ["string", "null"], "description": "Product domain for the selector's domain gate (e.g. 'web3', 'trading', 'crm')"},
+    "archetype": {"type": "string", "enum": ["list", "detail", "dashboard", "analytics", "settings", "pipeline", "kanban", "monitoring", "timeline", "billing", "onboarding", "workspace", "search", "activity", "reporting", "operations"]},
+    "density": {"type": "string", "enum": ["compact", "default", "comfortable"]},
+    "intensity_budget": {"type": "integer", "minimum": 0, "maximum": 5, "description": "Max visual intensity allowed on the core surface"},
+    "data_models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "fields"],
+        "properties": {
+          "name": {"type": "string"},
+          "fields": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "requires": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["slot", "capabilities"],
+        "properties": {
+          "slot": {"type": "string"},
+          "capabilities": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+          "required": {"type": "boolean", "default": true},
+          "notes": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "states": {"type": "array", "items": {"type": "string"}, "minItems": 4},
+    "responsive": {"type": "object", "additionalProperties": {"type": "string"}},
+    "qa": {"type": "array", "items": {"type": "string"}, "minItems": 3},
+    "goals": {"type": "array", "items": {"type": "string"}, "description": "What the user is trying to accomplish on this surface"},
+    "primary_questions": {"type": "array", "items": {"type": "string"}, "description": "The questions the screen must answer, in priority order"},
+    "story": {"type": "array", "items": {"type": "string"}, "description": "Information story order (see engine/stories.json)"},
+    "information_hierarchy": {"type": "array", "items": {"type": "string"}, "description": "Dominant → secondary → tertiary → contextual content"},
+    "blueprint": {"type": "object", "description": "Screen blueprint (see engine/blueprint.json): regions with purpose/weight/span/density/priority/responsive"},
+    "visual_direction": {"type": "string", "description": "Taste archetype + character (see engine/taste.json)"},
+    "component_opportunities": {"type": "array", "items": {"type": "string"}, "description": "Domain/library components worth considering, never mandatory"},
+    "fallbacks": {"type": "array", "items": {"type": "string"}, "description": "How to compose the slot when the preferred source is unavailable"},
+    "domain_safety": {"type": "array", "items": {"type": "string"}, "description": "Domain gate rules: what must not leak into other domains"}
+  }
+}

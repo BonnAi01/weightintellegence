@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "description": "Admission gate and quality statuses for heterogeneous marketplace components. There is no universal beauty score: candidates are judged on observable dimensions against this product, then weighted.",
+  "statuses": ["VERIFIED_HIGH_CONFIDENCE", "GOOD_ADAPTATION_REQUIRED", "REFERENCE_ONLY", "REJECTED"],
+  "gate_dimensions": {
+    "functional_fit": {"weight": 3.0, "question": "Does it actually solve the required capability?"},
+    "visual_fit": {"weight": 2.5, "question": "Does it match the current design grammar (character, density, radius, surface, motion)?"},
+    "composition_fit": {"weight": 2.0, "question": "Does it fit the screen blueprint region and hierarchy?"},
+    "density": {"weight": 1.5, "question": "Is its density appropriate for this surface?"},
+    "code_quality": {"weight": 1.5, "question": "Are imports declarative and dependencies listed?"},
+    "accessibility": {"weight": 2.0, "question": "Any obvious semantic, focus or labeling problems?"},
+    "responsiveness": {"weight": 1.5, "question": "Can it adapt to the required viewports?"},
+    "token_compatibility": {"weight": 1.5, "question": "Does it use tokens/Tailwind semantics instead of hardcoded styling?"},
+    "dependency_cost": {"weight": 1.5, "question": "Does it pull more runtime than the value justifies?"},
+    "motion": {"weight": 1.0, "question": "Does its motion fit the product's motion budget?"},
+    "collision_risk": {"weight": 2.0, "question": "Would installing it overwrite an existing project primitive?"}
+  },
+  "hard_rejections": [
+    "functional_fit = no",
+    "requires paid/private access that is not authorized",
+    "collision with a project primitive that is not resolved",
+    "dependency spike: two or more major runtime dependencies for a decorative effect",
+    "accessibility blockers: click-handler divs, missing labels on icon-only controls, no focus path, motion with no reduced-motion handling",
+    "visually conflicts with the screen's design grammar and cannot be normalized"
+  ],
+  "score_guidance": {
+    "verified_high_confidence": ">= 12 weighted after penalties; strong functional + visual fit, small dependency delta, no collisions",
+    "good_adaptation_required": "6-12; acceptable fit but tokens/density/states need work",
+    "reference_only": "0-6; useful as inspiration or one section, not for direct installation",
+    "rejected": "< 0 or any hard rejection"
+  },
+  "derived_metadata_policy": {
+    "note": "Metadata inferred at retrieval time (intensity, density, motion, a11y signals, token compatibility) is task-local unless deliberately curated into providers/21st-dev/curated.json.",
+    "fields": ["visual_intensity", "motion_intensity", "density", "surface_style", "responsive_character", "accessibility_signals", "token_compatibility", "dependencies", "quality_status"]
+  },
+  "coherence": {
+    "same_author_bonus": 1.5,
+    "same_library_bonus": 1.0,
+    "shared_dependency_bonus": 0.5,
+    "distinct_author_penalty": -0.75,
+    "duplicate_function_penalty": -4.0,
+    "primitive_replacement_penalty": -12.0
+  },
+  "style_conflict_examples": {
+    "reject": ["neon glassmorphic floating KPI widget in a dense financial table surface", "oversized hero animation in a monitoring console"],
+    "accept": ["restrained timeline with tabular numerics in a developer dashboard", "dense table variant that matches row height and border treatment"]
+  }
+}

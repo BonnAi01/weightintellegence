@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "description": "Watermelon content kinds differ architecturally. This map assigns each kind a scope, an intended use and capability families so the provider never collapses dashboards into components or templates into primitives.",
+  "kinds": {
+    "components": {
+      "scope": "component",
+      "intended_use": "IMPLEMENTATION",
+      "capability_families": ["display", "layout", "forms", "navigation", "feedback", "data"],
+      "treatment": "May become an implementation candidate when the registry is verified reachable and the capability is missing locally.",
+      "default_density": "default"
+    },
+    "animated-components": {
+      "scope": "component",
+      "intended_use": "IMPLEMENTATION",
+      "capability_families": ["animation", "micro-interaction", "feedback", "ai-interface", "text-animation"],
+      "treatment": "Implementation candidates subject to the existing motion, visual-intensity and novelty budgets; never exempt from budget checks.",
+      "default_density": "default"
+    },
+    "blocks": {
+      "scope": "section",
+      "intended_use": "COMPOSITION_REFERENCE",
+      "capability_families": ["hero", "features", "pricing", "cta", "footer", "navigation", "dashboard-section", "announcement", "testimonial"],
+      "treatment": "Section references. A block becomes an implementation candidate only when registry-verified, category-matched to a needed section capability and normalized; otherwise derive section grammar (purpose, actions, hierarchy, responsive behavior).",
+      "default_density": "default"
+    },
+    "dashboards": {
+      "scope": "screen",
+      "intended_use": "COMPOSITION_REFERENCE",
+      "capability_families": ["screen-architecture", "metric-hierarchy", "chart-relationships", "work-surface", "context-rail"],
+      "treatment": "Screen composition references for grammar extraction. Never scored as implementation components and never installed wholesale into a mature application.",
+      "default_density": "compact"
+    },
+    "templates": {
+      "scope": "application",
+      "intended_use": "TEMPLATE_REFERENCE",
+      "capability_families": ["page-architecture", "navigation", "sections", "layout"],
+      "treatment": "Architecture references. Usable as a starting point only in NEW projects with explicit user intent; in existing applications they stay references.",
+      "default_density": "default"
+    },
+    "showcases": {
+      "scope": "screen",
+      "intended_use": "COMPOSITION_REFERENCE",
+      "capability_families": ["page-rhythm", "section-ordering", "visual-weight-distribution", "responsive-transformation"],
+      "treatment": "Curated compositions demonstrating how blocks cooperate. Primary source for page-rhythm learning; never installed as a unit.",
+      "default_density": "default"
+    }
+  },
+  "classification_rules": [
+    "Kind determines scope first; scope determines the candidate class. Never send dashboards, showcases or templates through component scoring.",
+    "IMPLEMENTATION requires: missing local capability + registry verified reachable + dependency audit + collision audit.",
+    "When the registry is unreachable, every kind degrades to its reference role and reports that honestly.",
+    "A block matching no needed section in the blueprint is REJECTED, not stored.",
+    "Animated components obey the existing motion and visual-intensity budgets; Watermelon does not bypass design constraints."
+  ],
+  "scope_definitions": {
+    "primitive": "Single control or element provided by the project or foundation (button, input, dialog, table).",
+    "component": "Self-contained UI unit with its own state and responsibilities.",
+    "section": "A meaningful band of a page (metric strip, chart panel, pricing, activity panel).",
+    "screen": "A full page composition with regions, hierarchy and flow.",
+    "application": "Multi-screen architecture and shell.",
+    "reference": "Structure, rhythm or hierarchy knowledge rather than an install target."
+  }
+}

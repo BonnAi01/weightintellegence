@@ -1,0 +1,1603 @@
+{
+  "library": "rare-ui",
+  "updated": "2026-09-19",
+  "generator": "manual-curation@1",
+  "items": [
+    {
+      "id": "rare-ui/folder-component",
+      "name": "folder-component",
+      "title": "Folder Component",
+      "library": "rare-ui",
+      "category": "display",
+      "purpose": "An animated folder whose cards fan out on hover and lift open on click, with a 3D-tilted flap. Supports color and size (sm/md/lg) props.",
+      "capabilities": [
+        "folder",
+        "file-management",
+        "interactive-card",
+        "visual-object",
+        "container"
+      ],
+      "tags": [
+        "auto-indexed",
+        "display",
+        "interactive-object"
+      ],
+      "best_for": [
+        "file managers",
+        "asset managers",
+        "media libraries",
+        "collection cards in creative interfaces"
+      ],
+      "avoid_for": [
+        "dense enterprise data tables",
+        "table rows and grid cells with many siblings",
+        "replacing a file browser's whole navigation"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/card",
+        "shadcn/dropdown-menu",
+        "rare-ui/task-list"
+      ],
+      "incompatible_with": [
+        "dense-enterprise core surfaces"
+      ],
+      "install": "npx shadcn@latest add swamimalode07/rare-ui/folder-component",
+      "source": "https://www.rareui.com/components/foldercomponent",
+      "registry": "swamimalode07/rare-ui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.rareui.com/components/foldercomponent",
+      "data_shape": "{ name, items[], color?, size?: 'sm'|'md'|'lg' }",
+      "composition_patterns": [
+        "file grid",
+        "asset browser",
+        "collection card"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "rare-ui/bounce-sidebar",
+      "name": "bounce-sidebar",
+      "title": "Bounce Sidebar",
+      "library": "rare-ui",
+      "category": "navigation",
+      "purpose": "A vertical navigation list with a bouncy, spring-animated active indicator.",
+      "capabilities": [
+        "sidebar",
+        "navigation",
+        "animation"
+      ],
+      "tags": [
+        "auto-indexed",
+        "decorative"
+      ],
+      "best_for": [
+        "playful product navigation",
+        "consumer and prototype apps",
+        "single-level app nav"
+      ],
+      "avoid_for": [
+        "replacing an existing project sidebar",
+        "serious enterprise tools",
+        "dense shells with grouped navigation"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/sidebar"
+      ],
+      "incompatible_with": [
+        "RARE_UI_SIDEBAR_REPLACEMENT"
+      ],
+      "install": "npx shadcn@latest add swamimalode07/rare-ui/bounce-sidebar",
+      "source": "https://www.rareui.com/components/bouncesidebar",
+      "registry": "swamimalode07/rare-ui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.rareui.com/components/bouncesidebar",
+      "composition_patterns": [
+        "app shell navigation"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "rare-ui/hook-sidebar",
+      "name": "hook-sidebar",
+      "title": "Hook Sidebar",
+      "library": "rare-ui",
+      "category": "navigation",
+      "purpose": "A vertical navigation list with a dashed rail that marks the active item.",
+      "capabilities": [
+        "sidebar",
+        "navigation",
+        "animation"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "lightweight product navigation",
+        "tool and editor sidebars",
+        "desktop apps wanting a calm active marker"
+      ],
+      "avoid_for": [
+        "replacing an existing project sidebar",
+        "enterprise shells with strict nav conventions"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/sidebar"
+      ],
+      "incompatible_with": [
+        "RARE_UI_SIDEBAR_REPLACEMENT"
+      ],
+      "install": "npx shadcn@latest add swamimalode07/rare-ui/hook-sidebar",
+      "source": "https://www.rareui.com/components/hooksidebar",
+      "registry": "swamimalode07/rare-ui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.rareui.com/components/hooksidebar",
+      "composition_patterns": [
+        "app shell navigation",
+        "tool sidebar"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "rare-ui/family-drawer",
+      "name": "family-drawer",
+      "title": "Family Drawer",
+      "library": "rare-ui",
+      "category": "overlays",
+      "purpose": "A bottom drawer with smooth, morphing transitions between stacked views, inspired by the Family app. Built on Vaul.",
+      "capabilities": [
+        "drawer",
+        "sheet",
+        "navigation"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "mobile stacked detail flows",
+        "multi-view bottom sheets",
+        "onboarding step sheets"
+      ],
+      "avoid_for": [
+        "desktop-first products with existing drawers",
+        "replacing the project's sheet/drawer system",
+        "dense table row editing"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion",
+        "vaul"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/drawer",
+        "shadcn/sheet"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add swamimalode07/rare-ui/family-drawer",
+      "source": "https://www.rareui.com/r/family-drawer.json",
+      "registry": "swamimalode07/rare-ui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://github.com/swamimalode07/rare-ui/blob/main/components/ui/family-drawer.tsx",
+      "data_shape": "{ views[] }",
+      "composition_patterns": [
+        "mobile detail flow",
+        "stacked sheet navigation"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "rare-ui/proximity-sidebar",
+      "name": "proximity-sidebar",
+      "title": "Proximity Sidebar",
+      "library": "rare-ui",
+      "category": "navigation",
+      "purpose": "A dash-style scroll sidebar whose items expand as the pointer approaches.",
+      "capabilities": [
+        "sidebar",
+        "navigation",
+        "animation"
+      ],
+      "tags": [
+        "auto-indexed",
+        "decorative"
+      ],
+      "best_for": [
+        "docs and media browsers with rail navigation",
+        "desktop tools wanting hover-driven nav expansion",
+        "application rails"
+      ],
+      "avoid_for": [
+        "replacing an existing project sidebar",
+        "dense enterprise shells",
+        "scroll-primary data tables (scroll-linked motion distracts)"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/sidebar"
+      ],
+      "incompatible_with": [
+        "RARE_UI_SIDEBAR_REPLACEMENT"
+      ],
+      "install": "npx shadcn@latest add swamimalode07/rare-ui/proximity-sidebar",
+      "source": "https://www.rareui.com/components/proximitysidebar",
+      "registry": "swamimalode07/rare-ui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.rareui.com/components/proximitysidebar",
+      "data_shape": "{ items[] }",
+      "composition_patterns": [
+        "icon rail with hover expansion"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "rare-ui/duration-picker",
+      "name": "duration-picker",
+      "title": "Duration Picker",
+      "library": "rare-ui",
+      "category": "inputs",
+      "purpose": "A gooey, spring-animated picker for entering a duration in hours and minutes.",
+      "capabilities": [
+        "input",
+        "form"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "time-entry forms",
+        "scheduling products",
+        "timer setup",
+        "service duration selection"
+      ],
+      "avoid_for": [
+        "dense toolbars",
+        "bulk entry grids",
+        "replacing an existing project duration or date control"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion",
+        "figma-squircle",
+        "flubber",
+        "react-use-measure",
+        "@radix-ui/react-slot"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/field",
+        "shadcn/form"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add swamimalode07/rare-ui/duration-picker",
+      "source": "https://www.rareui.com/components/durationpicker",
+      "registry": "swamimalode07/rare-ui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.rareui.com/components/durationpicker",
+      "data_shape": "{ hours, minutes }",
+      "composition_patterns": [
+        "time entry field"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "rare-ui/fluid-orb",
+      "name": "fluid-orb",
+      "title": "Fluid Orb",
+      "library": "rare-ui",
+      "category": "ai-kit",
+      "purpose": "An animated WebGL orb with drifting fluid shading. Supports size and color props.",
+      "capabilities": [
+        "ambient-animation",
+        "assistant",
+        "voice",
+        "visual-focus"
+      ],
+      "tags": [
+        "auto-indexed",
+        "ai",
+        "ambient",
+        "decorative"
+      ],
+      "best_for": [
+        "AI landing experiences",
+        "voice mode / assistant focus",
+        "agent thinking states",
+        "focused AI onboarding moments"
+      ],
+      "avoid_for": [
+        "dense CRM",
+        "financial tables",
+        "enterprise analytics",
+        "multiple orbs per surface",
+        "any data-first surface"
+      ],
+      "visual_intensity": 4,
+      "motion_intensity": 4,
+      "density": [
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Ambient and interaction-free; honors prefers-reduced-motion by holding a still frame (verified on the official page). Never the only carrier of a state \u2014 always pair with text.",
+      "dependencies": [],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "beui/prompt-input",
+        "shadcn/button"
+      ],
+      "incompatible_with": [
+        "dense-enterprise core surfaces"
+      ],
+      "install": "npx shadcn@latest add swamimalode07/rare-ui/fluid-orb",
+      "source": "https://www.rareui.com/components/fluidorb",
+      "registry": "swamimalode07/rare-ui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.rareui.com/components/fluidorb",
+      "props": [
+        {
+          "name": "color",
+          "type": "string",
+          "description": "Hex color for the fluid; middle and bottom bands derive from it."
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "description": "Diameter of the orb in pixels."
+        },
+        {
+          "name": "className",
+          "type": "string"
+        }
+      ],
+      "data_shape": "{ color?, size? }",
+      "examples": [
+        "Credits: inspired by chatgpt.com (official component page)"
+      ],
+      "composition_patterns": [
+        "AI hero",
+        "voice session state",
+        "assistant presence"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "rare-ui/scroll-progress",
+      "name": "scroll-progress",
+      "title": "Scroll Progress",
+      "library": "rare-ui",
+      "category": "navigation",
+      "purpose": "A scroll progress pill that tracks reading position and expands into a squircle menu of sections you can jump to.",
+      "capabilities": [
+        "progress",
+        "scroll-area",
+        "navigation"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "long-form detail pages with sections",
+        "docs and legal pages",
+        "marketing article pages"
+      ],
+      "avoid_for": [
+        "fixed-content app dashboards",
+        "dense tables",
+        "replacing breadcrumbs or a page header"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 2,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/separator",
+        "shadcn/dropdown-menu"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add swamimalode07/rare-ui/scroll-progress",
+      "source": "https://www.rareui.com/components/scrollprogressindicator",
+      "registry": "swamimalode07/rare-ui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.rareui.com/components/scrollprogressindicator",
+      "data_shape": "{ sections[] }",
+      "composition_patterns": [
+        "document reading progress"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "rare-ui/code-block",
+      "name": "code-block",
+      "title": "Code Block",
+      "library": "rare-ui",
+      "category": "display",
+      "purpose": "A clean code block that builds its entire theme from a single accent color. Pass code and a hex, it does the rest.",
+      "capabilities": [
+        "code-block"
+      ],
+      "tags": [
+        "auto-indexed",
+        "developer"
+      ],
+      "best_for": [
+        "developer dashboards",
+        "docs and API panels",
+        "agent tool output",
+        "code review surfaces"
+      ],
+      "avoid_for": [
+        "dense log tables (use a virtualized log viewer)",
+        "replacing an existing syntax highlighter",
+        "raw payload dumps without truncation"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 1,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion",
+        "prism-react-renderer",
+        "lucide-react"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "rare-ui/github-activity",
+        "beui/message-scroller"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add swamimalode07/rare-ui/code-block",
+      "source": "https://www.rareui.com/components/codeblock",
+      "registry": "swamimalode07/rare-ui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.rareui.com/components/codeblock",
+      "data_shape": "{ code, language?, accent }",
+      "composition_patterns": [
+        "code panel",
+        "agent tool result"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "rare-ui/otp-input",
+      "name": "otp-input",
+      "title": "OTP Input",
+      "library": "rare-ui",
+      "category": "inputs",
+      "purpose": "A one-time-code input whose characters roll into place behind a caret that slides from slot to slot.",
+      "capabilities": [
+        "input",
+        "form",
+        "form-validation"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "verification codes",
+        "2FA flows",
+        "invite acceptance"
+      ],
+      "avoid_for": [
+        "general numeric entry",
+        "dense settings forms",
+        "duplicating an installed OTP primitive"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 2,
+      "density": [
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/field"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add swamimalode07/rare-ui/otp-input",
+      "source": "https://www.rareui.com/components/otpinput",
+      "registry": "swamimalode07/rare-ui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.rareui.com/components/otpinput",
+      "data_shape": "{ length, value, onComplete }",
+      "composition_patterns": [
+        "verification step"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "rare-ui/gravity-letters",
+      "name": "gravity-letters",
+      "title": "Gravity Letters",
+      "library": "rare-ui",
+      "category": "display",
+      "purpose": "A playful gravity field where letters, numbers, emoji, or any components you pass fall and pile up like real objects.",
+      "capabilities": [
+        "decorative-motion",
+        "playful-interaction",
+        "experimental-visual",
+        "animation"
+      ],
+      "tags": [
+        "auto-indexed",
+        "decorative"
+      ],
+      "best_for": [
+        "marketing and landing moments",
+        "404 and empty-state delight",
+        "onboarding celebrations",
+        "creative experiments"
+      ],
+      "avoid_for": [
+        "enterprise CRM",
+        "financial dashboards",
+        "monitoring surfaces",
+        "dense analytics",
+        "every product surface"
+      ],
+      "visual_intensity": 5,
+      "motion_intensity": 5,
+      "density": [
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [],
+      "incompatible_with": [
+        "dense-enterprise core surfaces"
+      ],
+      "install": "npx shadcn@latest add swamimalode07/rare-ui/gravity-letters",
+      "source": "https://www.rareui.com/components/gravityletters",
+      "registry": "swamimalode07/rare-ui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.rareui.com/components/gravityletters",
+      "composition_patterns": [
+        "celebration moment",
+        "playground hero"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "rare-ui/github-activity",
+      "name": "github-activity",
+      "title": "GitHub Activity",
+      "library": "rare-ui",
+      "category": "display",
+      "purpose": "A contribution heatmap with a footer panel that expands over the grid to rank your top repositories.",
+      "capabilities": [
+        "contribution-history",
+        "activity",
+        "heatmap"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "developer dashboards",
+        "engineering analytics",
+        "open-source and community profiles",
+        "contributor analytics"
+      ],
+      "avoid_for": [
+        "non-developer analytics dashboards",
+        "replacing full activity feeds or audit logs"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 2,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Hover cells expose count and date; the visible summary line ('N contributions in YYYY') is the accessible equivalent \u2014 keep it. Passing `username` fetches GitHub data at runtime; prefer `contributions`/`repos` for controlled data.",
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "rare-ui/code-block",
+        "shadcn/card",
+        "shadcn/tooltip"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add swamimalode07/rare-ui/github-activity",
+      "source": "https://www.rareui.com/components/githubactivity",
+      "registry": "swamimalode07/rare-ui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.rareui.com/components/githubactivity",
+      "props": [
+        {
+          "name": "username",
+          "type": "string"
+        },
+        {
+          "name": "contributions",
+          "type": "Contribution[]"
+        },
+        {
+          "name": "repos",
+          "type": "RepoContribution[]"
+        },
+        {
+          "name": "year",
+          "type": "number"
+        },
+        {
+          "name": "accent",
+          "type": "string | string[]"
+        },
+        {
+          "name": "cellSize",
+          "type": "number"
+        },
+        {
+          "name": "months",
+          "type": "number"
+        },
+        {
+          "name": "showMonths",
+          "type": "boolean"
+        },
+        {
+          "name": "label",
+          "type": "string"
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean"
+        },
+        {
+          "name": "open",
+          "type": "boolean"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void"
+        }
+      ],
+      "data_shape": "{ username? | contributions[], repos[], year?, accent? }",
+      "composition_patterns": [
+        "developer overview",
+        "profile activity"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "rare-ui/emoji-reaction",
+      "name": "emoji-reaction",
+      "title": "Emoji Reaction",
+      "library": "rare-ui",
+      "category": "feedback",
+      "purpose": "A tapback-style reaction button that opens a bar of Apple emoji and sends copies of your pick floating up out of it.",
+      "capabilities": [
+        "reaction",
+        "action"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "comment and detail collaboration",
+        "support conversation reactions",
+        "community surfaces"
+      ],
+      "avoid_for": [
+        "primary metrics",
+        "dense tables",
+        "enterprise admin",
+        "anywhere a static reaction count is enough"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion",
+        "react-apple-emojis",
+        "lucide-react",
+        "@radix-ui/react-slot"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/button",
+        "shadcn/popover"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add swamimalode07/rare-ui/emoji-reaction",
+      "source": "https://www.rareui.com/components/emojireaction",
+      "registry": "swamimalode07/rare-ui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.rareui.com/components/emojireaction",
+      "data_shape": "{ reactions[], onReact }",
+      "composition_patterns": [
+        "comment toolbar",
+        "detail reaction row"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "rare-ui/notification-bell",
+      "name": "notification-bell",
+      "title": "Notification Bell",
+      "library": "rare-ui",
+      "category": "feedback",
+      "purpose": "An iOS-style notification bell with an unread count badge.",
+      "capabilities": [
+        "notification",
+        "unread-indicator",
+        "navigation-feedback",
+        "badge"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "app header",
+        "sidebar footer",
+        "notification center entry",
+        "dashboard shell"
+      ],
+      "avoid_for": [
+        "duplicating a project bell or the global toast system",
+        "pages with no notification source",
+        "using it as the only notification surface"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 2,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Unread count renders as text inside the badge; `asChild` lets the bell sit on your own trigger (avatar/nav item). No reduced-motion note documented \u2014 keep the count as accessible text and disable the swing under prefers-reduced-motion.",
+      "dependencies": [
+        "motion",
+        "@radix-ui/react-slot"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/dropdown-menu",
+        "shadcn/avatar",
+        "shadcn/button",
+        "beui/notification-stack"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add swamimalode07/rare-ui/notification-bell",
+      "source": "https://www.rareui.com/components/notificationbell",
+      "registry": "swamimalode07/rare-ui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.rareui.com/components/notificationbell",
+      "props": [
+        {
+          "name": "count",
+          "type": "number",
+          "description": "Unread total; badge hidden at 0."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "description": "Highest number shown before '+'."
+        },
+        {
+          "name": "variant",
+          "type": "'count' | 'dot'"
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "description": "Diameter of the button in pixels."
+        },
+        {
+          "name": "color",
+          "type": "'red' | 'orange' | 'green' | 'blue' | 'violet'"
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "description": "Use your own child as the trigger."
+        },
+        {
+          "name": "className",
+          "type": "string"
+        }
+      ],
+      "data_shape": "{ count, max?, variant?: 'count'|'dot', size?, color? }",
+      "composition_patterns": [
+        "app header actions",
+        "notification center trigger"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "rare-ui/step-player",
+      "name": "step-player",
+      "title": "Step Player",
+      "library": "rare-ui",
+      "category": "display",
+      "purpose": "An iOS-style stepped progress track with a play, pause and replay control. The active step stretches into a bar that fills as it plays.",
+      "capabilities": [
+        "stepper",
+        "workflow",
+        "sequence",
+        "process-status",
+        "progress",
+        "onboarding"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "onboarding sequences",
+        "workflow and setup progress",
+        "agent run steps",
+        "media or carousel control"
+      ],
+      "avoid_for": [
+        "dense enterprise tables",
+        "replacing a project stepper that already works",
+        "surfaces where autoplay motion distracts"
+      ],
+      "visual_intensity": 2,
+      "motion_intensity": 3,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Seekable steps keep finger-sized tap targets at every size (verified). Controlled `value`/`playing` props expose state; verify play/pause keyboard access and reduced-motion pacing during adaptation.",
+      "dependencies": [
+        "motion",
+        "flubber"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "rare-ui/task-list",
+        "beui/agent-activity"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add swamimalode07/rare-ui/step-player",
+      "source": "https://www.rareui.com/components/stepplayer",
+      "registry": "swamimalode07/rare-ui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.rareui.com/components/stepplayer",
+      "props": [
+        {
+          "name": "steps",
+          "type": "number | StepPlayerStep[]"
+        },
+        {
+          "name": "value",
+          "type": "number"
+        },
+        {
+          "name": "defaultValue",
+          "type": "number"
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: number) => void"
+        },
+        {
+          "name": "playing",
+          "type": "boolean"
+        },
+        {
+          "name": "defaultPlaying",
+          "type": "boolean"
+        },
+        {
+          "name": "onPlayingChange",
+          "type": "(playing: boolean) => void"
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "description": "Milliseconds per step; 0 stops the timer for manual control."
+        },
+        {
+          "name": "loop",
+          "type": "boolean"
+        },
+        {
+          "name": "onComplete",
+          "type": "() => void"
+        },
+        {
+          "name": "size",
+          "type": "number"
+        },
+        {
+          "name": "showControl",
+          "type": "boolean"
+        },
+        {
+          "name": "controlPosition",
+          "type": "'left' | 'right'"
+        },
+        {
+          "name": "seekable",
+          "type": "boolean"
+        },
+        {
+          "name": "className",
+          "type": "string"
+        }
+      ],
+      "data_shape": "{ steps: number | { label?, duration? }[], value?, playing?, loop? }",
+      "composition_patterns": [
+        "onboarding sequence playback",
+        "agent execution steps",
+        "run progress"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "rare-ui/grid-reveal",
+      "name": "grid-reveal",
+      "title": "Grid Reveal",
+      "library": "rare-ui",
+      "category": "ai-kit",
+      "purpose": "A loading state for AI images that turns into the real picture when it arrives.",
+      "capabilities": [
+        "ai-loading",
+        "progressive-reveal",
+        "image-generation",
+        "loading"
+      ],
+      "tags": [
+        "auto-indexed",
+        "ai",
+        "loading-state"
+      ],
+      "best_for": [
+        "AI image generation",
+        "async visual workflows",
+        "generated media cards",
+        "progressive result reveal"
+      ],
+      "avoid_for": [
+        "generic page loading (use skeletons)",
+        "dense tables",
+        "replacing standard loading states",
+        "text-only generation"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "default",
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": "Honors prefers-reduced-motion by holding a still frame (verified); `alt` describes the finished image and the frame is hidden from assistive tech when omitted (verified); provide `onError` so a broken src shows a fallback.",
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/card",
+        "beui/image-generation"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add swamimalode07/rare-ui/grid-reveal",
+      "source": "https://www.rareui.com/components/gridreveal",
+      "registry": "swamimalode07/rare-ui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.rareui.com/components/gridreveal",
+      "props": [
+        {
+          "name": "src",
+          "type": "string | null",
+          "description": "null while generating; the grid runs only while empty."
+        },
+        {
+          "name": "alt",
+          "type": "string"
+        },
+        {
+          "name": "progress",
+          "type": "number",
+          "description": "0-1 wait position; holds at 0.72 until decode."
+        },
+        {
+          "name": "aspect",
+          "type": "number"
+        },
+        {
+          "name": "caption",
+          "type": "string"
+        },
+        {
+          "name": "estimatedDuration",
+          "type": "number"
+        },
+        {
+          "name": "onRevealComplete",
+          "type": "() => void"
+        },
+        {
+          "name": "onError",
+          "type": "() => void"
+        },
+        {
+          "name": "className",
+          "type": "string"
+        }
+      ],
+      "data_shape": "{ src: string | null, progress?, aspect?, caption?, alt }",
+      "composition_patterns": [
+        "generation panel",
+        "media result card",
+        "AI loading state"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "rare-ui/gooey-nav",
+      "name": "gooey-nav",
+      "title": "Gooey Nav",
+      "library": "rare-ui",
+      "category": "navigation",
+      "purpose": "A gooey navigation bar that separates the selected item from the group.",
+      "capabilities": [
+        "navigation",
+        "animation"
+      ],
+      "tags": [
+        "auto-indexed",
+        "decorative-nav",
+        "decorative"
+      ],
+      "best_for": [
+        "marketing and onboarding navigation",
+        "single-level playful product nav",
+        "demo and experimental interfaces"
+      ],
+      "avoid_for": [
+        "enterprise shells",
+        "dense nav with many items",
+        "replacing the project's primary navigation"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [],
+      "incompatible_with": [
+        "dense-enterprise core surfaces",
+        "RARE_UI_SIDEBAR_REPLACEMENT"
+      ],
+      "install": "npx shadcn@latest add swamimalode07/rare-ui/gooey-nav",
+      "source": "https://www.rareui.com/components/gooeynav",
+      "registry": "swamimalode07/rare-ui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.rareui.com/components/gooeynav",
+      "composition_patterns": [
+        "marketing nav bar"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "rare-ui/delete-button",
+      "name": "delete-button",
+      "title": "Delete Button",
+      "library": "rare-ui",
+      "category": "inputs",
+      "purpose": "A delete button that asks for confirmation in place, no dialog needed.",
+      "capabilities": [
+        "destructive-action",
+        "confirmation",
+        "action"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "admin entity rows",
+        "settings lists",
+        "file and folder rows",
+        "one-off destructive actions where inline confirmation improves flow"
+      ],
+      "avoid_for": [
+        "bulk delete (keep the bulk action bar + confirm)",
+        "destructive actions needing typed confirmation or consequence detail (use a dialog)",
+        "using it for every row action"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 2,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Escape backs out of the inline confirmation (verified on the official page); focus returns to the trigger. The control is icon-only \u2014 add an aria-label naming the entity during adaptation.",
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/table",
+        "shadcn/dropdown-menu",
+        "shadcn/alert-dialog"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add swamimalode07/rare-ui/delete-button",
+      "source": "https://www.rareui.com/components/deletebutton",
+      "registry": "swamimalode07/rare-ui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.rareui.com/components/deletebutton",
+      "props": [
+        {
+          "name": "onConfirm",
+          "type": "() => void"
+        },
+        {
+          "name": "onCancel",
+          "type": "() => void"
+        },
+        {
+          "name": "className",
+          "type": "string"
+        }
+      ],
+      "data_shape": "{ onConfirm, onCancel }",
+      "composition_patterns": [
+        "table row action",
+        "settings danger list"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "rare-ui/animated-counter",
+      "name": "animated-counter",
+      "title": "Animated Counter",
+      "library": "rare-ui",
+      "category": "display",
+      "purpose": "A number that counts to its new value on a wheel of digits, like an odometer.",
+      "capabilities": [
+        "animated-number",
+        "metric",
+        "kpi",
+        "number-animation",
+        "numeric-transition",
+        "data-feedback"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "KPI cards",
+        "revenue",
+        "user counts",
+        "usage metrics",
+        "financial totals",
+        "counters that change meaningfully"
+      ],
+      "avoid_for": [
+        "animating every metric on a page",
+        "cells inside data tables",
+        "values updating faster than the animation duration",
+        "duplicating an existing project counter"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 2,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Renders as text with tabular digits. No reduced-motion behavior documented \u2014 freeze updates under prefers-reduced-motion during adaptation and keep the settled value as text for assistive tech.",
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "shadcn/card",
+        "shadcn/badge",
+        "shadcn/dropdown-menu"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add swamimalode07/rare-ui/animated-counter",
+      "source": "https://www.rareui.com/components/animatedcounter",
+      "registry": "swamimalode07/rare-ui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.rareui.com/components/animatedcounter",
+      "props": [
+        {
+          "name": "value",
+          "type": "number"
+        },
+        {
+          "name": "decimals",
+          "type": "number"
+        },
+        {
+          "name": "duration",
+          "type": "number"
+        },
+        {
+          "name": "padStart",
+          "type": "number"
+        },
+        {
+          "name": "separator",
+          "type": "string"
+        },
+        {
+          "name": "decimalSeparator",
+          "type": "string"
+        },
+        {
+          "name": "grouping",
+          "type": "'western' | 'indian'"
+        },
+        {
+          "name": "prefix",
+          "type": "ReactNode"
+        },
+        {
+          "name": "suffix",
+          "type": "ReactNode"
+        },
+        {
+          "name": "className",
+          "type": "string"
+        }
+      ],
+      "data_shape": "{ value, decimals?, prefix?, suffix?, separator?, grouping? }",
+      "composition_patterns": [
+        "KPI grid",
+        "usage strip",
+        "metric row"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "rare-ui/matrix-orb",
+      "name": "matrix-orb",
+      "title": "Matrix Orb",
+      "library": "rare-ui",
+      "category": "ai-kit",
+      "purpose": "A dot-matrix orb that animates through idle, listening and thinking states.",
+      "capabilities": [
+        "assistant",
+        "voice",
+        "ambient-animation",
+        "status"
+      ],
+      "tags": [
+        "auto-indexed",
+        "ai",
+        "assistant-state"
+      ],
+      "best_for": [
+        "assistant idle/listening/thinking state",
+        "voice surfaces",
+        "agent presence indicator"
+      ],
+      "avoid_for": [
+        "dense data surfaces",
+        "passive decoration",
+        "multiple orbs per surface"
+      ],
+      "visual_intensity": 3,
+      "motion_intensity": 3,
+      "density": [
+        "comfortable"
+      ],
+      "responsive": true,
+      "accessibility": null,
+      "dependencies": [],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "beui/prompt-input",
+        "beui/message-scroller"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add swamimalode07/rare-ui/matrix-orb",
+      "source": "https://www.rareui.com/components/matrixorb",
+      "registry": "swamimalode07/rare-ui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.rareui.com/components/matrixorb",
+      "props": [
+        {
+          "name": "state",
+          "type": "'idle' | 'listening' | 'thinking'"
+        },
+        {
+          "name": "level",
+          "type": "number",
+          "description": "0-1 bloom; falls back to a built-in envelope."
+        },
+        {
+          "name": "size",
+          "type": "number"
+        },
+        {
+          "name": "color",
+          "type": "string"
+        },
+        {
+          "name": "dots",
+          "type": "number"
+        },
+        {
+          "name": "labels",
+          "type": "Partial<Record<MatrixOrbState, string>>"
+        },
+        {
+          "name": "className",
+          "type": "string"
+        }
+      ],
+      "data_shape": "{ state: 'idle'|'listening'|'thinking', level?, labels? }",
+      "composition_patterns": [
+        "voice session state",
+        "agent presence"
+      ],
+      "enriched": true
+    },
+    {
+      "id": "rare-ui/task-list",
+      "name": "task-list",
+      "title": "Task List",
+      "library": "rare-ui",
+      "category": "inputs",
+      "purpose": "A checklist that strikes out completed tasks and moves them to the bottom of the list.",
+      "capabilities": [
+        "task-list",
+        "checklist",
+        "tasks",
+        "workflow",
+        "progress"
+      ],
+      "tags": [
+        "auto-indexed"
+      ],
+      "best_for": [
+        "onboarding checklists",
+        "project dashboards",
+        "operations runbooks",
+        "setup flows",
+        "agent task plans"
+      ],
+      "avoid_for": [
+        "analytics dashboards with no task model",
+        "full project-management replacement (no persistence or permissions)",
+        "dense tables"
+      ],
+      "visual_intensity": 1,
+      "motion_intensity": 2,
+      "density": [
+        "compact",
+        "default"
+      ],
+      "responsive": true,
+      "accessibility": "Rows toggle on click; verify keyboard toggle and visible focus during adaptation, and keep the done state readable as text (not color-only).",
+      "dependencies": [
+        "motion"
+      ],
+      "registry_dependencies": [
+        "utils"
+      ],
+      "compatible_with": [
+        "rare-ui/step-player",
+        "beui/todo-list"
+      ],
+      "incompatible_with": [],
+      "install": "npx shadcn@latest add swamimalode07/rare-ui/task-list",
+      "source": "https://www.rareui.com/components/tasklist",
+      "registry": "swamimalode07/rare-ui",
+      "lifecycle": "stable",
+      "manual": true,
+      "last_verified": "2026-09-19",
+      "documentation": "https://www.rareui.com/components/tasklist",
+      "props": [
+        {
+          "name": "tasks",
+          "type": "Task[]",
+          "description": "{ id, label, done? } \u2014 controlled mode."
+        },
+        {
+          "name": "defaultTasks",
+          "type": "Task[]"
+        },
+        {
+          "name": "onTasksChange",
+          "type": "(tasks: Task[]) => void"
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'"
+        },
+        {
+          "name": "accent",
+          "type": "string"
+        },
+        {
+          "name": "className",
+          "type": "string"
+        }
+      ],
+      "data_shape": "{ tasks: { id, label, done? }[], size?, accent? }",
+      "composition_patterns": [
+        "onboarding checklist",
+        "agent run steps",
+        "operations runbook"
+      ],
+      "enriched": true
+    }
+  ],
+  "last_refresh": {
+    "date": "2026-09-19",
+    "source": "https://www.rareui.com/r/registry.json",
+    "added": 21,
+    "refreshed": 0,
+    "deprecated": 0,
+    "manual_untouched": 0
+  }
+}

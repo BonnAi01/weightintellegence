@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "description": "Library mixing rules, enforced by composition_engine.py (mixing_audit) and checked in tests. The goal is one coherent system per surface, not a maximum of libraries.",
+  "layers": {
+    "foundation": {
+      "max_per_surface": 1,
+      "libraries": ["shadcn"],
+      "note": "If the project already has a primitive system (MUI, Chakra, Ant, plain CSS components), that system is the foundation — shadcn is not added on top."
+    },
+    "effect": {
+      "max_per_surface": 1,
+      "libraries": ["aceternity", "react-bits", "beui"],
+      "note": "beUI also supplies productive motion primitives; if it is already used, do not add Aceternity or React Bits on the same surface."
+    },
+    "guidance": {
+      "max_per_surface": null,
+      "libraries": ["beautiful-ui"],
+      "note": "Guidance and AI-native primitives; counts as effect when components are actually installed."
+    },
+    "interaction-motion": {
+      "max_per_surface": null,
+      "libraries": ["rare-ui"],
+      "note": "Specialized interaction/motion layer that sits above the foundation. Utility items (counter, bell, task list, step player, delete button) are dashboard-safe inside the intensity budget; decorative items (orbs, gravity letters, gooey nav) are budget-gated and must not compete with the effect layer."
+    },
+    "domain": {
+      "max_per_surface": 1,
+      "libraries": ["oxygen-ui"],
+      "note": "Domain layer (web3/Solana product semantics). One domain layer per surface, and only when the product is in that domain — the selector's domain gate enforces eligibility; this audit enforces singularity."
+    },
+    "charts": {
+      "max_per_surface": 1,
+      "note": "One charting stack: the project's existing library, or shadcn chart (Recharts). Never two."
+    },
+    "icons": {
+      "max_per_surface": 1,
+      "note": "One icon family."
+    }
+  },
+  "rules": [
+    {"id": "single-foundation", "severity": "error", "message": "More than one foundation library on one surface — pick the project's existing foundation."},
+    {"id": "single-effect-layer", "severity": "error", "message": "More than one effect/motion library on one surface — keep one, prefer the calmest that meets the need."},
+    {"id": "effect-budget", "severity": "warning", "message": "Effect-layer components exceed the pattern's motion/visual budget."},
+    {"id": "no-duplicate-categories", "severity": "error", "message": "Two resolved components serve the same category (e.g. two tables, two toasts) — consolidate to one."},
+    {"id": "adaptation-required", "severity": "warning", "message": "Non-project components must be adapted to tokens, density and states before shipping."},
+    {"id": "single-domain-layer", "severity": "error", "message": "More than one domain-specific library on one surface — keep one (e.g. Oxygen UI for web3 semantics)."},
+    {"id": "domain-gate", "severity": "error", "message": "A domain-specific component was resolved for a product outside its domain — use the selector's domain detection or a generic/project component."},
+    {"id": "rare-ui-decoration-spam", "severity": "error", "message": "More than one decorative (visual intensity >= 3) Rare UI component on one surface — keep at most one."},
+    {"id": "rare-ui-motion-overload", "severity": "warning", "message": "Several high-motion (motion intensity >= 4) Rare UI components animate the same surface at once."},
+    {"id": "rare-ui-library-mixing", "severity": "warning", "message": "Decorative Rare UI components combined with another effect library on one surface without a clear visual hierarchy."}
+  ],
+  "rare_ui_budgets": {
+    "dense-enterprise": 3,
+    "default-saas": 5,
+    "ai-product": 6,
+    "marketing-experimental": null,
+    "note": "Guidance for expected Rare UI component counts per surface (null = higher acceptable). The per-component visual/motion intensity budget still applies; utility items can be spent freely inside it, decorative items cannot."
+  },
+  "adaptation_checklist": [
+    "Recolor to semantic tokens (no foreign palette classes, no hardcoded hex)",
+    "Match radius / border / shadow / control heights to the project's scale",
+    "Match the product's density tier (row heights, paddings)",
+    "Add missing states: hover/focus/disabled/loading/error/empty",
+    "Add reduced-motion fallbacks for anything animated",
+    "Prune demo props, sample content and unused variants"
+  ]
+}

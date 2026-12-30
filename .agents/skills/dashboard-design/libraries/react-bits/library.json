@@ -1,0 +1,66 @@
+{
+  "slug": "react-bits",
+  "name": "React Bits",
+  "namespace": "@react-bits",
+  "role": "motion-expression",
+  "homepage": "https://reactbits.dev",
+  "repository": "https://github.com/DavidHDev/react-bits",
+  "documentation": "https://reactbits.dev/get-started/introduction",
+  "registry": {
+    "type": "namespaced-shadcn",
+    "item_url_template": "https://reactbits.dev/r/{name}.json",
+    "catalog_url": "https://reactbits.dev/r/registry.json",
+    "directory_listed": true,
+    "note": "Verified in the official shadcn registry directory. 165+ free components. Every component ships in 4 variants: {Item}-JS-CSS, {Item}-JS-TW, {Item}-TS-CSS, {Item}-TS-TW (language + styling)."
+  },
+  "mcp": {
+    "supported": true,
+    "endpoint": null,
+    "tools": ["search_items_in_registries", "list_items_in_registries"],
+    "setup": "Configure @react-bits in components.json, then use the shadcn MCP server (npx shadcn@latest mcp init --client claude)"
+  },
+  "framework": ["react", "nextjs"],
+  "styling": ["tailwind-css", "plain-css", "gsap", "three", "ogl"],
+  "peer_dependencies": ["react", "gsap", "three", "ogl"],
+  "license": "GitHub reports 'Other' (NOASSERTION) — check the repository LICENSE before redistribution; use via the registry in-app rather than vendoring as a library",
+  "component_categories": ["animations", "backgrounds", "components", "text-animations"],
+  "enrichment_policy": "selective-decorative",
+  "visual_style": "Animated, interactive, expressive; motion-forward by design",
+  "density": ["comfortable", "default"],
+  "motion_level": 4,
+  "accessibility": "Motion-first library: reduced-motion handling varies per component — verify and add fallbacks. Prefer for decorative layers, not for controls users must operate.",
+  "best_for": ["expressive heroes and backgrounds", "animated text accents", "delightful empty states", "cursor and interaction flourishes in non-critical paths"],
+  "avoid_for": ["dense dashboards", "tables", "forms", "monitoring surfaces", "anything keyboard-primary"],
+  "installation": {
+    "method": "cli",
+    "command": "npx shadcn@latest add @react-bits/<Item>-<TS|JS>-<TW|CSS>",
+    "notes": "Pick the variant matching the project: TS+TW for TypeScript + Tailwind. Components may pull gsap/three/ogl — check dependencies before install."
+  },
+  "retrieval": {
+    "method": "registry-cli-or-mcp",
+    "search": "npx shadcn@latest search @react-bits -q \"<query>\"",
+    "view": "npx shadcn@latest view @react-bits/<Item>-TS-TW",
+    "raw_source": "https://reactbits.dev/r/<Item>-TS-TW.json",
+    "docs": "https://reactbits.dev"
+  },
+  "refresh": {
+    "source": "registry-index",
+    "index_url": "https://reactbits.dev/r/registry.json",
+    "items_path": "items",
+    "item_name_field": "name",
+    "item_title_field": "title",
+    "item_description_field": "description",
+    "item_filter": "-TS-TW$",
+    "name_strip": "-TS-TW",
+    "notes": "The registry ships 4 variants per component (JS/TS x CSS/TW); collapse to the TS+TW variant for dashboards and keep full registry names for install commands."
+  },
+  "verified": {
+    "date": "2026-09-19",
+    "sources": [
+      "https://ui.shadcn.com/r/registries.json",
+      "https://reactbits.dev/get-started/mcp",
+      "https://github.com/DavidHDev/react-bits",
+      "https://reactbits.dev/r/registry.json"
+    ]
+  }
+}
