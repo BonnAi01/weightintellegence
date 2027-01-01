@@ -58,7 +58,7 @@ export default function TimeIntervalAnalyticsPage() {
   const { options } = useOptions();
   const { settings, serverToday } = usePortal();
 
-  const [date, setDate] = useState(serverToday || "2026-12-29");
+  const [date, setDate] = useState(serverToday);
   const [startTime, setStartTime] = useState("13:00");
   const [endTime, setEndTime] = useState("01:00");
   const [intervalMinutes, setIntervalMinutes] = useState(180);

@@ -1150,3 +1150,298 @@ export async function getWeightVariance(f: DashboardFilters) {
     dailyTrend: dailyRes.recordset,
   };
 }
+
+export type VarianceRawSort =
+  | "latest_app"
+  | "oldest_app"
+  | "impact_desc"
+  | "var_desc"
+  | "var_asc"
+  | "weight_desc"
+  | "weight_asc";
+
+export interface VarianceRawRow {
+  wgtAid: number;
+  empCode: string;
+  prdCode: string;
+  prdName: string | null;
+  prdAsgnCode: string | null;
+  locInfo: string | null;
+  batch: string;
+  prdType: string;
+  actualWeight: number;
+  targetWeight: number;
+  allowedMinKg: number;
+  allowedMaxKg: number;
+  diffKg: number;
+  varPct: number;
+  deficitKg: number;
+  excessKg: number;
+  status: "underweight" | "within_range" | "overweight";
+  appTime: string;
+  dbTime: string;
+  delaySec: number;
+  batteryPct: number | null;
+  isOutlier: boolean;
+}
+
+export async function getVarianceRawTransactions(
+  f: DashboardFilters,
+  options?: {
+    search?: string;
+    sort?: VarianceRawSort;
+    page?: number;
+    pageSize?: number;
+  }
+) {
+  const pool = await getPool();
+  const serverTime = await getServerNowIso();
+  const minAid = await getSafeMinAidForFrom(f.startDate);
+  const page = Math.max(1, Math.floor(options?.page ?? 1));
+  const pageSize = Math.max(10, Math.min(5000, Math.floor(options?.pageSize ?? 100)));
+  const offset = (page - 1) * pageSize;
+  const search = options?.search?.trim() ?? "";
+
+  let orderBySql = "AppDt DESC, WgtAid DESC";
+  switch (options?.sort) {
+    case "oldest_app":
+      orderBySql = "AppDt ASC, WgtAid ASC";
+      break;
+    case "impact_desc":
+      orderBySql = "(DeficitKg + ExcessKg) DESC, ABS(VarPct) DESC, WgtAid DESC";
+      break;
+    case "var_desc":
+      orderBySql = "VarPct DESC, WgtAid DESC";
+      break;
+    case "var_asc":
+      orderBySql = "VarPct ASC, WgtAid DESC";
+      break;
+    case "weight_desc":
+      orderBySql = "ActualWt DESC, WgtAid DESC";
+      break;
+    case "weight_asc":
+      orderBySql = "ActualWt ASC, WgtAid DESC";
+      break;
+    default:
+      orderBySql = "AppDt DESC, WgtAid DESC";
+  }
+
+  const searchCond = search
+    ? `AND (
+        CAST(w.WgtAid AS varchar(20)) LIKE '%' + @rawSearch + '%'
+        OR ISNULL(LTRIM(RTRIM(w.WgtEmpCode)), '') LIKE '%' + @rawSearch + '%'
+        OR ISNULL(LTRIM(RTRIM(w.WgtPrdBatch)), '') LIKE '%' + @rawSearch + '%'
+      )`
+    : "";
+
+  // Query 1: Tab counts across ALL statuses for the selected product (ignoring weightStatus filter)
+  const rCounts = pool.request();
+  const bCounts = buildFilterSql(rCounts, f, minAid, { skipWeightStatus: true });
+  if (search) rCounts.input("rawSearch", sql.NVarChar(50), search);
+
+  // Query 2: Filtered totals + summary verification metrics
+  const rTotals = pool.request();
+  const bTotals = buildFilterSql(rTotals, f, minAid);
+  if (search) rTotals.input("rawSearch", sql.NVarChar(50), search);
+
+  // Query 3: Paginated raw rows with exact per-row math
+  const rRows = pool.request();
+  const bRows = buildFilterSql(rRows, f, minAid);
+  if (search) rRows.input("rawSearch", sql.NVarChar(50), search);
+  rRows.input("rawOffset", sql.Int, offset);
+  rRows.input("rawLimit", sql.Int, pageSize);
+
+  const outlierFilterCounts = bCounts.excludeOutliers ? "AND w.WgtPrdWeight < @outlierKg" : "";
+  const outlierFilterTotals = bTotals.excludeOutliers ? "AND w.WgtPrdWeight < @outlierKg" : "";
+  const outlierFilterRows = bRows.excludeOutliers ? "AND w.WgtPrdWeight < @outlierKg" : "";
+
+  const [countsRes, totalsRes, rowsRes] = await Promise.all([
+    rCounts.query<{
+      AllCnt: number;
+      UnderCnt: number;
+      WithinCnt: number;
+      OverCnt: number;
+    }>(`
+      SET NOCOUNT ON;
+      SELECT
+        COUNT(DISTINCT w.WgtAid) AS AllCnt,
+        SUM(CASE WHEN CAST(w.WgtPrdWeight AS float) < CAST(v.ThWeight AS float) * (1.0 - @tolFrac) THEN 1 ELSE 0 END) AS UnderCnt,
+        SUM(CASE WHEN CAST(w.WgtPrdWeight AS float) >= CAST(v.ThWeight AS float) * (1.0 - @tolFrac) AND CAST(w.WgtPrdWeight AS float) <= CAST(v.ThWeight AS float) * (1.0 + @tolFrac) THEN 1 ELSE 0 END) AS WithinCnt,
+        SUM(CASE WHEN CAST(w.WgtPrdWeight AS float) > CAST(v.ThWeight AS float) * (1.0 + @tolFrac) THEN 1 ELSE 0 END) AS OverCnt
+      FROM dbo.PrdWeightData w ${MASTER_JOIN_SQL}
+      WHERE ${bCounts.whereSql} AND v.ThWeight IS NOT NULL AND v.ThWeight > 0 ${outlierFilterCounts} ${searchCond};
+    `),
+    rTotals.query<{
+      TotalRows: number;
+      DistinctWeighings: number;
+      UnderCnt: number;
+      WithinCnt: number;
+      OverCnt: number;
+      TotalActualWtKg: number;
+      TotalTargetWtKg: number;
+      AvgActualWtKg: number | null;
+      MinWtKg: number | null;
+      MaxWtKg: number | null;
+      TargetWtKg: number | null;
+      AllowedMinKg: number | null;
+      AllowedMaxKg: number | null;
+      TotalDeficitKg: number;
+      TotalExcessKg: number;
+      AvgVarPct: number | null;
+    }>(`
+      SET NOCOUNT ON;
+      WITH Base AS (
+        SELECT
+          w.WgtAid,
+          CAST(w.WgtPrdWeight AS float) AS ActualWt,
+          CAST(v.ThWeight AS float) AS TargetWt
+        FROM dbo.PrdWeightData w ${MASTER_JOIN_SQL}
+        WHERE ${bTotals.whereSql} AND v.ThWeight IS NOT NULL AND v.ThWeight > 0 ${outlierFilterTotals} ${searchCond}
+      )
+      SELECT
+        COUNT(*) AS TotalRows,
+        COUNT(DISTINCT WgtAid) AS DistinctWeighings,
+        SUM(CASE WHEN ActualWt < TargetWt * (1.0 - @tolFrac) THEN 1 ELSE 0 END) AS UnderCnt,
+        SUM(CASE WHEN ActualWt >= TargetWt * (1.0 - @tolFrac) AND ActualWt <= TargetWt * (1.0 + @tolFrac) THEN 1 ELSE 0 END) AS WithinCnt,
+        SUM(CASE WHEN ActualWt > TargetWt * (1.0 + @tolFrac) THEN 1 ELSE 0 END) AS OverCnt,
+        ISNULL(SUM(ActualWt), 0) AS TotalActualWtKg,
+        ISNULL(SUM(TargetWt), 0) AS TotalTargetWtKg,
+        AVG(ActualWt) AS AvgActualWtKg,
+        MIN(ActualWt) AS MinWtKg,
+        MAX(ActualWt) AS MaxWtKg,
+        MAX(TargetWt) AS TargetWtKg,
+        MAX(TargetWt) * (1.0 - @tolFrac) AS AllowedMinKg,
+        MAX(TargetWt) * (1.0 + @tolFrac) AS AllowedMaxKg,
+        ISNULL(SUM(CASE WHEN ActualWt < TargetWt * (1.0 - @tolFrac) THEN TargetWt - ActualWt ELSE 0 END), 0) AS TotalDeficitKg,
+        ISNULL(SUM(CASE WHEN ActualWt > TargetWt * (1.0 + @tolFrac) THEN ActualWt - TargetWt ELSE 0 END), 0) AS TotalExcessKg,
+        AVG(((ActualWt - TargetWt) / TargetWt) * 100.0) AS AvgVarPct
+      FROM Base;
+    `),
+    rRows.query<{
+      WgtAid: number;
+      EmpCode: string;
+      PrdCode: string;
+      PrdName: string | null;
+      PrdAsgnCode: string | null;
+      LocInfo: string | null;
+      Batch: string;
+      WgtPrdType: string | null;
+      ActualWt: number;
+      TargetWt: number;
+      AllowedMinKg: number;
+      AllowedMaxKg: number;
+      DiffKg: number;
+      VarPct: number;
+      DeficitKg: number;
+      ExcessKg: number;
+      Status: "underweight" | "within_range" | "overweight";
+      AppTime: string;
+      DbTime: string;
+      DelaySec: number;
+      BtryPer: number | null;
+      IsOutlier: number;
+    }>(`
+      SET NOCOUNT ON;
+      WITH Base AS (
+        SELECT
+          w.WgtAid,
+          w.WgtCreatedOnApp AS AppDt,
+          ISNULL(LTRIM(RTRIM(w.WgtEmpCode)), '') AS EmpCode,
+          ISNULL(LTRIM(RTRIM(w.WgtPrdCode)), '') AS PrdCode,
+          v.PrdName,
+          v.PrdAsgnCode,
+          v.LocInfo,
+          ISNULL(LTRIM(RTRIM(w.WgtPrdBatch)), '') AS Batch,
+          w.WgtPrdType,
+          CAST(w.WgtPrdWeight AS float) AS ActualWt,
+          CAST(v.ThWeight AS float) AS TargetWt,
+          CAST(v.ThWeight AS float) * (1.0 - @tolFrac) AS AllowedMinKg,
+          CAST(v.ThWeight AS float) * (1.0 + @tolFrac) AS AllowedMaxKg,
+          CAST(w.WgtPrdWeight AS float) - CAST(v.ThWeight AS float) AS DiffKg,
+          ((CAST(w.WgtPrdWeight AS float) - CAST(v.ThWeight AS float)) / CAST(v.ThWeight AS float)) * 100.0 AS VarPct,
+          CASE WHEN CAST(w.WgtPrdWeight AS float) < CAST(v.ThWeight AS float) * (1.0 - @tolFrac) THEN CAST(v.ThWeight AS float) - CAST(w.WgtPrdWeight AS float) ELSE 0 END AS DeficitKg,
+          CASE WHEN CAST(w.WgtPrdWeight AS float) > CAST(v.ThWeight AS float) * (1.0 + @tolFrac) THEN CAST(w.WgtPrdWeight AS float) - CAST(v.ThWeight AS float) ELSE 0 END AS ExcessKg,
+          CASE
+            WHEN CAST(w.WgtPrdWeight AS float) < CAST(v.ThWeight AS float) * (1.0 - @tolFrac) THEN 'underweight'
+            WHEN CAST(w.WgtPrdWeight AS float) > CAST(v.ThWeight AS float) * (1.0 + @tolFrac) THEN 'overweight'
+            ELSE 'within_range'
+          END AS Status,
+          CONVERT(varchar(23), w.WgtCreatedOnApp, 126) AS AppTime,
+          CONVERT(varchar(23), w.WgtCreatedOn, 126) AS DbTime,
+          DATEDIFF_BIG(SECOND, w.WgtCreatedOnApp, w.WgtCreatedOn) AS DelaySec,
+          w.BtryPer,
+          CASE WHEN w.WgtPrdWeight >= @outlierKg THEN 1 ELSE 0 END AS IsOutlier
+        FROM dbo.PrdWeightData w ${MASTER_JOIN_SQL}
+        WHERE ${bRows.whereSql} AND v.ThWeight IS NOT NULL AND v.ThWeight > 0 ${outlierFilterRows} ${searchCond}
+      )
+      SELECT
+        WgtAid, EmpCode, PrdCode, PrdName, PrdAsgnCode, LocInfo, Batch, WgtPrdType,
+        ActualWt, TargetWt, AllowedMinKg, AllowedMaxKg, DiffKg, VarPct,
+        DeficitKg, ExcessKg, Status, AppTime, DbTime, DelaySec, BtryPer, IsOutlier
+      FROM Base
+      ORDER BY ${orderBySql}
+      OFFSET @rawOffset ROWS FETCH NEXT @rawLimit ROWS ONLY;
+    `),
+  ]);
+
+  const cRow = countsRes.recordset[0] ?? { AllCnt: 0, UnderCnt: 0, WithinCnt: 0, OverCnt: 0 };
+  const tRow = totalsRes.recordset[0];
+
+  const rows: VarianceRawRow[] = rowsRes.recordset.map((r) => ({
+    wgtAid: r.WgtAid,
+    empCode: (r.EmpCode ?? "").trim(),
+    prdCode: (r.PrdCode ?? "").trim(),
+    prdName: r.PrdName,
+    prdAsgnCode: r.PrdAsgnCode,
+    locInfo: r.LocInfo,
+    batch: (r.Batch ?? "").trim(),
+    prdType: (r.WgtPrdType ?? "").trim(),
+    actualWeight: Number(r.ActualWt ?? 0),
+    targetWeight: Number(r.TargetWt ?? 0),
+    allowedMinKg: Number(r.AllowedMinKg ?? 0),
+    allowedMaxKg: Number(r.AllowedMaxKg ?? 0),
+    diffKg: Number(r.DiffKg ?? 0),
+    varPct: Number(r.VarPct ?? 0),
+    deficitKg: Number(r.DeficitKg ?? 0),
+    excessKg: Number(r.ExcessKg ?? 0),
+    status: r.Status,
+    appTime: r.AppTime,
+    dbTime: r.DbTime,
+    delaySec: Number(r.DelaySec ?? 0),
+    batteryPct: r.BtryPer !== null && r.BtryPer !== undefined ? Number(r.BtryPer) : null,
+    isOutlier: r.IsOutlier === 1,
+  }));
+
+  return {
+    serverTime,
+    page,
+    pageSize,
+    tolerancePercent: f.tolerancePercent,
+    excludeOutliers: f.excludeOutliers !== false,
+    counts: {
+      all: Number(cRow.AllCnt ?? 0),
+      underweight: Number(cRow.UnderCnt ?? 0),
+      within_range: Number(cRow.WithinCnt ?? 0),
+      overweight: Number(cRow.OverCnt ?? 0),
+    },
+    totals: {
+      totalRows: Number(tRow?.TotalRows ?? 0),
+      distinctWeighings: Number(tRow?.DistinctWeighings ?? 0),
+      underCnt: Number(tRow?.UnderCnt ?? 0),
+      withinCnt: Number(tRow?.WithinCnt ?? 0),
+      overCnt: Number(tRow?.OverCnt ?? 0),
+      totalActualWtKg: Number(tRow?.TotalActualWtKg ?? 0),
+      totalTargetWtKg: Number(tRow?.TotalTargetWtKg ?? 0),
+      avgActualWtKg: tRow?.AvgActualWtKg !== null && tRow?.AvgActualWtKg !== undefined ? Number(tRow.AvgActualWtKg) : null,
+      minWtKg: tRow?.MinWtKg !== null && tRow?.MinWtKg !== undefined ? Number(tRow.MinWtKg) : null,
+      maxWtKg: tRow?.MaxWtKg !== null && tRow?.MaxWtKg !== undefined ? Number(tRow.MaxWtKg) : null,
+      targetWtKg: tRow?.TargetWtKg !== null && tRow?.TargetWtKg !== undefined ? Number(tRow.TargetWtKg) : null,
+      allowedMinKg: tRow?.AllowedMinKg !== null && tRow?.AllowedMinKg !== undefined ? Number(tRow.AllowedMinKg) : null,
+      allowedMaxKg: tRow?.AllowedMaxKg !== null && tRow?.AllowedMaxKg !== undefined ? Number(tRow.AllowedMaxKg) : null,
+      totalDeficitKg: Number(tRow?.TotalDeficitKg ?? 0),
+      totalExcessKg: Number(tRow?.TotalExcessKg ?? 0),
+      avgVarPct: tRow?.AvgVarPct !== null && tRow?.AvgVarPct !== undefined ? Number(tRow.AvgVarPct) : null,
+    },
+    rows,
+  };
+}

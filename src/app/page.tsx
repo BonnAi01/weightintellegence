@@ -42,6 +42,7 @@ import { CollapsibleChartCard, chartTooltipStyle } from "@/components/ui/ChartFr
 import { GlobalFilterBar } from "@/components/filters/GlobalFilterBar";
 import { usePortal } from "@/components/providers/PortalContext";
 import { useAiInsights, type AiInsightsPayload } from "@/lib/useAiInsights";
+import { buildOverviewReport } from "@/lib/report-builder";
 import {
   empLabel,
   fmtDateOnly,
@@ -123,7 +124,7 @@ function formatPeriodLabel(startIso: string, endIso: string): string {
 }
 
 export default function OverviewPage() {
-  const { settings, filters, buildQueryString } = usePortal();
+  const { settings, filters, buildQueryString, setServerToday } = usePortal();
   const [data, setData] = useState<OverviewV2Response | null>(null);
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState<string | null>(null);
@@ -178,6 +179,7 @@ export default function OverviewPage() {
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "Failed to load overview");
       const parsed = json as OverviewV2Response;
+      if (parsed.serverTime) setServerToday(parsed.serverTime.slice(0, 10));
       const nextCount = parsed.current?.totalWeighings ?? 0;
 
       if (lastCountRef.current.key !== queryKey) {
@@ -202,7 +204,7 @@ export default function OverviewPage() {
     } finally {
       setLoading(false);
     }
-  }, [queryKey]);
+  }, [queryKey, setServerToday]);
 
   useEffect(() => {
     setLoading(true);
@@ -246,6 +248,48 @@ export default function OverviewPage() {
   }, [c, p, data?.topProducts, data?.topEmployees, filters.compareMode]);
 
   const periodLabel = formatPeriodLabel(filters.startDate, filters.endDate);
+  const isSingleDay = filters.startDate === filters.endDate;
+
+  const filterSummaryParts = useMemo(() => {
+    const parts: string[] = [];
+    if (filters.empCode !== "ALL") parts.push(`Operator ${empLabel(filters.empCode)}`);
+    if (filters.shift !== "ALL") parts.push(`${filters.shift === "morning" ? "Morning" : "Night"} shift`);
+    if (filters.location !== "ALL") parts.push(`Loc ${filters.location}`);
+    if (filters.batch.trim()) parts.push(`Batch "${filters.batch.trim()}"`);
+    if (filters.weightStatus !== "all") parts.push(`Status: ${filters.weightStatus.replaceAll("_", " ")}`);
+    return parts;
+  }, [filters.empCode, filters.shift, filters.location, filters.batch, filters.weightStatus]);
+
+  const overviewReport = useMemo(() => {
+    if (!c) return null;
+    return buildOverviewReport({
+      current: c,
+      comparison: p ?? null,
+      trend: data?.trend ?? [],
+      topProducts: data?.topProducts ?? [],
+      topEmployees: data?.topEmployees ?? [],
+      periodLabel,
+      isSingleDay,
+      tolerancePercent: settings.tolerancePercent,
+      compareActive: filters.compareMode !== "none",
+      excludeOutliers: settings.excludeOutliers,
+      selectedPrdCode: filters.prdCode,
+      filterSummaryParts,
+    });
+  }, [
+    c,
+    p,
+    data?.trend,
+    data?.topProducts,
+    data?.topEmployees,
+    periodLabel,
+    isSingleDay,
+    settings.tolerancePercent,
+    settings.excludeOutliers,
+    filters.compareMode,
+    filters.prdCode,
+    filterSummaryParts,
+  ]);
 
   const aiPayload = useMemo<AiInsightsPayload | null>(() => {
     if (!c || c.totalWeighings === 0) return null;
@@ -253,21 +297,27 @@ export default function OverviewPage() {
       data?.trend && data.trend.length > 0
         ? [...data.trend].sort((a, b) => b.totalWeighings - a.totalWeighings)[0]
         : null;
+    const isSingleProduct = filters.prdCode !== "ALL" || c.distinctProducts === 1;
     return {
       page: "Overview",
       period: periodLabel,
       tolerancePercent: settings.tolerancePercent,
       context: [
+        isSingleProduct
+          ? `Scope: single product (${summary?.topPrd ? `${summary.topPrd.PrdCode} ${summary.topPrd.PrdName ?? ""}` : filters.prdCode})`
+          : `Scope: overall portfolio (${c.distinctProducts} products)`,
+        `Period type: ${isSingleDay ? "single day" : "multi-day range"}`,
+        filterSummaryParts.length > 0 ? `Filters: ${filterSummaryParts.join(", ")}` : "",
         summary?.topPrd
-          ? `Top product: ${summary.topPrd.PrdCode} ${summary.topPrd.PrdName ?? ""} (${summary.topPrd.TotalWeighings} readings, deficit ${summary.topPrd.UnderDeficitKg.toFixed(3)} kg, excess ${summary.topPrd.OverExcessKg.toFixed(3)} kg)`
+          ? `Top product: ${summary.topPrd.PrdCode} ${summary.topPrd.PrdName ?? ""} (${summary.topPrd.TotalWeighings} readings, target ${summary.topPrd.TargetWt ?? "N/A"} kg, avg ${summary.topPrd.AvgWt?.toFixed(3) ?? "N/A"} kg, deficit ${summary.topPrd.UnderDeficitKg.toFixed(3)} kg, excess ${summary.topPrd.OverExcessKg.toFixed(3)} kg)`
           : "",
         summary?.highestRiskPrd
           ? `Highest impact product: ${summary.highestRiskPrd.PrdCode} ${summary.highestRiskPrd.PrdName ?? ""} (${summary.highestRiskPrd.impactKg.toFixed(3)} kg)`
           : "",
-        summary?.topEmp ? `Lead operator: ${empLabel(summary.topEmp.EmpCode)} (${summary.topEmp.TotalWeighings} readings)` : "",
+        summary?.topEmp ? `Lead operator: ${empLabel(summary.topEmp.EmpCode)} (${summary.topEmp.TotalWeighings} readings, avg var ${summary.topEmp.AvgVarPct?.toFixed(2) ?? "N/A"}%)` : "",
         c.unmatchedWeighings > 0 ? `Unmatched rows excluded: ${c.unmatchedWeighings}` : "",
         p && filters.compareMode !== "none"
-          ? `Comparison period weighings=${p.totalWeighings}, under=${p.underweightCount}, over=${p.overweightCount}`
+          ? `Comparison period weighings=${p.totalWeighings}, withinPct=${p.withinRangePct?.toFixed(1) ?? "N/A"}%, under=${p.underweightCount}, over=${p.overweightCount}`
           : "",
       ]
         .filter(Boolean)
@@ -303,7 +353,7 @@ export default function OverviewPage() {
         },
       ],
     };
-  }, [c, p, data?.trend, summary, periodLabel, settings.tolerancePercent, filters.compareMode]);
+  }, [c, p, data?.trend, summary, periodLabel, isSingleDay, filterSummaryParts, settings.tolerancePercent, filters.compareMode, filters.prdCode]);
 
   const ai = useAiInsights(aiPayload);
 
@@ -679,12 +729,13 @@ export default function OverviewPage() {
         </div>
       </section>
 
-      {/* 3-Line AI Executive Report Summary Box */}
+      {/* Structured Executive Report Summary Box */}
       <SummaryBox
         title="Report Summary"
         badge={`${periodLabel} · ±${settings.tolerancePercent.toFixed(1)}%`}
         source={ai.source}
         model={ai.model}
+        report={overviewReport}
         loading={(loading && !c) || (ai.loading && !ai.summary)}
         emptyMessage={
           !loading && (!c || c.totalWeighings === 0)
@@ -765,7 +816,7 @@ export default function OverviewPage() {
                     Range Comparison
                   </div>
                   <div className="truncate text-[10.8px] text-text-muted">
-                    {filters.startDate}..{filters.endDate} vs {filters.cmpStartDate}..{filters.cmpEndDate}
+                    {formatPeriodLabel(filters.startDate, filters.endDate)} vs {formatPeriodLabel(filters.cmpStartDate, filters.cmpEndDate)}
                   </div>
                 </div>
               </div>
@@ -797,11 +848,11 @@ export default function OverviewPage() {
                       <div className="font-medium text-text-primary">
                         Range Comparison:{" "}
                         <span className="font-mono text-accent-text">
-                          {filters.startDate}..{filters.endDate}
+                          {formatPeriodLabel(filters.startDate, filters.endDate)}
                         </span>{" "}
                         vs{" "}
                         <span className="font-mono text-text-secondary">
-                          {filters.cmpStartDate}..{filters.cmpEndDate}
+                          {formatPeriodLabel(filters.cmpStartDate, filters.cmpEndDate)}
                         </span>
                       </div>
                       <div className="flex flex-wrap items-center gap-4 font-mono tabular text-[12.32px]">

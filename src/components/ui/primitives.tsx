@@ -428,12 +428,14 @@ export function Drawer({
   onClose,
   title,
   subtitle,
+  maxWidthClassName = "max-w-[540px]",
   children,
 }: {
   open: boolean;
   onClose: () => void;
   title: string;
   subtitle?: string;
+  maxWidthClassName?: string;
   children: React.ReactNode;
 }) {
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -464,7 +466,7 @@ export function Drawer({
         className="fixed inset-0 bg-black/50 cursor-default"
         onClick={onClose}
       />
-      <div className="relative z-10 flex h-full w-full max-w-[540px] flex-col border-l border-border bg-surface shadow-[var(--shadow-overlay)]">
+      <div className={cn("relative z-10 flex h-full w-full flex-col border-l border-border bg-surface shadow-[var(--shadow-overlay)]", maxWidthClassName)}>
         <div className="flex items-start justify-between gap-3 border-b border-border px-4 py-3">
           <div className="min-w-0">
             <h2 className="truncate text-[14.99px] font-semibold text-text-primary">{title}</h2>

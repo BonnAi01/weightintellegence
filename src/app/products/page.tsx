@@ -33,6 +33,7 @@ import { CollapsibleChartCard, chartTooltipStyle } from "@/components/ui/ChartFr
 import { GlobalFilterBar } from "@/components/filters/GlobalFilterBar";
 import { usePortal } from "@/components/providers/PortalContext";
 import { useAiInsights, type AiInsightsPayload } from "@/lib/useAiInsights";
+import { buildProductsReport } from "@/lib/report-builder";
 import { fmtDateOnly, fmtInt, fmtKg, fmtKgBare, fmtPct } from "@/lib/format";
 
 interface ProductRow {
@@ -151,6 +152,17 @@ function ProductsOverviewContent() {
   const tol = settings.tolerancePercent;
   const periodLabel = periodText(filters.startDate, filters.endDate);
 
+  const productsReport = useMemo(() => {
+    const list = data?.products ?? [];
+    if (list.length === 0) return null;
+    return buildProductsReport({
+      products: list,
+      periodLabel,
+      tolerancePercent: tol,
+      selectedPrdCode: filters.prdCode,
+    });
+  }, [data?.products, periodLabel, tol, filters.prdCode]);
+
   const aiPayload = useMemo<AiInsightsPayload | null>(() => {
     if (!stats) return null;
     return {
@@ -264,12 +276,13 @@ function ProductsOverviewContent() {
         />
       </div>
 
-      {/* Simple-Language Dynamic Summary */}
+      {/* Structured Product Summary Report */}
       <SummaryBox
         title="Product Summary"
         badge={`${periodLabel} · ±${tol.toFixed(1)}%`}
         source={ai.source}
         model={ai.model}
+        report={productsReport}
         loading={(loading && !data) || (ai.loading && !ai.summary)}
         emptyMessage={
           !loading && !stats

@@ -19,6 +19,13 @@ function compactRangeLabel(startIso: string, endIso: string): string {
   return `${s} – ${e}`;
 }
 
+function rangeSpanDays(startIso: string, endIso: string): number {
+  const s = Date.parse(`${startIso}T00:00:00Z`);
+  const e = Date.parse(`${endIso}T00:00:00Z`);
+  if (!Number.isFinite(s) || !Number.isFinite(e) || e < s) return 1;
+  return Math.max(1, Math.round((e - s) / 86400000) + 1);
+}
+
 export function GlobalFilterBar({
   showCompare = false,
   compact = false,
@@ -26,9 +33,11 @@ export function GlobalFilterBar({
   showCompare?: boolean;
   compact?: boolean;
 }) {
-  const { filters, settings, updateFilters, applyDatePreset, applyCompareMode, resetFilters } =
+  const { filters, settings, serverToday, updateFilters, applyDatePreset, applyCompareMode, resetFilters } =
     usePortal();
   const { options } = useOptions();
+  const spanDays = rangeSpanDays(filters.startDate, filters.endDate);
+  const isTodaySelected = filters.startDate === serverToday && filters.endDate === serverToday;
 
   const locations = Array.from(
     new Set((options?.products ?? []).map((p) => p.locInfo).filter((x): x is string => Boolean(x)))
@@ -49,26 +58,21 @@ export function GlobalFilterBar({
     >
       <div className="flex flex-wrap items-center gap-2">
         {/* Clean Date Range Dropdown: Today, Yesterday, 7 Days, Custom Range */}
-        <div className="relative flex items-center">
-          <Calendar
-            className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-text-muted"
-            aria-hidden="true"
-          />
-          <Select
-            aria-label="Date range"
-            value={filters.datePreset}
-            onChange={(e) => applyDatePreset(e.target.value as DatePreset)}
-            className="h-8 w-[132px] pl-8 pr-2 text-[12.24px] font-medium"
-          >
-            <option value="today">Today</option>
-            <option value="yesterday">Yesterday</option>
-            <option value="last7">Last 7 Days</option>
-            <option value="custom">Custom Range</option>
-          </Select>
-        </div>
+        <Select
+          aria-label="Date range"
+          value={filters.datePreset}
+          onChange={(e) => applyDatePreset(e.target.value as DatePreset)}
+          className="h-8 w-[124px] px-2.5 text-[12.24px] font-medium"
+        >
+          <option value="today">Today</option>
+          <option value="yesterday">Yesterday</option>
+          <option value="last7">Last 7 Days</option>
+          <option value="custom">Custom Range</option>
+        </Select>
 
         {filters.datePreset === "custom" ? (
           <div className="flex items-center gap-1.5">
+            <Calendar className="h-3.5 w-3.5 shrink-0 text-[var(--fy-text)]" aria-hidden="true" />
             <Input
               type="date"
               min="2026-01-01"
@@ -91,10 +95,18 @@ export function GlobalFilterBar({
           <button
             type="button"
             onClick={() => applyDatePreset("custom")}
-            title="Click to customize date range"
-            className="inline-flex h-8 items-center rounded-[2px] border border-border bg-surface-elevated px-2.5 font-mono text-[11.73px] text-text-secondary transition-colors hover:border-border-strong hover:text-text-primary whitespace-nowrap cursor-pointer"
+            title={
+              isTodaySelected
+                ? `Today (${fmtDateOnly(serverToday)}) — click to customize date range`
+                : "Click to customize date range"
+            }
+            className="inline-flex h-8 items-center gap-1.5 rounded-[2px] border border-border bg-surface-elevated px-2.5 font-mono text-[11.73px] font-medium text-text-primary transition-colors hover:border-border-strong hover:bg-[var(--fy-soft)]/50 whitespace-nowrap cursor-pointer tabular"
+            suppressHydrationWarning
           >
-            {compactRangeLabel(filters.startDate, filters.endDate)}
+            <Calendar className="h-3.5 w-3.5 shrink-0 text-[var(--fy-text)]" aria-hidden="true" />
+            <span suppressHydrationWarning>
+              {compactRangeLabel(filters.startDate, filters.endDate)}
+            </span>
           </button>
         )}
 
@@ -199,7 +211,11 @@ export function GlobalFilterBar({
             onClick={resetFilters}
             title="Reset global filters"
             className="h-8 px-2.5"
-            disabled={!hasActiveEntityFilter && filters.datePreset === "today"}
+            disabled={
+              !hasActiveEntityFilter &&
+              filters.datePreset === "today" &&
+              filters.compareMode === "today_vs_yesterday"
+            }
           >
             <RotateCcw className="h-3 w-3" aria-hidden="true" />
             Reset
@@ -217,13 +233,17 @@ export function GlobalFilterBar({
             className="h-7 text-[11.73px]"
           >
             <option value="none">No comparison</option>
-            <option value="today_vs_yesterday">Previous Period</option>
+            <option value="today_vs_yesterday">
+              {spanDays === 1 ? "1 Day Before" : `Previous ${spanDays} Days`}
+            </option>
             <option value="prev_week">Previous Week</option>
+            <option value="prev_month">Previous Month</option>
             <option value="custom">Custom Range</option>
           </Select>
 
           {filters.compareMode === "custom" ? (
             <>
+              <Calendar className="h-3.5 w-3.5 shrink-0 text-text-muted" aria-hidden="true" />
               <Input
                 type="date"
                 min="2026-01-01"
@@ -251,9 +271,13 @@ export function GlobalFilterBar({
               type="button"
               onClick={() => applyCompareMode("custom")}
               title="Click to customize comparison range"
-              className="inline-flex h-7 items-center rounded-[2px] border border-border bg-surface-elevated px-2.5 font-mono text-[11.22px] text-text-secondary hover:border-border-strong hover:text-text-primary cursor-pointer"
+              className="inline-flex h-7 items-center gap-1.5 rounded-[2px] border border-border bg-surface-elevated px-2.5 font-mono text-[11.22px] text-text-secondary hover:border-border-strong hover:text-text-primary cursor-pointer tabular"
+              suppressHydrationWarning
             >
-              {compactRangeLabel(filters.cmpStartDate, filters.cmpEndDate)}
+              <Calendar className="h-3 w-3 shrink-0 text-text-muted" aria-hidden="true" />
+              <span suppressHydrationWarning>
+                {compactRangeLabel(filters.cmpStartDate, filters.cmpEndDate)}
+              </span>
             </button>
           ) : null}
 
